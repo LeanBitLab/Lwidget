@@ -24,11 +24,11 @@ Essential information at a glance with dynamic color. Completely private with no
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/LeanBitLab/Lwidget/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="160" alt="Widget Overview"/></td>
-    <td><img src="https://raw.githubusercontent.com/LeanBitLab/Lwidget/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="160" alt="Dynamic Colors"/></td>
-    <td><img src="https://raw.githubusercontent.com/LeanBitLab/Lwidget/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="160" alt="Reorder and Fonts"/></td>
-    <td><img src="https://raw.githubusercontent.com/LeanBitLab/Lwidget/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="160" alt="Weather and Agenda"/></td>
-    <td><img src="https://raw.githubusercontent.com/LeanBitLab/Lwidget/main/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="160" alt="System Information"/></td>
+    <td><img src="docs/images/1.png" width="160" alt="Compact widget"/></td>
+    <td><img src="docs/images/2.png" width="160" alt="System stats"/></td>
+    <td><img src="docs/images/3.png" width="160" alt="Agenda"/></td>
+    <td><img src="docs/images/4.png" width="160" alt="Style settings"/></td>
+    <td><img src="docs/images/5.png" width="160" alt="Content settings"/></td>
   </tr>
 </table>
 
