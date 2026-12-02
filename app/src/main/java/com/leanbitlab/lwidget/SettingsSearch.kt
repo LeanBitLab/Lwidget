@@ -111,7 +111,7 @@ internal fun MainActivity.setupGlobalSettingsSearch() {
         R.id.card_language to listOf("language", "locale", "translation", "languages"),
         R.id.card_advanced to listOf("advanced", "keep alive", "battery optimization", "foreground service", "service", "backup", "export", "import"),
         R.id.card_permissions to listOf("permissions", "calendar permission", "usage stats", "activity recognition", "notifications"),
-        R.id.card_about to listOf("about", "version", "github", "source code", "developer", "license", "privacy", "author"),
+        R.id.card_about to listOf("about", "discord", "telegram", "reddit", "twitter", "youtube", "version", "github", "source code", "developer", "license", "privacy", "author"),
         R.id.card_changelog to listOf("changelog", "whats new", "updates", "history")
     )
     // i18n-ignore-end

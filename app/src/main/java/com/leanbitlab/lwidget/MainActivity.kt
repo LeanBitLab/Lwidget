@@ -459,6 +459,18 @@ class MainActivity : AppCompatActivity() {
             CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse("https://github.com/LeanBitLab/Lwidget"))
         }
 
+        listOf(
+            R.id.tv_discord_link to "https://discord.gg/StrXS7PZqm",
+            R.id.tv_telegram_link to "https://t.me/LeanBitLab",
+            R.id.tv_reddit_link to "https://www.reddit.com/r/LeanBitLab_/",
+            R.id.tv_x_link to "https://x.com/LeanBitLab",
+            R.id.tv_youtube_link to "https://www.youtube.com/@LeanBitLab"
+        ).forEach { (id, url) ->
+            findViewById<View>(id).setOnClickListener {
+                CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse(url))
+            }
+        }
+
         findViewById<View>(R.id.tv_privacy_policy).setOnClickListener {
             CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse("https://github.com/LeanBitLab/Lwidget/wiki/Privacy-Policy"))
         }
