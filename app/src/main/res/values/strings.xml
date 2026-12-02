@@ -173,4 +173,9 @@
     <string name="duration_hours_minutes">%1$dh %2$dm</string>
     <string name="duration_minutes">%1$dm</string>
     <string name="widget_error">Err</string>
+    <string name="social_discord" translatable="false">Discord</string>
+    <string name="social_telegram" translatable="false">Telegram</string>
+    <string name="social_reddit" translatable="false">Reddit</string>
+    <string name="social_x" translatable="false">X (Twitter)</string>
+    <string name="social_youtube" translatable="false">YouTube</string>
 </resources>
