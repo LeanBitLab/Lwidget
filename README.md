@@ -22,15 +22,13 @@ Essential information at a glance with dynamic color. Completely private with no
 
 </div>
 
-<table>
-  <tr>
-    <td><img src="docs/images/1.png" width="160" alt="Compact widget"/></td>
-    <td><img src="docs/images/2.png" width="160" alt="System stats"/></td>
-    <td><img src="docs/images/3.png" width="160" alt="Agenda"/></td>
-    <td><img src="docs/images/4.png" width="160" alt="Style settings"/></td>
-    <td><img src="docs/images/5.png" width="160" alt="Content settings"/></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/1.png" width="19%" alt="Compact widget"/>
+  <img src="docs/images/2.png" width="19%" alt="System stats"/>
+  <img src="docs/images/3.png" width="19%" alt="Agenda"/>
+  <img src="docs/images/4.png" width="19%" alt="Style settings"/>
+  <img src="docs/images/5.png" width="19%" alt="Content settings"/>
+</p>
 
 ## Why Lwidget
 
