@@ -98,4 +98,46 @@ class BreezyWeatherFetcherTest {
 
         assertNull(result)
     }
+
+    // Gadgetbridge forecasts start the day after the payload's timestamp (Breezy drops today).
+    private val utc = java.time.ZoneOffset.UTC
+    private val today = java.time.LocalDate.of(2026, 12, 5)
+    private fun sentDaysAgo(days: Long) = today.minusDays(days).atTime(9, 0).toEpochSecond(utc).toInt()
+    private fun day(code: Int) = BreezyGadgetbridgeDailyForecast(conditionCode = code)
+    private val clear = 800
+    private val rain = 500
+    private val snow = 600
+
+    @Test
+    fun `first forecast of a fresh payload is tomorrow`() {
+        val data = BreezyGadgetbridgeData(timestamp = sentDaysAgo(0), forecasts = listOf(day(rain)))
+        assertEquals(1, BreezyWeatherFetcher.firstWarning(data, today, utc)?.second)
+    }
+
+    @Test
+    fun `payload from yesterday shifts its first forecast to today`() {
+        val data = BreezyGadgetbridgeData(timestamp = sentDaysAgo(1), forecasts = listOf(day(rain)))
+        assertEquals(0, BreezyWeatherFetcher.firstWarning(data, today, utc)?.second)
+    }
+
+    @Test
+    fun `days already past are skipped`() {
+        val data = BreezyGadgetbridgeData(timestamp = sentDaysAgo(3), forecasts = listOf(day(rain), day(clear), day(snow)))
+        val warning = BreezyWeatherFetcher.firstWarning(data, today, utc)
+        assertEquals(snow, warning?.first?.conditionCode)
+        assertEquals(0, warning?.second)
+    }
+
+    @Test
+    fun `no warning beyond six days or without bad weather`() {
+        val sixClear = List(6) { day(clear) }
+        assertNull(BreezyWeatherFetcher.firstWarning(BreezyGadgetbridgeData(timestamp = sentDaysAgo(0), forecasts = sixClear + day(rain)), today, utc))
+        assertEquals(6, BreezyWeatherFetcher.firstWarning(BreezyGadgetbridgeData(timestamp = sentDaysAgo(0), forecasts = List(5) { day(clear) } + day(rain)), today, utc)?.second)
+    }
+
+    @Test
+    fun `missing timestamp counts as sent today`() {
+        val data = BreezyGadgetbridgeData(forecasts = listOf(day(clear), day(rain)))
+        assertEquals(2, BreezyWeatherFetcher.firstWarning(data, today, utc)?.second)
+    }
 }

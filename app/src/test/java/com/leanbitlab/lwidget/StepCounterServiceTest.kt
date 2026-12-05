@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.hardware.SensorEvent
 import androidx.test.core.app.ApplicationProvider
+import com.leanbitlab.lwidget.stats.SystemStatsFetcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
@@ -162,7 +163,7 @@ class StepCounterServiceTest {
         val today = LocalDate.now().toString()
 
         // Yesterday total was 1000, baseline was 200 (800 steps taken yesterday)
-        val dailySteps = AwidgetProvider.Companion.calculateDailySteps(
+        val dailySteps = SystemStatsFetcher.calculateDailySteps(
             totalSteps = 1000f,
             baselineSteps = 200f,
             savedDate = yesterday,
@@ -177,7 +178,7 @@ class StepCounterServiceTest {
     fun testCalculateDailySteps_normalDayCounting() {
         val today = LocalDate.now().toString()
 
-        val dailySteps = AwidgetProvider.Companion.calculateDailySteps(
+        val dailySteps = SystemStatsFetcher.calculateDailySteps(
             totalSteps = 1500f,
             baselineSteps = 1000f,
             savedDate = today,
@@ -191,7 +192,7 @@ class StepCounterServiceTest {
     fun testCalculateDailySteps_emptySavedDate() {
         val today = LocalDate.now().toString()
 
-        val dailySteps = AwidgetProvider.Companion.calculateDailySteps(
+        val dailySteps = SystemStatsFetcher.calculateDailySteps(
             totalSteps = 100f,
             baselineSteps = 100f,
             savedDate = "",
@@ -221,7 +222,7 @@ class StepCounterServiceTest {
         assertEquals(15f, prefs.getFloat("step_baseline", 0f), 0.001f)
         assertEquals(15f, prefs.getFloat("last_total_steps", 0f), 0.001f)
 
-        val dailySteps = AwidgetProvider.Companion.calculateDailySteps(
+        val dailySteps = SystemStatsFetcher.calculateDailySteps(
             totalSteps = 15f,
             baselineSteps = prefs.getFloat("step_baseline", 0f),
             savedDate = prefs.getString("step_date", "") ?: ""

@@ -20,7 +20,6 @@ package com.leanbitlab.lwidget
 
 import android.Manifest
 import android.util.Log
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.core.app.ActivityCompat
@@ -50,10 +49,6 @@ internal fun MainActivity.setupDataUsageSection() {
                         com.google.android.material.snackbar.Snackbar.LENGTH_LONG
                     ).show()
                 } catch (e: Exception) { android.util.Log.w("MainActivity", "Failed to show usage access snackbar", e) }
-                return@setOnCheckedChangeListener
-            }
-            if (!checkLimit()) {
-                dataSwitch.isChecked = false
                 return@setOnCheckedChangeListener
             }
         }
@@ -117,16 +112,8 @@ internal fun MainActivity.setupStepsSection() {
                 stepsSwitch.isChecked = false
                 return@setOnCheckedChangeListener
             }
-            if (!checkLimit()) {
-                stepsSwitch.isChecked = false
-                return@setOnCheckedChangeListener
-            }
         }
         prefs.edit().putBoolean("show_steps", isChecked).apply()
-        val globalPrefs = getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-        if (isChecked) {
-            globalPrefs.edit().putBoolean("show_steps", true).apply()
-        }
         val keepAlive = prefs.getBoolean("keep_alive", false)
         val serviceIntent = Intent(this, StepCounterService::class.java)
         if (isChecked) {
@@ -180,10 +167,6 @@ internal fun MainActivity.setupScreenTimeSection() {
                         com.google.android.material.snackbar.Snackbar.LENGTH_LONG
                     ).show()
                 } catch (e: Exception) { android.util.Log.e("MainActivity", "Failed to open Usage Access Settings", e) }
-                return@setOnCheckedChangeListener
-            }
-            if (!checkLimit()) {
-                screenTimeSwitch.isChecked = false
                 return@setOnCheckedChangeListener
             }
         }

@@ -67,7 +67,6 @@
     <string name="github_source_code">ソースコード (GitHub)</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="perm_usage_access_title">使用状況へのアクセスを許可してください</string>
-    <string name="error_max_subset_items">バッテリー、天気、気温、データ、ストレージ、RAMから最大6個まで選択できます。</string>
     <string name="no_perm">権限なし</string>
     <string name="error">エラー</string>
     <string name="format_12h">12時間制</string>
@@ -155,6 +154,7 @@
     <string name="label_tomorrow_time">明日 %1$s</string>
     <string name="label_overdue">期限切れ</string>
     <string name="widget_no_events_today">今日の予定はありません</string>
+    <string name="widget_no_tasks">未完了のタスクはありません</string>
     <string name="widget_tap_grant_calendar">タップしてカレンダーへのアクセスを許可</string>
     <string name="widget_tap_grant_tasks">タップしてTasks.orgへのアクセスを許可</string>
     <string name="weather_rain_today">今日は雨</string>
@@ -166,7 +166,6 @@
     <string name="weather_storm_today">今日は雷雨</string>
     <string name="weather_storm_tomorrow">明日は雷雨</string>
     <string name="weather_storm_on">%1$sは雷雨</string>
-    <string name="weather_warning">警告</string>
     <string name="weather_unknown">不明</string>
     <string name="temp_unit_celsius">摂氏 (°C)</string>
     <string name="temp_unit_fahrenheit">華氏 (°F)</string>

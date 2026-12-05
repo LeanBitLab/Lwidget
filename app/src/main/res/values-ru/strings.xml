@@ -70,7 +70,6 @@
     <string name="github_source_code">Исходный код (GitHub)</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="perm_usage_access_title">Предоставьте доступ к данным об использовании</string>
-    <string name="error_max_subset_items">Разрешено не более 6 элементов.</string>
     <string name="no_perm">Нет доступа</string>
     <string name="error">Ошибка</string>
     <string name="format_12h">12 часов</string>
@@ -155,6 +154,7 @@
     <string name="label_tomorrow_time">Завтра %1$s</string>
     <string name="label_overdue">Просрочено</string>
     <string name="widget_no_events_today">Сегодня нет событий</string>
+    <string name="widget_no_tasks">Нет открытых задач</string>
     <string name="widget_tap_grant_calendar">Нажмите, чтобы разрешить доступ к календарю</string>
     <string name="widget_tap_grant_tasks">Нажмите, чтобы разрешить доступ к Tasks.org</string>
     <string name="weather_rain_today">Сегодня дождь</string>
@@ -166,7 +166,6 @@
     <string name="weather_storm_today">Сегодня гроза</string>
     <string name="weather_storm_tomorrow">Завтра гроза</string>
     <string name="weather_storm_on">Гроза: %1$s</string>
-    <string name="weather_warning">Предупреждение</string>
     <string name="weather_unknown">Неизвестно</string>
     <string name="temp_unit_celsius">Цельсий (°C)</string>
     <string name="temp_unit_fahrenheit">Фаренгейт (°F)</string>

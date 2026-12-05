@@ -33,6 +33,7 @@ class StepCounterService : Service(), SensorEventListener {
     private var lastBroadcastSteps: Float = 0f
     private var lastBroadcastTimeMs: Long = 0L
     private var hasPendingUpdate: Boolean = false
+    private var lastPersistMs: Long = 0L
     private var lastBatteryPct: Int = -1
     private var lastBatteryTemp: Int = -1
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
@@ -80,38 +81,29 @@ class StepCounterService : Service(), SensorEventListener {
         const val CHANNEL_ID = "StepCounterChannel"
         const val NOTIFICATION_ID = 42100
         const val ACTION_STEP_UPDATE = "com.leanbitlab.lwidget.ACTION_STEP_UPDATE"
+        private const val PERSIST_INTERVAL_MS = 60_000L
+
+        /**
+         * The prefs each placed widget renders with (its own file, falling back to global),
+         * or just global when no widget is placed (the settings screen then edits global).
+         */
+        private fun renderedPrefs(context: Context): List<SharedPreferences> {
+            val globalPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
+            val ids = AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, AwidgetProvider::class.java))
+            if (ids.isEmpty()) return listOf(globalPrefs)
+            return ids.map { id ->
+                FallbackPreferences(context.getSharedPreferences("com.leanbitlab.lwidget.PREFS_$id", Context.MODE_PRIVATE), globalPrefs)
+            }
+        }
 
         fun isStepOrKeepAliveEnabled(context: Context): Boolean {
             val globalPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-            if (globalPrefs.getBoolean("show_steps", false) || globalPrefs.getBoolean("keep_alive", false)) {
-                return true
-            }
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val ids = appWidgetManager.getAppWidgetIds(ComponentName(context, AwidgetProvider::class.java))
-            for (id in ids) {
-                val wPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS_$id", Context.MODE_PRIVATE)
-                if (wPrefs.getBoolean("show_steps", false) || wPrefs.getBoolean("keep_alive", false)) {
-                    return true
-                }
-            }
-            return false
+            return globalPrefs.getBoolean("keep_alive", false) ||
+                renderedPrefs(context).any { it.getBoolean("show_steps", false) || it.getBoolean("keep_alive", false) }
         }
 
-        fun isStepsVisibleAnywhere(context: Context): Boolean {
-            val globalPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-            if (globalPrefs.getBoolean("show_steps", false)) {
-                return true
-            }
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val ids = appWidgetManager.getAppWidgetIds(ComponentName(context, AwidgetProvider::class.java))
-            for (id in ids) {
-                val wPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS_$id", Context.MODE_PRIVATE)
-                if (wPrefs.getBoolean("show_steps", false)) {
-                    return true
-                }
-            }
-            return false
-        }
+        fun isStepsVisibleAnywhere(context: Context): Boolean =
+            renderedPrefs(context).any { it.getBoolean("show_steps", false) }
 
         private fun hasActivityPermission(context: Context): Boolean =
             Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
@@ -247,6 +239,7 @@ class StepCounterService : Service(), SensorEventListener {
         lastBroadcastSteps = lastTotalSteps
         lastBroadcastTimeMs = android.os.SystemClock.elapsedRealtime()
 
+        persistSteps()
         val updateIntent = Intent(this, AwidgetProvider::class.java).apply {
             action = ACTION_STEP_UPDATE
         }
@@ -259,6 +252,16 @@ class StepCounterService : Service(), SensorEventListener {
         } catch (e: Exception) {
             android.util.Log.w("StepCounterService", "Could not update notification", e)
         }
+    }
+
+    /** Saves the step state. Called on flush (already throttled), not per sensor event: each save rewrites the whole prefs file. */
+    private fun persistSteps() {
+        lastPersistMs = android.os.SystemClock.elapsedRealtime()
+        prefs.edit()
+            .putString("step_date", stepDate)
+            .putFloat("step_baseline", baselineSteps)
+            .putFloat("last_total_steps", lastTotalSteps)
+            .apply()
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
@@ -275,21 +278,14 @@ class StepCounterService : Service(), SensorEventListener {
             stepDate = today
             baselineSteps = totalSteps
             lastTotalSteps = totalSteps
-            prefs.edit()
-                .putString("step_date", today)
-                .putFloat("step_baseline", totalSteps)
-                .putFloat("last_total_steps", totalSteps)
-                .apply()
         } else {
             // Hardware rebooted and reset the total steps counter
             isHardwareReboot = totalSteps < lastTotalSteps
             if (isHardwareReboot) {
                 val stepsWalkedTodayBeforeReboot = (lastTotalSteps - baselineSteps).coerceAtLeast(0f)
                 baselineSteps = totalSteps - stepsWalkedTodayBeforeReboot
-                prefs.edit().putFloat("step_baseline", baselineSteps).apply()
             }
             lastTotalSteps = totalSteps
-            prefs.edit().putFloat("last_total_steps", totalSteps).apply()
         }
 
         hasPendingUpdate = true
@@ -304,7 +300,9 @@ class StepCounterService : Service(), SensorEventListener {
         val powerManager = getSystemService(Context.POWER_SERVICE) as? android.os.PowerManager
         val isInteractive = powerManager?.isInteractive != false
         if (!isInteractive) {
-            // Keep pending update; will flush immediately on ACTION_SCREEN_ON
+            // Keep pending update; will flush immediately on ACTION_SCREEN_ON.
+            // Still save once a minute, so a shutdown in the pocket loses at most a minute of steps.
+            if (android.os.SystemClock.elapsedRealtime() - lastPersistMs >= PERSIST_INTERVAL_MS) persistSteps()
             return
         }
 

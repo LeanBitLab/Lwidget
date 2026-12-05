@@ -58,18 +58,26 @@ class EventsTasksSwitchTest {
 
     private fun flipper(root: View) = root.findViewById<ViewFlipper>(R.id.events_flipper)
 
+    /** 0 = events page showing, 1 = tasks page showing (full renders pick the page by visibility). */
+    private fun shownPage(root: View): Int {
+        val events = root.findViewById<View>(R.id.events_page).visibility == View.VISIBLE
+        val tasks = root.findViewById<View>(R.id.tasks_page).visibility == View.VISIBLE
+        assertTrue("exactly one page must show", events != tasks)
+        return if (events) 0 else 1
+    }
+
     @Test
     fun switchShowsWhenBothAreOnAndFlipperFollowsTheSavedPage() {
         setPrefs(showEvents = true, showTasks = true, page = 0)
         val onEvents = render()
         assertEquals(View.VISIBLE, onEvents.findViewById<View>(R.id.button_events_switch).visibility)
         assertTrue(onEvents.findViewById<View>(R.id.button_events_switch).hasOnClickListeners())
-        assertEquals(0, flipper(onEvents).displayedChild)
+        assertEquals(0, shownPage(onEvents))
 
         setPrefs(showEvents = true, showTasks = true, page = 1)
         val onTasks = render()
         assertEquals(View.VISIBLE, onTasks.findViewById<View>(R.id.button_events_switch).visibility)
-        assertEquals(1, flipper(onTasks).displayedChild)
+        assertEquals(1, shownPage(onTasks))
     }
 
     @Test
@@ -77,12 +85,12 @@ class EventsTasksSwitchTest {
         setPrefs(showEvents = true, showTasks = false, page = 1)
         val eventsOnly = render()
         assertEquals(View.GONE, eventsOnly.findViewById<View>(R.id.button_events_switch).visibility)
-        assertEquals(0, flipper(eventsOnly).displayedChild)
+        assertEquals(0, shownPage(eventsOnly))
 
         setPrefs(showEvents = false, showTasks = true, page = 0)
         val tasksOnly = render()
         assertEquals(View.GONE, tasksOnly.findViewById<View>(R.id.button_events_switch).visibility)
-        assertEquals(1, flipper(tasksOnly).displayedChild)
+        assertEquals(1, shownPage(tasksOnly))
     }
 
     @Test
@@ -106,5 +114,16 @@ class EventsTasksSwitchTest {
         val block = render(UpdateMode.EVENTS_PAGE)
         assertEquals(1, flipper(block).displayedChild)
         assertTrue(block.findViewById<View>(R.id.events_container).hasOnClickListeners())
+    }
+
+    @Test
+    fun fullRenderNeverUsesSetDisplayedChild() {
+        // The launcher re-applies all cached actions on every partial update, and ViewFlipper replays its
+        // page animation on each setDisplayedChild, even for the same page (seen on a device every tick).
+        // A fresh flipper starts at child 0, so if setDisplayedChild were used for the tasks page it would read 1.
+        setPrefs(showEvents = true, showTasks = true, page = 1)
+        val root = render()
+        assertEquals(1, shownPage(root))
+        assertEquals(0, flipper(root).displayedChild)
     }
 }

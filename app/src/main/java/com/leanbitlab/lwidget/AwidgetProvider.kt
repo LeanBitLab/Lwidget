@@ -7,10 +7,11 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
 import android.os.Bundle
 import android.util.Log
 import android.widget.RemoteViews
-import com.leanbitlab.lwidget.calendar.CalendarFetcher
 import com.leanbitlab.lwidget.render.WidgetRenderer
 import com.leanbitlab.lwidget.stats.SystemStatsFetcher
 import com.leanbitlab.lwidget.tasks.TasksFetcher
@@ -19,9 +20,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicBoolean
 
 enum class UpdateMode {
@@ -33,6 +34,8 @@ class AwidgetProvider : AppWidgetProvider() {
     private val receiverScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        // Safety net for the one-shot refresh alarm: onUpdate also runs on the 30-minute updatePeriodMillis
+        scheduleWork(context)
         StepCounterService.startServiceIfEnabled(context)
         runAsync("onUpdate") {
             for (appWidgetId in appWidgetIds) {
@@ -121,7 +124,12 @@ class AwidgetProvider : AppWidgetProvider() {
                 val globalPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
                 val current = FallbackPreferences(widgetPrefs, globalPrefs).getInt("events_page", 0)
                 widgetPrefs.edit().putInt("events_page", if (current == 1) 0 else 1).apply()
-                updateAppWidget(context, AppWidgetManager.getInstance(context), widgetId, UpdateMode.EVENTS_PAGE)
+                val appWidgetManager = AppWidgetManager.getInstance(context)
+                updateAppWidget(context, appWidgetManager, widgetId, UpdateMode.EVENTS_PAGE)
+                // Once the switch animation is done, replace the cached setDisplayedChild with a full render
+                // (page by visibility); else every later partial update would replay the animation.
+                delay(PAGE_SWITCH_SETTLE_MS)
+                updateAppWidget(context, appWidgetManager, widgetId, UpdateMode.FULL)
             }
             return
         }
@@ -154,6 +162,8 @@ class AwidgetProvider : AppWidgetProvider() {
                         appWidgetIds.forEach { updateAppWidget(context, appWidgetManager, it, UpdateMode.FULL) }
                     }
                     intent.action == ACTION_BATTERY_UPDATE -> {
+                        // Re-arm the one-shot refresh (also pushes it back while the service keeps us fresh)
+                        if (appWidgetIds.isNotEmpty()) scheduleWork(context)
                         appWidgetIds.forEach { updateAppWidget(context, appWidgetManager, it, UpdateMode.TICK) }
                     }
                     intent.action == StepCounterService.ACTION_STEP_UPDATE -> {
@@ -180,16 +190,7 @@ class AwidgetProvider : AppWidgetProvider() {
 
     private fun cancelWork(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val intent = Intent(context, AwidgetProvider::class.java).apply {
-            action = ACTION_BATTERY_UPDATE
-        }
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            500,
-            intent,
-            PendingIntent.FLAG_IMMUTABLE
-        )
-        alarmManager.cancel(pendingIntent)
+        alarmManager.cancel(refreshAlarmIntent(context))
     }
 
     companion object {
@@ -199,31 +200,45 @@ class AwidgetProvider : AppWidgetProvider() {
         /** goAsync() broadcasts must finish well inside the ~10s system limit. */
         private const val ASYNC_BUDGET_MS = 8_000L
 
+        /** Longer than the Events/Tasks page animation (events_page_in: 150 ms offset + 170 ms). */
+        private const val PAGE_SWITCH_SETTLE_MS = 600L
+
+        /** The refresh alarm's intent; scheduleWork and cancelWork must build the same one. */
+        private fun refreshAlarmIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+            context,
+            500,
+            Intent(context, AwidgetProvider::class.java).apply { action = ACTION_BATTERY_UPDATE },
+            PendingIntent.FLAG_IMMUTABLE
+        )
+
+        const val DEFAULT_INTERVAL_MINUTES = 5f
+        private const val CHARGING_INTERVAL_MS = 60_000L
+        private const val ALARM_WINDOW_MS = 60_000L
+
+        /** Time to the next refresh: one minute while charging (the level moves fast and power is free), else the user's interval. */
+        internal fun refreshIntervalMillis(context: Context): Long {
+            val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            if (battery?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) == BatteryManager.BATTERY_STATUS_CHARGING) {
+                return CHARGING_INTERVAL_MS
+            }
+            val prefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
+            val intervalMinutes = prefs.getFloat("update_interval", DEFAULT_INTERVAL_MINUTES)
+            return (intervalMinutes * 60f * 1000f).toLong().coerceAtLeast(60_000L)
+        }
+
         /**
-         * (Re)schedules the periodic refresh. setInexactRepeating replaces any existing alarm
-         * for the same PendingIntent, so this is safe to call whenever the interval changes.
+         * Arms the next refresh. Without the keep-alive service this timer is the only thing that updates
+         * battery, so it is a one-shot alarm re-armed on every battery update: the widget is at most one
+         * interval old. An inexact repeating alarm slipped up to 75% of an interval each cycle.
+         * RTC never wakes the phone, so the timer costs nothing while it sleeps.
          */
         fun scheduleWork(context: Context) {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val intent = Intent(context, AwidgetProvider::class.java).apply {
-                action = ACTION_BATTERY_UPDATE
-            }
-            val pendingIntent = PendingIntent.getBroadcast(
-                context,
-                500,
-                intent,
-                PendingIntent.FLAG_IMMUTABLE
-            )
-
-            val prefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-            val intervalMinutes = prefs.getFloat("update_interval", 15f)
-            val intervalMillis = (intervalMinutes * 60f * 1000f).toLong().coerceAtLeast(60000L)
-
-            alarmManager.setInexactRepeating(
+            alarmManager.setWindow(
                 AlarmManager.RTC,
-                System.currentTimeMillis() + intervalMillis,
-                intervalMillis,
-                pendingIntent
+                System.currentTimeMillis() + refreshIntervalMillis(context),
+                ALARM_WINDOW_MS,
+                refreshAlarmIntent(context)
             )
         }
 
@@ -235,41 +250,6 @@ class AwidgetProvider : AppWidgetProvider() {
         const val ACTION_BATTERY_UPDATE = SystemStatsFetcher.ACTION_BATTERY_UPDATE
         const val PERMISSION_READ_TASKS_ORG = TasksFetcher.PERMISSION_READ_TASKS_ORG
         const val PERMISSION_READ_TASKS_ASTRID = TasksFetcher.PERMISSION_READ_TASKS_ASTRID
-
-        data class EventInfo(
-            val id: Long,
-            val title: String,
-            val begin: Long,
-            val end: Long,
-            val isLocal: Boolean,
-            val isAllDay: Boolean = false
-        )
-
-        @Suppress("UnusedPrivateMember")
-        private fun getFormatter(pattern: String) = CalendarFetcher.getFormatter(pattern)
-
-        internal fun isEventRelevant(event: EventInfo, now: Long, today: LocalDate): Boolean {
-            val mapped = CalendarFetcher.EventInfo(event.id, event.title, event.begin, event.end, event.isLocal, event.isAllDay)
-            return CalendarFetcher.isEventRelevant(mapped, now, today)
-        }
-
-        internal fun formatEventTimeText(
-            context: Context,
-            event: EventInfo,
-            today: LocalDate = LocalDate.now(),
-            showDayAbbr: Boolean = true,
-            is24Hour: Boolean = false
-        ): String {
-            val mapped = CalendarFetcher.EventInfo(event.id, event.title, event.begin, event.end, event.isLocal, event.isAllDay)
-            return CalendarFetcher.formatEventTimeText(context, mapped, today, showDayAbbr, is24Hour)
-        }
-
-        internal fun calculateDailySteps(
-            totalSteps: Float,
-            baselineSteps: Float,
-            savedDate: String,
-            today: String = LocalDate.now().toString()
-        ): Int = SystemStatsFetcher.calculateDailySteps(totalSteps, baselineSteps, savedDate, today)
 
         fun buildAppWidgetRemoteViews(context: Context, appWidgetId: Int, mode: UpdateMode = UpdateMode.FULL): RemoteViews =
             WidgetRenderer.buildRemoteViews(context, appWidgetId, mode)

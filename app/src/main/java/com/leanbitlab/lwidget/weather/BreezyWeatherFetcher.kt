@@ -2,11 +2,42 @@ package com.leanbitlab.lwidget.weather
 
 import android.content.Context
 import kotlinx.serialization.json.Json
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 object BreezyWeatherFetcher {
 
     private const val PREFS_NAME = "lwidget_breezy_weather_data"
     private const val KEY_WEATHER_JSON = "weather_json"
+
+    val RAIN_CODES = setOf(500, 501, 502, 503, 504, 511, 520, 521, 522, 531)
+    val SNOW_CODES = setOf(600, 601, 602, 611, 612, 615, 616, 620, 621, 622)
+    val STORM_CODES = setOf(210, 211, 212, 221, 230, 231, 232)
+
+    /**
+     * The first rain/snow/storm day within the coming week, with its offset from [today] (0 = today).
+     * Gadgetbridge forecasts start the day after the payload's timestamp (Breezy drops today),
+     * so an old payload is shifted and days already past are skipped.
+     */
+    fun firstWarning(
+        data: BreezyGadgetbridgeData,
+        today: LocalDate = LocalDate.now(),
+        zone: ZoneId = ZoneId.systemDefault()
+    ): Pair<BreezyGadgetbridgeDailyForecast, Int>? {
+        val forecasts = data.forecasts ?: return null
+        val sentOn = data.timestamp?.let { Instant.ofEpochSecond(it.toLong()).atZone(zone).toLocalDate() } ?: today
+        val daysOld = ChronoUnit.DAYS.between(sentOn, today).toInt()
+        for ((index, forecast) in forecasts.withIndex()) {
+            val offset = index + 1 - daysOld
+            if (offset < 0) continue
+            if (offset > 6) break
+            val code = forecast.conditionCode ?: continue
+            if (code in RAIN_CODES || code in SNOW_CODES || code in STORM_CODES) return forecast to offset
+        }
+        return null
+    }
 
     private val json = Json {
         ignoreUnknownKeys = true

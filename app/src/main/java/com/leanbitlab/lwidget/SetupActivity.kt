@@ -211,18 +211,7 @@ class SetupActivity : AppCompatActivity() {
         }
     }
 
-    private fun hasUsageStatsPermission(): Boolean {
-        val appOps = getSystemService(Context.APP_OPS_SERVICE) as android.app.AppOpsManager
-        val opMode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            appOps.unsafeCheckOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS,
-                android.os.Process.myUid(), packageName)
-        } else {
-            @Suppress("DEPRECATION")
-            appOps.checkOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS,
-                android.os.Process.myUid(), packageName)
-        }
-        return opMode == android.app.AppOpsManager.MODE_ALLOWED
-    }
+    private fun hasUsageStatsPermission(): Boolean = com.leanbitlab.lwidget.stats.SystemStatsFetcher.hasUsageStatsPermission(this)
 
     private fun finishSetup() {
         prefs.edit().putBoolean("is_first_launch", false).apply()

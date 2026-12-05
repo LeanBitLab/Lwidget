@@ -70,7 +70,6 @@
     <string name="github_source_code">Code source (GitHub)</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="perm_usage_access_title">Veuillez autoriser l\'accès aux données d\'utilisation</string>
-    <string name="error_max_subset_items">Maximum 6 éléments autorisés.</string>
     <string name="no_perm">Pas d\'autorisation</string>
     <string name="error">Erreur</string>
     <string name="format_12h">12 heures</string>
@@ -155,6 +154,7 @@
     <string name="label_tomorrow_time">Demain %1$s</string>
     <string name="label_overdue">En retard</string>
     <string name="widget_no_events_today">Aucun événement aujourd\'hui</string>
+    <string name="widget_no_tasks">Aucune tâche en cours</string>
     <string name="widget_tap_grant_calendar">Appuyez pour autoriser l\'accès au calendrier</string>
     <string name="widget_tap_grant_tasks">Appuyez pour autoriser l\'accès à Tasks.org</string>
     <string name="weather_rain_today">Pluie aujourd\'hui</string>
@@ -166,7 +166,6 @@
     <string name="weather_storm_today">Orage aujourd\'hui</string>
     <string name="weather_storm_tomorrow">Orage demain</string>
     <string name="weather_storm_on">Orage %1$s</string>
-    <string name="weather_warning">Alerte</string>
     <string name="weather_unknown">Inconnu</string>
     <string name="temp_unit_celsius">Celsius (°C)</string>
     <string name="temp_unit_fahrenheit">Fahrenheit (°F)</string>

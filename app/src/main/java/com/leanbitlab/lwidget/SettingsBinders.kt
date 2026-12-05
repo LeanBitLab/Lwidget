@@ -49,10 +49,6 @@ internal fun MainActivity.bindToggle(
         if (buttonView.isPressed) {
             buttonView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
         }
-        if (isChecked && !checkLimit()) {
-            switch.isChecked = false
-            return@setOnCheckedChangeListener
-        }
         prefs.edit().putBoolean(prefShowKey, isChecked).apply()
         onChanged?.invoke(isChecked)
         updateWidget()
@@ -101,15 +97,7 @@ internal fun MainActivity.bindSelector(
     val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, options)
     autoCompleteTextView.setAdapter(adapter)
 
-    if (prefKey == "world_clock_zone_str") {
-        val currentVal = prefs.getString(prefKey, "UTC") ?: "UTC"
-        autoCompleteTextView.setText(currentVal, false)
-        autoCompleteTextView.setOnItemClickListener { _, _, position, _ ->
-            val selected = options.getOrElse(position) { "UTC" }
-            prefs.edit().putString(prefKey, selected).apply()
-            updateWidget()
-        }
-    } else if (prefKey == "clock_app_package" || prefKey == "calendar_app_package") {
+    if (prefKey == "clock_app_package" || prefKey == "calendar_app_package") {
         val appPackages = if (prefKey == "clock_app_package") clockAppPackages else calendarAppPackages
         val currentVal = prefs.getString(prefKey, "default") ?: "default"
         val currentIdx = appPackages.indexOf(currentVal).coerceAtLeast(0)
@@ -231,24 +219,6 @@ internal fun MainActivity.updateFeatureRowVisibility(switch: SwitchMaterial, isC
     rowIds.forEach { id ->
         findViewById<View>(id)?.visibility = if (isChecked) View.VISIBLE else View.GONE
     }
-}
-
-internal fun MainActivity.checkLimit(): Boolean {
-    // Subset Limit: items in the right-side widget column
-    val subsetCount = contentSwitches.count { 
-        it.isChecked && (it.tag in listOf("battery", "weather_condition", "temp", "data", "storage", "ram", "steps", "screen_time"))
-    }
-    
-    if (subsetCount > 8) {
-        com.google.android.material.snackbar.Snackbar.make(
-            findViewById(R.id.fab_update), 
-            getString(R.string.error_max_subset_items), 
-            com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
-        ).show()
-        return false
-    }
-
-    return true
 }
 
 internal fun MainActivity.updateToggleAvailability() {

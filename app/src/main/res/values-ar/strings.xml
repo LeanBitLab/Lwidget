@@ -67,7 +67,6 @@
     <string name="github_source_code">المصدر (GitHub)</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="perm_usage_access_title">يرجى منح إذن الوصول إلى بيانات الاستخدام</string>
-    <string name="error_max_subset_items">الحد الأقصى المسموح به هو 6 عناصر.</string>
     <string name="no_perm">بدون إذن</string>
     <string name="error">خطأ</string>
     <string name="format_12h">12 ساعة</string>
@@ -155,6 +154,7 @@
     <string name="label_tomorrow_time">غدًا %1$s</string>
     <string name="label_overdue">متأخرة</string>
     <string name="widget_no_events_today">لا أحداث اليوم</string>
+    <string name="widget_no_tasks">لا مهام مفتوحة</string>
     <string name="widget_tap_grant_calendar">انقر لمنح إذن التقويم</string>
     <string name="widget_tap_grant_tasks">انقر لمنح إذن Tasks.org</string>
     <string name="weather_rain_today">مطر اليوم</string>
@@ -166,7 +166,6 @@
     <string name="weather_storm_today">عاصفة اليوم</string>
     <string name="weather_storm_tomorrow">عاصفة غدًا</string>
     <string name="weather_storm_on">عاصفة يوم %1$s</string>
-    <string name="weather_warning">تحذير</string>
     <string name="weather_unknown">غير معروف</string>
     <string name="temp_unit_celsius">مئوية (°C)</string>
     <string name="temp_unit_fahrenheit">فهرنهايت (°F)</string>

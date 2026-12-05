@@ -20,7 +20,6 @@ package com.leanbitlab.lwidget
 
 import android.util.Log
 import android.content.Intent
-import androidx.browser.customtabs.CustomTabsIntent
 import android.content.pm.PackageManager
 import android.view.View
 import androidx.core.app.ActivityCompat
@@ -186,9 +185,7 @@ internal fun MainActivity.setupWeatherSection() {
                     getString(R.string.msg_breezy_required),
                     com.google.android.material.snackbar.Snackbar.LENGTH_LONG
                 ).setAction(getString(R.string.action_install)) {
-                    try {
-                        CustomTabsIntent.Builder().build().launchUrl(this@setupWeatherSection, android.net.Uri.parse("https://github.com/breezy-weather/breezy-weather/releases"))
-                    } catch (e: Exception) { android.util.Log.w("MainActivity", "Failed to open BreezyWeather releases page", e) }
+                    openUrl("https://github.com/breezy-weather/breezy-weather/releases")
                 }.show()
                 return@setOnCheckedChangeListener
             }
@@ -202,10 +199,6 @@ internal fun MainActivity.setupWeatherSection() {
                     }
                     .setNegativeButton(getString(R.string.dialog_cancel), null)
                     .show()
-                return@setOnCheckedChangeListener
-            }
-            if (!checkLimit()) {
-                weatherSwitch.isChecked = false
                 return@setOnCheckedChangeListener
             }
         }
