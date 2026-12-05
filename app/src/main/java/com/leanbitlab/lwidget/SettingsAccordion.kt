@@ -18,9 +18,9 @@
 
 package com.leanbitlab.lwidget
 
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import android.content.Context
 import android.view.View
-import android.widget.AutoCompleteTextView
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.TextView
@@ -213,12 +213,11 @@ internal fun MainActivity.bindFoldedSection(
     // Selector row setup (the world clock time zone uses bindTimezoneSearch instead)
     if (selectorRowId != null && selectorOptions != null && prefSelectorKey != null) {
         val selectorRowInner = findViewById<View>(selectorRowId)
-        val autoCompleteTextView = selectorRowInner.findViewById<AutoCompleteTextView>(R.id.row_value)
+        val autoCompleteTextView = selectorRowInner.findViewById<MaterialAutoCompleteTextView>(R.id.row_value)
         val selectorLabel = selectorRowInner.findViewById<TextView>(R.id.row_label)
         selectorLabel.text = title
 
-        val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, selectorOptions)
-        autoCompleteTextView.setAdapter(adapter)
+        autoCompleteTextView.setSimpleItems(selectorOptions.toTypedArray())
 
         val currentIdx = prefs.getInt(prefSelectorKey, defSelectorIdx)
         autoCompleteTextView.setText(selectorOptions.getOrElse(currentIdx) { selectorOptions[defSelectorIdx] }, false)
