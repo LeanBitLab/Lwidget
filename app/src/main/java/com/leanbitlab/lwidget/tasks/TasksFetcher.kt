@@ -54,7 +54,7 @@ object TasksFetcher {
                     val title = cursor.getString(titleIdx) ?: context.getString(R.string.widget_no_title)
                     tasks.add(TaskData(title, dueMillis))
                 }
-            }
+            } ?: return null
         } catch (e: Exception) {
             android.util.Log.w("TasksFetcher", "Failed to read Tasks.org tasks", e)
             return null
