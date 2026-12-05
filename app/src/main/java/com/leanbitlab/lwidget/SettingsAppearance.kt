@@ -18,8 +18,8 @@
 
 package com.leanbitlab.lwidget
 
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import android.view.View
-import android.widget.AutoCompleteTextView
 import android.widget.TextView
 
 private data class LanguageOption(val code: String, val displayName: String)
@@ -159,11 +159,10 @@ internal fun MainActivity.setupLanguageSection() {
 
     val row = findViewById<View>(R.id.row_app_language) ?: return
     val tvTitle = row.findViewById<TextView>(R.id.row_label)
-    val autoCompleteTextView = row.findViewById<AutoCompleteTextView>(R.id.row_value)
+    val autoCompleteTextView = row.findViewById<MaterialAutoCompleteTextView>(R.id.row_value)
 
     tvTitle.text = getString(R.string.section_app_language)
-    val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, languageLabels)
-    autoCompleteTextView.setAdapter(adapter)
+    autoCompleteTextView.setSimpleItems(languageLabels.toTypedArray())
     autoCompleteTextView.setText(languageLabels[currentIdx], false)
 
     autoCompleteTextView.setOnItemClickListener { _, _, position, _ ->

@@ -18,8 +18,8 @@
 
 package com.leanbitlab.lwidget
 
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import android.view.View
-import android.widget.AutoCompleteTextView
 import android.widget.TextView
 import android.view.ViewGroup
 import com.google.android.material.slider.Slider
@@ -89,12 +89,11 @@ internal fun MainActivity.bindSelector(
 ) {
     val row = findViewById<View>(viewId)
     val tvTitle = row.findViewById<TextView>(R.id.row_label)
-    val autoCompleteTextView = row.findViewById<AutoCompleteTextView>(R.id.row_value)
+    val autoCompleteTextView = row.findViewById<MaterialAutoCompleteTextView>(R.id.row_value)
 
     tvTitle.text = title
 
-    val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, options)
-    autoCompleteTextView.setAdapter(adapter)
+    autoCompleteTextView.setSimpleItems(options.toTypedArray())
 
     if (prefKey == "clock_app_package" || prefKey == "calendar_app_package") {
         val appPackages = if (prefKey == "clock_app_package") clockAppPackages else calendarAppPackages
