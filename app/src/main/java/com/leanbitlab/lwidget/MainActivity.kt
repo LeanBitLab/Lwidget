@@ -208,7 +208,7 @@ class MainActivity : AppCompatActivity() {
             else -> !isSystemInNightMode
         }
 
-        val useDynamicColors = prefs.getBoolean("use_dynamic_colors", true)
+        val useDynamicColors = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && prefs.getBoolean("use_dynamic_colors", true)
         val bgColorIdx = prefs.getInt("bg_color_idx", 0)
         val bgOpacity = prefs.getFloat("bg_opacity", 85f)
         val textPrimaryIdx = prefs.getInt("text_color_primary_idx", 0)
@@ -321,8 +321,6 @@ class MainActivity : AppCompatActivity() {
                  ContextCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION) == PackageManager.PERMISSION_GRANTED
              if (hasActivityPerm) {
                  prefs.edit().putBoolean("show_steps", true).apply()
-                 val globalPrefs = getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-                 globalPrefs.edit().putBoolean("show_steps", true).apply()
                  val stepsToggle = findViewById<View>(R.id.row_steps_toggle)
                  stepsToggle?.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.row_switch)?.isChecked = true
                  findViewById<View>(R.id.row_steps_size)?.visibility = View.VISIBLE
@@ -436,7 +434,7 @@ class MainActivity : AppCompatActivity() {
         bindNestedCard(R.id.header_changelog, "", R.id.content_changelog, "section_changelog_expanded", R.id.chevron_changelog)
 
         // Advanced Section
-        bindSlider(R.id.row_update_interval, getString(R.string.row_update_interval), "update_interval", 15f, 1f, 60f, "m") {
+        bindSlider(R.id.row_update_interval, getString(R.string.row_update_interval), "update_interval", AwidgetProvider.DEFAULT_INTERVAL_MINUTES, 1f, 60f, "m") {
             // The repeating alarm only reads the interval when scheduled, so reschedule it now
             val ids = AppWidgetManager.getInstance(this).getAppWidgetIds(ComponentName(this, AwidgetProvider::class.java))
             if (ids.isNotEmpty()) AwidgetProvider.scheduleWork(this)
@@ -452,11 +450,11 @@ class MainActivity : AppCompatActivity() {
         tvVersion.text = getString(R.string.changelog_version, versionName)
 
         findViewById<View>(R.id.tv_website_link)?.setOnClickListener {
-            CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse("https://leanbitlab.github.io/LeanBitLab/"))
+            openUrl("https://leanbitlab.github.io/LeanBitLab/")
         }
 
         findViewById<View>(R.id.tv_github_link).setOnClickListener {
-            CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse("https://github.com/LeanBitLab/Lwidget"))
+            openUrl("https://github.com/LeanBitLab/Lwidget")
         }
 
         listOf(
@@ -467,12 +465,12 @@ class MainActivity : AppCompatActivity() {
             R.id.tv_youtube_link to "https://www.youtube.com/@LeanBitLab"
         ).forEach { (id, url) ->
             findViewById<View>(id).setOnClickListener {
-                CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse(url))
+                openUrl(url)
             }
         }
 
         findViewById<View>(R.id.tv_privacy_policy).setOnClickListener {
-            CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, android.net.Uri.parse("https://github.com/LeanBitLab/Lwidget/wiki/Privacy-Policy"))
+            openUrl("https://github.com/LeanBitLab/Lwidget/wiki/Privacy-Policy")
         }
     }
 
@@ -525,3 +523,13 @@ class MainActivity : AppCompatActivity() {
 }
 
 private const val WIDGET_UPDATE_DEBOUNCE_MS = 120L
+
+/** Opens [url] in a Custom Tab; logs instead of crashing when no browser can handle it. */
+internal fun MainActivity.openUrl(url: String) {
+    try {
+        CustomTabsIntent.Builder().build().launchUrl(this, android.net.Uri.parse(url))
+    } catch (e: Exception) {
+        // No browser (ActivityNotFoundException) or a handler that refuses us (SecurityException)
+        Log.w("MainActivity", "Could not open $url", e)
+    }
+}

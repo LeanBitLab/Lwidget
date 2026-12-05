@@ -96,7 +96,6 @@ internal fun MainActivity.bindFoldedSection(
     boldRowId: Int? = null,
     isContent: Boolean = false,
     subSettingsContainerId: Int? = null,
-    validateToggle: ((Boolean) -> Boolean)? = null,
     onChanged: ((Boolean) -> Unit)? = null
 ): SwitchMaterial {
     val header = findViewById<View>(headerId)
@@ -160,14 +159,6 @@ internal fun MainActivity.bindFoldedSection(
 
     // Internal listener - handles visibility with animation
     toggleSwitch.setOnCheckedChangeListener { _, isChecked ->
-        if (isChecked && !checkLimit()) {
-            toggleSwitch.isChecked = false
-            return@setOnCheckedChangeListener
-        }
-        if (validateToggle?.invoke(isChecked) == false) {
-            toggleSwitch.isChecked = !isChecked
-            return@setOnCheckedChangeListener
-        }
         prefs.edit().putBoolean(prefShowKey, isChecked).apply()
         subSettings?.alpha = if (isChecked) 1.0f else 0.4f
         updateToggleCardStyle(toggleCard, isChecked)
@@ -213,8 +204,8 @@ internal fun MainActivity.bindFoldedSection(
         }
     }
 
-    // Selector row setup (skip world clock timezone - uses custom search layout)
-    if (selectorRowId != null && selectorOptions != null && prefSelectorKey != null && prefSelectorKey != "world_clock_zone_str") {
+    // Selector row setup (the world clock time zone uses bindTimezoneSearch instead)
+    if (selectorRowId != null && selectorOptions != null && prefSelectorKey != null) {
         val selectorRowInner = findViewById<View>(selectorRowId)
         val autoCompleteTextView = selectorRowInner.findViewById<AutoCompleteTextView>(R.id.row_value)
         val selectorLabel = selectorRowInner.findViewById<TextView>(R.id.row_label)
@@ -223,25 +214,13 @@ internal fun MainActivity.bindFoldedSection(
         val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, selectorOptions)
         autoCompleteTextView.setAdapter(adapter)
 
-        if (prefSelectorKey == "world_clock_zone_str") {
-            val currentVal = prefs.getString(prefSelectorKey, "UTC") ?: "UTC"
-            autoCompleteTextView.setText(currentVal, false)
-            autoCompleteTextView.setOnItemClickListener { _, _, position, _ ->
-                val selected = selectorOptions.getOrElse(position) { "UTC" }
-                prefs.edit().putString(prefSelectorKey, selected).apply()
-                updateWidget()
-                selectorRowInner.clearFocus()
-                autoCompleteTextView.clearFocus()
-            }
-        } else {
-            val currentIdx = prefs.getInt(prefSelectorKey, defSelectorIdx)
-            autoCompleteTextView.setText(selectorOptions.getOrElse(currentIdx) { selectorOptions[defSelectorIdx] }, false)
-            autoCompleteTextView.setOnItemClickListener { _, _, position, _ ->
-                prefs.edit().putInt(prefSelectorKey, position).apply()
-                updateWidget()
-                selectorRowInner.clearFocus()
-                autoCompleteTextView.clearFocus()
-            }
+        val currentIdx = prefs.getInt(prefSelectorKey, defSelectorIdx)
+        autoCompleteTextView.setText(selectorOptions.getOrElse(currentIdx) { selectorOptions[defSelectorIdx] }, false)
+        autoCompleteTextView.setOnItemClickListener { _, _, position, _ ->
+            prefs.edit().putInt(prefSelectorKey, position).apply()
+            updateWidget()
+            selectorRowInner.clearFocus()
+            autoCompleteTextView.clearFocus()
         }
 
         // Clear focus/dropdown shade when dismissed

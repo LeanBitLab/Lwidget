@@ -1,6 +1,7 @@
 package com.leanbitlab.lwidget
 
 import androidx.test.core.app.ApplicationProvider
+import com.leanbitlab.lwidget.calendar.CalendarFetcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -27,7 +28,7 @@ class AwidgetCalendarEventsTest {
             val beginUtcMillis = targetDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
             val endUtcMillis = targetDate.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
-            val event = AwidgetProvider.Companion.EventInfo(
+            val event = CalendarFetcher.EventInfo(
                 id = 1L,
                 title = "Conference",
                 begin = beginUtcMillis,
@@ -37,7 +38,7 @@ class AwidgetCalendarEventsTest {
             )
 
             // 1. On the day of the event (Sept 15), it must show "Today"
-            val textToday = AwidgetProvider.Companion.formatEventTimeText(
+            val textToday = CalendarFetcher.formatEventTimeText(
                 context = ApplicationProvider.getApplicationContext(),
                 event = event,
                 today = LocalDate.of(2026, 9, 15),
@@ -46,7 +47,7 @@ class AwidgetCalendarEventsTest {
             assertEquals("Today", textToday)
 
             // 2. On the day before the event (Sept 14), it must show "Tomorrow"
-            val textTomorrow = AwidgetProvider.Companion.formatEventTimeText(
+            val textTomorrow = CalendarFetcher.formatEventTimeText(
                 context = ApplicationProvider.getApplicationContext(),
                 event = event,
                 today = LocalDate.of(2026, 9, 14),
@@ -55,7 +56,7 @@ class AwidgetCalendarEventsTest {
             assertEquals("Tomorrow", textTomorrow)
 
             // 3. Five days before the event (Sept 10), it must show the day ("15/Tue")
-            val textNear = AwidgetProvider.Companion.formatEventTimeText(
+            val textNear = CalendarFetcher.formatEventTimeText(
                 context = ApplicationProvider.getApplicationContext(),
                 event = event,
                 today = LocalDate.of(2026, 9, 10),
@@ -78,7 +79,7 @@ class AwidgetCalendarEventsTest {
             val beginUtcMillis = targetDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
             val endUtcMillis = targetDate.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
-            val event = AwidgetProvider.Companion.EventInfo(
+            val event = CalendarFetcher.EventInfo(
                 id = 2L,
                 title = "National Holiday",
                 begin = beginUtcMillis,
@@ -87,7 +88,7 @@ class AwidgetCalendarEventsTest {
                 isAllDay = true
             )
 
-            val textToday = AwidgetProvider.Companion.formatEventTimeText(
+            val textToday = CalendarFetcher.formatEventTimeText(
                 context = ApplicationProvider.getApplicationContext(),
                 event = event,
                 today = LocalDate.of(2026, 9, 15),
@@ -95,7 +96,7 @@ class AwidgetCalendarEventsTest {
             )
             assertEquals("Today", textToday)
 
-            val textTomorrow = AwidgetProvider.Companion.formatEventTimeText(
+            val textTomorrow = CalendarFetcher.formatEventTimeText(
                 context = ApplicationProvider.getApplicationContext(),
                 event = event,
                 today = LocalDate.of(2026, 9, 14),
@@ -114,7 +115,7 @@ class AwidgetCalendarEventsTest {
         val beginUtc = startDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         val endUtc = endDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
-        val event = AwidgetProvider.Companion.EventInfo(
+        val event = CalendarFetcher.EventInfo(
             id = 3L,
             title = "Vacation",
             begin = beginUtc,
@@ -124,7 +125,7 @@ class AwidgetCalendarEventsTest {
         )
 
         // On Sept 15, event is ongoing: should show "Today"
-        val textMidway = AwidgetProvider.Companion.formatEventTimeText(
+        val textMidway = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = event,
             today = LocalDate.of(2026, 9, 15)
@@ -132,9 +133,9 @@ class AwidgetCalendarEventsTest {
         assertEquals("Today", textMidway)
 
         // Relevance check
-        assertTrue(AwidgetProvider.Companion.isEventRelevant(event, System.currentTimeMillis(), LocalDate.of(2026, 9, 15)))
-        assertTrue(AwidgetProvider.Companion.isEventRelevant(event, System.currentTimeMillis(), LocalDate.of(2026, 9, 17)))
-        assertFalse(AwidgetProvider.Companion.isEventRelevant(event, System.currentTimeMillis(), LocalDate.of(2026, 9, 18)))
+        assertTrue(CalendarFetcher.isEventRelevant(event, System.currentTimeMillis(), LocalDate.of(2026, 9, 15)))
+        assertTrue(CalendarFetcher.isEventRelevant(event, System.currentTimeMillis(), LocalDate.of(2026, 9, 17)))
+        assertFalse(CalendarFetcher.isEventRelevant(event, System.currentTimeMillis(), LocalDate.of(2026, 9, 18)))
     }
 
     @Test
@@ -143,7 +144,7 @@ class AwidgetCalendarEventsTest {
         val now = today.atTime(21, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() // 9 PM local
 
         // 1. Single-day all day event for today
-        val todayAllDay = AwidgetProvider.Companion.EventInfo(
+        val todayAllDay = CalendarFetcher.EventInfo(
             id = 10L,
             title = "Today All-Day",
             begin = today.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
@@ -152,11 +153,11 @@ class AwidgetCalendarEventsTest {
             isAllDay = true
         )
         assertTrue("Today's all day event must remain relevant even at 9 PM local",
-            AwidgetProvider.Companion.isEventRelevant(todayAllDay, now, today))
+            CalendarFetcher.isEventRelevant(todayAllDay, now, today))
 
         // 2. Single-day all day event for yesterday
         val yesterday = today.minusDays(1)
-        val yesterdayAllDay = AwidgetProvider.Companion.EventInfo(
+        val yesterdayAllDay = CalendarFetcher.EventInfo(
             id = 11L,
             title = "Yesterday All-Day",
             begin = yesterday.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
@@ -165,10 +166,10 @@ class AwidgetCalendarEventsTest {
             isAllDay = true
         )
         assertFalse("Yesterday's all day event must not be relevant today",
-            AwidgetProvider.Companion.isEventRelevant(yesterdayAllDay, now, today))
+            CalendarFetcher.isEventRelevant(yesterdayAllDay, now, today))
 
         // 3. Timed event that already ended
-        val endedTimed = AwidgetProvider.Companion.EventInfo(
+        val endedTimed = CalendarFetcher.EventInfo(
             id = 12L,
             title = "Lunch Meeting",
             begin = now - 3600_000 * 2,
@@ -177,10 +178,10 @@ class AwidgetCalendarEventsTest {
             isAllDay = false
         )
         assertFalse("Past timed event must not be relevant",
-            AwidgetProvider.Companion.isEventRelevant(endedTimed, now, today))
+            CalendarFetcher.isEventRelevant(endedTimed, now, today))
 
         // 4. Timed event in progress
-        val currentTimed = AwidgetProvider.Companion.EventInfo(
+        val currentTimed = CalendarFetcher.EventInfo(
             id = 13L,
             title = "Ongoing Meeting",
             begin = now - 1800_000,
@@ -189,7 +190,7 @@ class AwidgetCalendarEventsTest {
             isAllDay = false
         )
         assertTrue("Active timed event must be relevant",
-            AwidgetProvider.Companion.isEventRelevant(currentTimed, now, today))
+            CalendarFetcher.isEventRelevant(currentTimed, now, today))
     }
 
     @Test
@@ -197,7 +198,7 @@ class AwidgetCalendarEventsTest {
         val today = LocalDate.of(2026, 9, 15) // Tuesday
         // 19:30 local time (7:30 PM)
         val eveningTime = today.atTime(19, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val eveningEvent = AwidgetProvider.Companion.EventInfo(
+        val eveningEvent = CalendarFetcher.EventInfo(
             id = 20L,
             title = "Dinner",
             begin = eveningTime,
@@ -207,7 +208,7 @@ class AwidgetCalendarEventsTest {
         )
 
         // 12-hour mode
-        val text12h = AwidgetProvider.Companion.formatEventTimeText(
+        val text12h = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = eveningEvent,
             today = today,
@@ -217,7 +218,7 @@ class AwidgetCalendarEventsTest {
         assertEquals("Today 7:30", text12h)
 
         // 24-hour mode
-        val text24h = AwidgetProvider.Companion.formatEventTimeText(
+        val text24h = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = eveningEvent,
             today = today,
@@ -228,7 +229,7 @@ class AwidgetCalendarEventsTest {
 
         // Tomorrow in 24-hour mode
         val tomorrow = today.minusDays(1)
-        val textTomorrow24h = AwidgetProvider.Companion.formatEventTimeText(
+        val textTomorrow24h = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = eveningEvent,
             today = tomorrow,
@@ -239,7 +240,7 @@ class AwidgetCalendarEventsTest {
 
         // Near future (within 1 week) with day abbreviation in 24-hour mode
         val threeDaysEarlier = today.minusDays(3) // Saturday
-        val textNear24h = AwidgetProvider.Companion.formatEventTimeText(
+        val textNear24h = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = eveningEvent,
             today = threeDaysEarlier,
@@ -250,7 +251,7 @@ class AwidgetCalendarEventsTest {
 
         // Midnight check (00:15)
         val midnightTime = today.atTime(0, 15).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val midnightEvent = AwidgetProvider.Companion.EventInfo(
+        val midnightEvent = CalendarFetcher.EventInfo(
             id = 21L,
             title = "Midnight Call",
             begin = midnightTime,
@@ -258,7 +259,7 @@ class AwidgetCalendarEventsTest {
             isLocal = true,
             isAllDay = false
         )
-        val midnight12h = AwidgetProvider.Companion.formatEventTimeText(
+        val midnight12h = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = midnightEvent,
             today = today,
@@ -267,7 +268,7 @@ class AwidgetCalendarEventsTest {
         )
         assertEquals("Today 12:15", midnight12h)
 
-        val midnight24h = AwidgetProvider.Companion.formatEventTimeText(
+        val midnight24h = CalendarFetcher.formatEventTimeText(
             context = ApplicationProvider.getApplicationContext(),
             event = midnightEvent,
             today = today,

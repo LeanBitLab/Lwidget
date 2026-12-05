@@ -73,7 +73,6 @@
     <string name="github_source_code">Source Code (GitHub)</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="perm_usage_access_title">Please grant Usage Access for Lwidget</string>
-    <string name="error_max_subset_items">Max 6 of Battery, Weather, Temp, Data, Storage, RAM allowed.</string>
     <string name="no_perm">No Perm</string>
     <string name="error">Err</string>
     <string name="format_12h">12 Hour</string>
@@ -155,6 +154,7 @@
     <string name="label_tomorrow_time">Tomorrow %1$s</string>
     <string name="label_overdue">Overdue</string>
     <string name="widget_no_events_today">No events today</string>
+    <string name="widget_no_tasks">No open tasks</string>
     <string name="widget_tap_grant_calendar">Tap to grant calendar permission</string>
     <string name="widget_tap_grant_tasks">Tap to grant Tasks.org permission</string>
     <string name="weather_rain_today">Rain today</string>
@@ -166,7 +166,6 @@
     <string name="weather_storm_today">Storm today</string>
     <string name="weather_storm_tomorrow">Storm tomorrow</string>
     <string name="weather_storm_on">Storm on %1$s</string>
-    <string name="weather_warning">Warning</string>
     <string name="weather_unknown">Unknown</string>
     <string name="temp_unit_celsius">Celsius (°C)</string>
     <string name="temp_unit_fahrenheit">Fahrenheit (°F)</string>

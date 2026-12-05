@@ -20,7 +20,6 @@ package com.leanbitlab.lwidget
 
 import android.Manifest
 import android.content.Intent
-import androidx.browser.customtabs.CustomTabsIntent
 import android.content.pm.PackageManager
 import android.view.View
 import androidx.core.app.ActivityCompat
@@ -119,13 +118,11 @@ internal fun MainActivity.setupEventsAndTasksSections() {
                 eventsSwitch.isChecked = false
                 return@setOnCheckedChangeListener
             }
-            if (checkLimit()) {
-                prefs.edit().putBoolean("show_events", true).apply()
-                updateFeatureRowVisibility(eventsSwitch, true, R.id.row_events_size, R.id.row_events_day_abbr, R.id.row_events_calendar_app)
-                updateWidget()
-                updateToggleAvailability()
-                checkAllPermissions()
-            } else { eventsSwitch.isChecked = false }
+            prefs.edit().putBoolean("show_events", true).apply()
+            updateFeatureRowVisibility(eventsSwitch, true, R.id.row_events_size, R.id.row_events_day_abbr, R.id.row_events_calendar_app)
+            updateWidget()
+            updateToggleAvailability()
+            checkAllPermissions()
         } else {
             prefs.edit().putBoolean("show_events", false).apply()
             updateFeatureRowVisibility(eventsSwitch, false, R.id.row_events_size, R.id.row_events_day_abbr, R.id.row_events_calendar_app)
@@ -146,7 +143,7 @@ internal fun MainActivity.setupEventsAndTasksSections() {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=org.tasks")))
                     } catch (e: Exception) {
-                        CustomTabsIntent.Builder().build().launchUrl(this@setupEventsAndTasksSections, android.net.Uri.parse("https://play.google.com/store/apps/details?id=org.tasks"))
+                        openUrl("https://play.google.com/store/apps/details?id=org.tasks")
                     }
                 }.show()
                 return@setOnCheckedChangeListener
@@ -154,13 +151,11 @@ internal fun MainActivity.setupEventsAndTasksSections() {
             if (ContextCompat.checkSelfPermission(this, AwidgetProvider.PERMISSION_READ_TASKS_ORG) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, arrayOf(AwidgetProvider.PERMISSION_READ_TASKS_ORG), 101)
             }
-            if (checkLimit()) {
-                prefs.edit().putBoolean("show_tasks", true).apply()
-                updateFeatureRowVisibility(tasksSwitch, true, R.id.row_tasks_size)
-                updateWidget()
-                updateToggleAvailability()
-                checkAllPermissions()
-            } else { tasksSwitch.isChecked = false }
+            prefs.edit().putBoolean("show_tasks", true).apply()
+            updateFeatureRowVisibility(tasksSwitch, true, R.id.row_tasks_size)
+            updateWidget()
+            updateToggleAvailability()
+            checkAllPermissions()
         } else {
             prefs.edit().putBoolean("show_tasks", false).apply()
             updateFeatureRowVisibility(tasksSwitch, false, R.id.row_tasks_size)

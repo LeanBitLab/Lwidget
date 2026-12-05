@@ -25,20 +25,21 @@ object TasksFetcher {
 
     data class TaskData(val title: String, val dueMillis: Long)
 
-    fun fetchActiveTasks(context: Context, limit: Int): List<TaskData> {
+    /** Open tasks, due ones first; null when Tasks.org could not be read (so "no tasks" is never claimed falsely). */
+    fun fetchActiveTasks(context: Context, limit: Int): List<TaskData>? {
         val tasks = mutableListOf<TaskData>()
         val taskUri = android.net.Uri.parse("content://org.tasks/tasks")
         val selection = "completed=0 AND deleted=0"
         try {
-            context.contentResolver.query(taskUri, TASK_PROJECTION, selection, null, "dueDate ASC")?.use { cursor ->
+            context.contentResolver.query(taskUri, TASK_PROJECTION, selection, null, null)?.use { cursor ->
                 val titleIdx = cursor.getColumnIndex("title")
                 val compIdx = cursor.getColumnIndex("completed")
                 val delIdx = cursor.getColumnIndex("deleted")
                 val dueIdx = cursor.getColumnIndex("dueDate")
 
-                if (titleIdx == -1) return emptyList()
+                if (titleIdx == -1) return null
 
-                while (cursor.moveToNext() && tasks.size < limit) {
+                while (cursor.moveToNext()) {
                     val completed = if (compIdx >= 0) cursor.getString(compIdx) else null
                     val deleted = if (delIdx >= 0) cursor.getString(delIdx) else null
                     val dueMillis = if (dueIdx >= 0) cursor.getLong(dueIdx) else 0L
@@ -55,9 +56,12 @@ object TasksFetcher {
                 }
             }
         } catch (e: Exception) {
-            // Return empty list on failure
+            android.util.Log.w("TasksFetcher", "Failed to read Tasks.org tasks", e)
+            return null
         }
-        return tasks
+        // Sorted here, not by the provider: "dueDate ASC" puts undated tasks (dueDate 0) first,
+        // so with many of them, overdue and due tasks fell off the list.
+        return tasks.sortedWith(compareBy({ it.dueMillis <= 0 }, { it.dueMillis })).take(limit)
     }
 
     fun formatDueSuffix(context: Context, dueMillis: Long): String {
@@ -106,17 +110,28 @@ object TasksFetcher {
             return
         }
 
-        val tasks = fetchActiveTasks(context, eventViews.size)
+        val tasks = fetchActiveTasks(context, eventViews.size) ?: run {
+            for (viewId in eventViews) views.setViewVisibility(viewId, android.view.View.GONE)
+            return
+        }
 
+        val taskIntent = com.leanbitlab.lwidget.render.WidgetRenderer.getLaunchIntent(context, "org.tasks")
         if (tasks.isEmpty()) {
-            for (viewId in eventViews) {
-                views.setViewVisibility(viewId, android.view.View.GONE)
+            // Same empty state as events, so the tasks page is never blank
+            views.setTextViewText(eventViews[0], context.getString(R.string.widget_no_tasks))
+            primaryColor.applyTextColor(views, eventViews[0])
+            views.setTextViewTextSize(eventViews[0], android.util.TypedValue.COMPLEX_UNIT_SP, textSizeSp)
+            views.setViewVisibility(eventViews[0], android.view.View.VISIBLE)
+            if (taskIntent != null) {
+                views.setOnClickPendingIntent(eventViews[0], PendingIntent.getActivity(context, 1000, taskIntent, PendingIntent.FLAG_IMMUTABLE))
+            }
+            for (j in 1 until eventViews.size) {
+                views.setViewVisibility(eventViews[j], android.view.View.GONE)
             }
             return
         }
 
         val accentColor = context.getColor(R.color.widget_outline)
-        val taskIntent = com.leanbitlab.lwidget.render.WidgetRenderer.getLaunchIntent(context, "org.tasks")
         for (i in tasks.indices) {
             val task = tasks[i]
             val dueSuffix = formatDueSuffix(context, task.dueMillis)

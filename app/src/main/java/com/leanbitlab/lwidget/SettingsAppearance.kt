@@ -122,7 +122,7 @@ internal fun MainActivity.setupThemeSection(colorOptions: List<String>) {
     outlineSliderRow.visibility = if (prefs.getInt("outline_color_idx", 0) == 2) View.VISIBLE else View.GONE
 
     // Apply initial dynamic colors visibility
-    updateColorVisibility(prefs.getBoolean("use_dynamic_colors", true))
+    updateColorVisibility(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && prefs.getBoolean("use_dynamic_colors", true))
 
     // Font selector
     bindSelector(R.id.row_font, getString(R.string.section_font), "font_style", listOf(

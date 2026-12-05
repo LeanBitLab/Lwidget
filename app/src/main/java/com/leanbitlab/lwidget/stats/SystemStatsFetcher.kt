@@ -35,16 +35,9 @@ object SystemStatsFetcher {
     const val ACTION_BATTERY_UPDATE = "com.leanbitlab.lwidget.ACTION_BATTERY_UPDATE"
 
     private val BATTERY_FILTER = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-    private var lastUsageStatsCheckTime = 0L
-    private var lastUsageStatsResult = false
-    private const val USAGE_STATS_CACHE_TTL = 60000L
 
+    /** Not cached: a cached "denied" outlived the grant, and the check is a cheap local call. */
     fun hasUsageStatsPermission(context: Context): Boolean {
-        val now = System.currentTimeMillis()
-        if (now - lastUsageStatsCheckTime < USAGE_STATS_CACHE_TTL) {
-            return lastUsageStatsResult
-        }
-
         val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             appOps.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
@@ -53,9 +46,7 @@ object SystemStatsFetcher {
             appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
         }
 
-        lastUsageStatsResult = (mode == AppOpsManager.MODE_ALLOWED)
-        lastUsageStatsCheckTime = now
-        return lastUsageStatsResult
+        return mode == AppOpsManager.MODE_ALLOWED
     }
 
     fun updateBatteryAndTemp(

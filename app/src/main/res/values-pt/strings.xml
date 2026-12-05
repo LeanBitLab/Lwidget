@@ -70,7 +70,6 @@
     <string name="github_source_code">Código-fonte (GitHub)</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="perm_usage_access_title">Conceda acesso de uso para o Lwidget</string>
-    <string name="error_max_subset_items">Máximo de 6 itens permitidos.</string>
     <string name="no_perm">Sem permissão</string>
     <string name="error">Erro</string>
     <string name="format_12h">12 horas</string>
@@ -155,6 +154,7 @@
     <string name="label_tomorrow_time">Amanhã %1$s</string>
     <string name="label_overdue">Atrasada</string>
     <string name="widget_no_events_today">Nenhum evento hoje</string>
+    <string name="widget_no_tasks">Nenhuma tarefa pendente</string>
     <string name="widget_tap_grant_calendar">Toque para permitir o acesso ao calendário</string>
     <string name="widget_tap_grant_tasks">Toque para permitir o acesso ao Tasks.org</string>
     <string name="weather_rain_today">Chuva hoje</string>
@@ -166,7 +166,6 @@
     <string name="weather_storm_today">Tempestade hoje</string>
     <string name="weather_storm_tomorrow">Tempestade amanhã</string>
     <string name="weather_storm_on">Tempestade: %1$s</string>
-    <string name="weather_warning">Aviso</string>
     <string name="weather_unknown">Desconhecido</string>
     <string name="temp_unit_celsius">Celsius (°C)</string>
     <string name="temp_unit_fahrenheit">Fahrenheit (°F)</string>

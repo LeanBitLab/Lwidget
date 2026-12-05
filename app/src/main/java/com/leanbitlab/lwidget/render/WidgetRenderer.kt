@@ -20,6 +20,7 @@ import com.leanbitlab.lwidget.UpdateMode
 import com.leanbitlab.lwidget.calendar.CalendarFetcher
 import com.leanbitlab.lwidget.stats.SystemStatsFetcher
 import com.leanbitlab.lwidget.tasks.TasksFetcher
+import com.leanbitlab.lwidget.weather.BreezyWeatherFetcher
 import java.util.concurrent.ConcurrentHashMap
 
 object WidgetRenderer {
@@ -82,8 +83,7 @@ object WidgetRenderer {
         views.setViewVisibility(R.id.events_container, if (showEvents || showTasks) View.VISIBLE else View.GONE)
         if (showEvents) CalendarFetcher.loadCalendarEvents(context, views, sizeEvents, primaryColor, secondaryColor, prefs)
         if (showTasks) TasksFetcher.loadTasks(context, views, sizeTasks, primaryColor)
-        // An absolute child index, so a replayed update always lands on the right page.
-        views.setDisplayedChild(R.id.events_flipper, if (showEventsNow) 0 else 1)
+        showEventsPage(views, showEventsNow)
 
         // One button pinned to the bottom of the widget; its arrow follows the page.
         val showSwitch = canSwitch && appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID
@@ -101,7 +101,18 @@ object WidgetRenderer {
                 PendingIntent.getBroadcast(context, 12, switchIntent, PendingIntent.FLAG_IMMUTABLE)
             )
         }
-        applyEventsTap(context, views, showEventsNow.not() && showTasks)
+        applyEventsTap(context, views, appWidgetId, showEventsNow.not() && showTasks)
+    }
+
+    /**
+     * Picks the visible page by visibility, never setDisplayedChild: the launcher re-applies every cached
+     * action on each partial update (battery, steps, alarm), and ViewFlipper replays its page animation on
+     * every setDisplayedChild call, even for the page already showing. Only the tap switch animates
+     * (UpdateMode.EVENTS_PAGE); the provider then sends a full update so the cache holds this instead.
+     */
+    private fun showEventsPage(views: RemoteViews, eventsShowing: Boolean) {
+        views.setViewVisibility(R.id.events_page, if (eventsShowing) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.tasks_page, if (eventsShowing) View.GONE else View.VISIBLE)
     }
 
     /** Down arrow while Events show (Tasks are next), up arrow while Tasks show (back to Events). */
@@ -112,14 +123,18 @@ object WidgetRenderer {
         )
     }
 
-    /** Tapping the block opens Tasks.org while the tasks page is showing, otherwise it refreshes. */
-    private fun applyEventsTap(context: Context, views: RemoteViews, tasksPageShowing: Boolean) {
+    /** Tapping the block opens Tasks.org while the tasks page is showing, otherwise it fully redraws this widget. */
+    private fun applyEventsTap(context: Context, views: RemoteViews, appWidgetId: Int, tasksPageShowing: Boolean) {
         val tasksIntent = if (tasksPageShowing) getLaunchIntent(context, "org.tasks") else null
         val tapIntent = if (tasksIntent != null) {
             PendingIntent.getActivity(context, 11, tasksIntent, PendingIntent.FLAG_IMMUTABLE)
         } else {
+            // A full update reloads events and tasks; the battery tick would skip them.
+            // The per-widget data keeps each widget's PendingIntent (and its id extra) distinct.
             val refreshIntent = Intent(context, AwidgetProvider::class.java).apply {
-                action = SystemStatsFetcher.ACTION_BATTERY_UPDATE
+                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                data = android.net.Uri.parse("lwidget://widget/$appWidgetId/refresh")
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(appWidgetId))
             }
             PendingIntent.getBroadcast(context, 10, refreshIntent, PendingIntent.FLAG_IMMUTABLE)
         }
@@ -261,10 +276,19 @@ object WidgetRenderer {
             Color.rgb(prefs.getInt("${prefix}_r", 255), prefs.getInt("${prefix}_g", 255), prefs.getInt("${prefix}_b", 255))
         )
 
-        val alarmColor = if (dynamic) {
-            role(R.color.widget_dyn_alarm_light, R.color.widget_dyn_alarm_dark, R.color.widget_dyn_alarm_auto)
-        } else {
-            role(R.color.widget_alarm_light, R.color.widget_alarm_dark, R.color.widget_alarm_auto)
+        val dateColorIdx = prefs.getInt("date_color_idx", 0)
+        val dateColor = when {
+            dynamic -> role(R.color.widget_dyn_date_light, R.color.widget_dyn_date_dark, R.color.widget_dyn_date_auto)
+            dateColorIdx == 2 -> prefRgb("date_color")
+            dateColorIdx == 1 -> if (isS) systemColor(android.R.color.system_accent2_500) else WidgetColor(context.getColor(R.color.widget_fallback_yellow))
+            else -> role(R.color.widget_date_light, R.color.widget_date_dark, R.color.widget_date_auto)
+        }
+
+        // The next alarm sits on the date line: a chosen date color colors it too, else it keeps its own tint.
+        val alarmColor = when {
+            dynamic -> role(R.color.widget_dyn_alarm_light, R.color.widget_dyn_alarm_dark, R.color.widget_dyn_alarm_auto)
+            dateColorIdx == 1 || dateColorIdx == 2 -> dateColor
+            else -> role(R.color.widget_alarm_light, R.color.widget_alarm_dark, R.color.widget_alarm_auto)
         }
 
         // Branching for partial TICK/event updates
@@ -293,11 +317,12 @@ object WidgetRenderer {
             if (showTasks) TasksFetcher.loadTasks(context, taskViews, sizeTasks, primaryColor)
             return taskViews
         } else if (mode == UpdateMode.EVENTS_PAGE) {
-            // Only the page changes: both pages already hold their own lines.
+            // Only the page changes: both pages already hold their own lines. setDisplayedChild plays the
+            // switch animation; the provider follows up with a full update so ticks do not replay it.
             val pageViews = RemoteViews(context.packageName, layoutId)
             pageViews.setDisplayedChild(R.id.events_flipper, if (showEventsNow) 0 else 1)
             applyEventsSwitchArrow(pageViews, showEventsNow)
-            applyEventsTap(context, pageViews, showTasksNow)
+            applyEventsTap(context, pageViews, appWidgetId, showTasksNow)
             return pageViews
         } else if (mode == UpdateMode.ALARM_ONLY) {
             val alarmViews = RemoteViews(context.packageName, layoutId)
@@ -342,13 +367,6 @@ object WidgetRenderer {
         val primaryColor = ColorResolver.resolveWidgetColor(context, prefs, useDynamicColors, textColorPrimaryIdx, true, useLightTheme, followSystem)
         val secondaryColor = ColorResolver.resolveWidgetColor(context, prefs, useDynamicColors, textColorSecondaryIdx, false, useLightTheme, followSystem)
 
-        val dateColorIdx = prefs.getInt("date_color_idx", 0)
-        val dateColor = when {
-            dynamic -> role(R.color.widget_dyn_date_light, R.color.widget_dyn_date_dark, R.color.widget_dyn_date_auto)
-            dateColorIdx == 2 -> prefRgb("date_color")
-            dateColorIdx == 1 -> if (isS) systemColor(android.R.color.system_accent2_500) else WidgetColor(context.getColor(R.color.widget_fallback_yellow))
-            else -> role(R.color.widget_date_light, R.color.widget_date_dark, R.color.widget_date_auto)
-        }
 
 
         // Apply Time
@@ -419,37 +437,24 @@ object WidgetRenderer {
             var weatherText = bweather.currentCondition
             var hasWarning = false
 
-            val forecasts = bweather.forecasts
-            if (forecasts != null && forecasts.isNotEmpty()) {
-                for ((index, forecast) in forecasts.take(7).withIndex()) {
-                    val fCode = forecast.conditionCode
-                    if (fCode != null && (
-                                fCode in listOf(500, 501, 502, 503, 504, 511, 520, 521, 522, 531) ||
-                                        fCode in listOf(600, 601, 602, 611, 612, 615, 616, 620, 621, 622) ||
-                                        fCode in listOf(210, 211, 212, 221, 230, 231, 232)
-                                )) {
-                        hasWarning = true
-                        weatherCode = fCode
-                        val dayName = if (index > 1) {
-                            java.time.LocalDate.now().plusDays(index.toLong())
-                                .dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault())
-                        } else ""
-                        fun dayRes(todayRes: Int, tomorrowRes: Int, onRes: Int) = when (index) {
-                            0 -> context.getString(todayRes)
-                            1 -> context.getString(tomorrowRes)
-                            else -> context.getString(onRes, dayName)
-                        }
-                        val precipString = if (forecast.precipProbability != null && forecast.precipProbability > 0) "${forecast.precipProbability}% " else ""
-                        val conditionWarning = when (fCode) {
-                            in listOf(500, 501, 502, 503, 504, 511, 520, 521, 522, 531) -> dayRes(R.string.weather_rain_today, R.string.weather_rain_tomorrow, R.string.weather_rain_on)
-                            in listOf(600, 601, 602, 611, 612, 615, 616, 620, 621, 622) -> dayRes(R.string.weather_snow_today, R.string.weather_snow_tomorrow, R.string.weather_snow_on)
-                            in listOf(210, 211, 212, 221, 230, 231, 232) -> dayRes(R.string.weather_storm_today, R.string.weather_storm_tomorrow, R.string.weather_storm_on)
-                            else -> context.getString(R.string.weather_warning)
-                        }
-                        weatherText = "$precipString$conditionWarning"
-                        break
-                    }
+            BreezyWeatherFetcher.firstWarning(bweather)?.let { (forecast, dayOffset) ->
+                val fCode = forecast.conditionCode ?: return@let
+                hasWarning = true
+                weatherCode = fCode
+                val dayName = java.time.LocalDate.now().plusDays(dayOffset.toLong())
+                    .dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault())
+                fun dayRes(todayRes: Int, tomorrowRes: Int, onRes: Int) = when (dayOffset) {
+                    0 -> context.getString(todayRes)
+                    1 -> context.getString(tomorrowRes)
+                    else -> context.getString(onRes, dayName)
                 }
+                val precipString = if (forecast.precipProbability != null && forecast.precipProbability > 0) "${forecast.precipProbability}% " else ""
+                val conditionWarning = when (fCode) {
+                    in BreezyWeatherFetcher.RAIN_CODES -> dayRes(R.string.weather_rain_today, R.string.weather_rain_tomorrow, R.string.weather_rain_on)
+                    in BreezyWeatherFetcher.SNOW_CODES -> dayRes(R.string.weather_snow_today, R.string.weather_snow_tomorrow, R.string.weather_snow_on)
+                    else -> dayRes(R.string.weather_storm_today, R.string.weather_storm_tomorrow, R.string.weather_storm_on)
+                }
+                weatherText = "$precipString$conditionWarning"
             }
 
             var conditionText = weatherText
@@ -461,12 +466,12 @@ object WidgetRenderer {
                 800 -> R.drawable.ic_weather_sunny
                 801, 802 -> R.drawable.ic_weather_partly_cloudy
                 803, 804 -> R.drawable.ic_weather_cloudy
-                in listOf(500, 501, 502, 503, 504, 511, 520, 521, 522, 531) -> R.drawable.ic_weather_rainy
-                in listOf(600, 601, 602, 611, 612, 615, 616, 620, 621, 622) -> R.drawable.ic_weather_snowy
+                in BreezyWeatherFetcher.RAIN_CODES -> R.drawable.ic_weather_rainy
+                in BreezyWeatherFetcher.SNOW_CODES -> R.drawable.ic_weather_snowy
                 771 -> R.drawable.ic_weather_windy
                 741 -> R.drawable.ic_weather_foggy
                 751 -> R.drawable.ic_weather_mist
-                in listOf(210, 211, 212, 221, 230, 231, 232) -> R.drawable.ic_weather_thunderstorm
+                in BreezyWeatherFetcher.STORM_CODES -> R.drawable.ic_weather_thunderstorm
                 else -> R.drawable.ic_weather_cloudy
             }
 

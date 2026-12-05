@@ -1,6 +1,7 @@
 package com.leanbitlab.lwidget
 
 import android.content.Context
+import com.leanbitlab.lwidget.calendar.CalendarFetcher
 import android.widget.RemoteViews
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,15 +30,13 @@ class AwidgetProviderBenchmarkTest {
         }
 
         // Warmup Cached
-        val m = AwidgetProvider.Companion::class.java.getDeclaredMethod("getFormatter", String::class.java)
-        m.isAccessible = true
         for (i in 0 until 100) {
-            m.invoke(AwidgetProvider.Companion, "h:mm a")
+            CalendarFetcher.getFormatter("h:mm a")
         }
 
         val timeCached = measureNanoTime {
             for (i in 0 until iterations) {
-                m.invoke(AwidgetProvider.Companion, "h:mm a")
+                CalendarFetcher.getFormatter("h:mm a")
             }
         }
 

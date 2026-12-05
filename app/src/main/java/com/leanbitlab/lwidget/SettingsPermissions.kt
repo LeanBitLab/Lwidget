@@ -22,7 +22,6 @@ import android.Manifest
 import android.util.Log
 import android.content.Context
 import android.content.Intent
-import androidx.browser.customtabs.CustomTabsIntent
 import android.content.pm.PackageManager
 import android.view.View
 import android.widget.TextView
@@ -126,9 +125,7 @@ internal fun MainActivity.checkAllPermissions() {
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=org.breezyweather")))
             } catch (e: Exception) { Log.w("MainActivity", "Failed to open market link for BreezyWeather", e)
-                try {
-                    CustomTabsIntent.Builder().build().launchUrl(this@checkAllPermissions, android.net.Uri.parse("https://f-droid.org/packages/org.breezyweather/"))
-                } catch (e2: Exception) { Log.w("MainActivity", "Failed to launch custom tab for BreezyWeather", e2) }
+                openUrl("https://f-droid.org/packages/org.breezyweather/")
             }
         } else if (weatherMissing) {
             ActivityCompat.requestPermissions(this, arrayOf("org.breezyweather.READ_PROVIDER"), 104)
@@ -159,18 +156,7 @@ internal fun MainActivity.openAppSettings() {
 }
 
 // Check usage stats permission
-internal fun MainActivity.hasUsageStatsPermission(): Boolean {
-    val appOps = getSystemService(Context.APP_OPS_SERVICE) as android.app.AppOpsManager
-    val opMode = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-        appOps.unsafeCheckOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, 
-            android.os.Process.myUid(), packageName)
-    } else {
-        @Suppress("DEPRECATION")
-        appOps.checkOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, 
-            android.os.Process.myUid(), packageName)
-    }
-    return opMode == android.app.AppOpsManager.MODE_ALLOWED
-}
+internal fun MainActivity.hasUsageStatsPermission(): Boolean = com.leanbitlab.lwidget.stats.SystemStatsFetcher.hasUsageStatsPermission(this)
 
 internal fun MainActivity.isAppInstalled(packageName: String): Boolean {
     return try {
