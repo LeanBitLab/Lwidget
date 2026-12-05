@@ -3,6 +3,7 @@ package com.leanbitlab.lwidget.tasks
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -14,6 +15,12 @@ import java.time.ZoneId
 class TasksFetcherTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
+
+    @Test
+    fun testUnreachableProviderIsNotReportedAsNoTasks() {
+        // No org.tasks provider is registered, so query() returns null
+        assertNull(TasksFetcher.fetchActiveTasks(context, 5))
+    }
 
     @Test
     fun testFormatDueSuffixZeroOrNegative() {
