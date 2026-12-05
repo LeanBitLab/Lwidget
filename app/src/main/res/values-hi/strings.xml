@@ -63,7 +63,7 @@
     <string name="preset_monochrome">मोनोक्रोम</string>
     <string name="preset_snowfall">हिमपात</string>
     <string name="changelog_version">संस्करण %s</string>
-    <string name="changelog_content">• इवेंट और टास्क दोनों चालू रह सकते हैं, बदलने के लिए तीर बटन के साथ\n• सेटिंग्स अब तेज़ खुलती हैं (कोल्ड स्टार्ट लगभग 3.2 की जगह 2.3 सेकंड)\n• सेटअप स्क्रीन और सेटिंग्स अब अनुवादित टेक्स्ट इस्तेमाल करती हैं\n• मौसम, कदम और स्क्रीन टाइम आइकन अब लंबवत केंद्र में हैं</string>
+    <string name="changelog_content">• सेटिंग्स का नया फ़्लैट डिज़ाइन, सेक्शन हेडर में चालू करने का स्विच\n• गोल कोनों वाले Material 3 ड्रॉपडाउन\n• कैलेंडर या Tasks खोलने के लिए इवेंट ब्लॉक पर टैप करें\n• keep-alive के बिना भी बैटरी स्तर अपडेट रहता है\n• मौसम चेतावनी के दिन, टास्क, कदम और स्क्रीन टाइम की गड़बड़ियाँ ठीक</string>
     <string name="github_source_code">सोर्स कोड (GitHub)</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="perm_usage_access_title">कृपया Lwidget के लिए उपयोग अनुमति दें</string>
@@ -105,7 +105,7 @@
     <string name="status_disabled">बंद</string>
     <string name="section_events_calendar_app">कैलेंडर ऐप</string>
     <string name="search_settings_hint">सेटिंग्स खोजें…</string>
-    <string name="changelog_title">v3.2 में नया क्या है</string>
+    <string name="changelog_title">v3.3 में नया क्या है</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">अनुमति की जानकारी</string>

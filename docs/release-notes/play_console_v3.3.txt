@@ -1,0 +1,77 @@
+<en-US>
+• Flat settings design with the enable switch in section headers
+• Rounded Material 3 dropdowns
+• Tap the events block to open your calendar or Tasks
+• Battery level stays up to date without keep-alive
+• Fixes for weather warning days, tasks, steps and screen time
+</en-US>
+<ar>
+• تصميم إعدادات مسطح ومفتاح التفعيل في عناوين الأقسام
+• قوائم منسدلة دائرية بنمط Material 3
+• اضغط على قسم الأحداث لفتح التقويم أو Tasks
+• مستوى البطارية يبقى محدثًا دون وضع الإبقاء نشطًا
+• إصلاحات لأيام تحذيرات الطقس والمهام والخطوات ووقت الشاشة
+</ar>
+<de-DE>
+• Flaches Einstellungsdesign mit Schalter in den Abschnittsköpfen
+• Abgerundete Material-3-Auswahlmenüs
+• Tippen auf die Termine öffnet Kalender oder Tasks
+• Akkustand bleibt auch ohne Keep-alive aktuell
+• Fehler bei Wetterwarnungen, Aufgaben, Schritten und Bildschirmzeit behoben
+</de-DE>
+<es-ES>
+• Ajustes con diseño plano e interruptor en la cabecera de cada sección
+• Menús desplegables redondeados de Material 3
+• Toca los eventos para abrir el calendario o Tasks
+• El nivel de batería se mantiene al día sin keep-alive
+• Correcciones en avisos del tiempo, tareas, pasos y tiempo de pantalla
+</es-ES>
+<fr-FR>
+• Réglages au design plat, interrupteur dans les en-têtes
+• Menus déroulants arrondis Material 3
+• Touchez les événements pour ouvrir l'agenda ou Tasks
+• Niveau de batterie à jour même sans keep-alive
+• Corrections : alertes météo, tâches, pas et temps d'écran
+</fr-FR>
+<hi-IN>
+• सेटिंग्स का नया फ़्लैट डिज़ाइन, सेक्शन हेडर में चालू करने का स्विच
+• गोल कोनों वाले Material 3 ड्रॉपडाउन
+• कैलेंडर या Tasks खोलने के लिए इवेंट ब्लॉक पर टैप करें
+• keep-alive के बिना भी बैटरी स्तर अपडेट रहता है
+• मौसम चेतावनी के दिन, टास्क, कदम और स्क्रीन टाइम की गड़बड़ियाँ ठीक
+</hi-IN>
+<ja-JP>
+• フラットな設定画面。有効スイッチはセクション見出しに移動
+• 角丸の Material 3 ドロップダウン
+• 予定欄のタップでカレンダーや Tasks を起動
+• keep-alive なしでもバッテリー残量を最新に保持
+• 天気警報の曜日、タスク、歩数、スクリーンタイムの不具合を修正
+</ja-JP>
+<pt-BR>
+• Ajustes com visual plano e chave de ativação no cabeçalho das seções
+• Menus suspensos arredondados do Material 3
+• Toque nos eventos para abrir o calendário ou o Tasks
+• Nível da bateria atualizado mesmo sem keep-alive
+• Correções em avisos do tempo, tarefas, passos e tempo de tela
+</pt-BR>
+<ru-RU>
+• Плоский дизайн настроек, переключатель в заголовках разделов
+• Скруглённые выпадающие меню Material 3
+• Нажмите на события, чтобы открыть календарь или Tasks
+• Уровень заряда актуален и без keep-alive
+• Исправления: погодные предупреждения, задачи, шаги, экранное время
+</ru-RU>
+<tr-TR>
+• Düz ayarlar tasarımı, etkinleştirme anahtarı bölüm başlıklarında
+• Yuvarlatılmış Material 3 açılır menüler
+• Takvimi veya Tasks uygulamasını açmak için etkinliklere dokunun
+• Keep-alive olmadan da pil düzeyi güncel kalır
+• Hava uyarısı günleri, görevler, adımlar ve ekran süresi düzeltildi
+</tr-TR>
+<zh-CN>
+• 扁平化设置界面,启用开关移至分区标题栏
+• Material 3 圆角下拉菜单
+• 点按事件区域即可打开日历或 Tasks
+• 未开启保活时电量显示也能保持最新
+• 修复天气预警日期、任务、步数和屏幕使用时间问题
+</zh-CN>

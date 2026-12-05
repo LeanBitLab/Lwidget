@@ -65,7 +65,7 @@
     <string name="preset_monochrome">Монохром</string>
     <string name="preset_snowfall">Снегопад</string>
     <string name="changelog_version">Версия %s</string>
-    <string name="changelog_content">• События и задачи можно включить вместе, переключение кнопкой со стрелкой\n• Настройки открываются быстрее (холодный старт около 2,3 с вместо 3,2 с)\n• Экран настройки и разделы параметров теперь используют переведённый текст\n• Значки погоды, шагов и экранного времени выровнены по вертикали</string>
+    <string name="changelog_content">• Плоский дизайн настроек, переключатель в заголовках разделов\n• Скруглённые выпадающие меню Material 3\n• Нажмите на события, чтобы открыть календарь или Tasks\n• Уровень заряда актуален и без keep-alive\n• Исправления: погодные предупреждения, задачи, шаги, экранное время</string>
     <string name="github_source_code">Исходный код (GitHub)</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="perm_usage_access_title">Предоставьте доступ к данным об использовании</string>
@@ -105,7 +105,7 @@
     <string name="btn_grant">Разрешить</string>
     <string name="section_events_calendar_app">Приложение Календарь</string>
     <string name="search_settings_hint">Поиск настроек…</string>
-    <string name="changelog_title">Что нового в v3.2</string>
+    <string name="changelog_title">Что нового в v3.3</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Пояснение к разрешению</string>
