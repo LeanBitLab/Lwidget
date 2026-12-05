@@ -63,7 +63,7 @@
     <string name="preset_monochrome">أحادي اللون</string>
     <string name="preset_snowfall">تساقط الثلج</string>
     <string name="changelog_version">الإصدار %s</string>
-    <string name="changelog_content">• يمكن تشغيل الأحداث والمهام معًا مع زر سهم للتبديل بينهما\n• شاشة الإعدادات تفتح أسرع (بدء التشغيل نحو 2.3 ث بدل 3.2 ث)\n• شاشة الإعداد وبعض عروض الإعدادات تستخدم الآن نصًا مترجمًا\n• أيقونات الطقس والخطوات ووقت الشاشة متمركزة عموديًا</string>
+    <string name="changelog_content">• تصميم إعدادات مسطح ومفتاح التفعيل في عناوين الأقسام\n• قوائم منسدلة دائرية بنمط Material 3\n• اضغط على قسم الأحداث لفتح التقويم أو Tasks\n• مستوى البطارية يبقى محدثًا دون وضع الإبقاء نشطًا\n• إصلاحات لأيام تحذيرات الطقس والمهام والخطوات ووقت الشاشة</string>
     <string name="github_source_code">المصدر (GitHub)</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="perm_usage_access_title">يرجى منح إذن الوصول إلى بيانات الاستخدام</string>
@@ -105,7 +105,7 @@
     <string name="status_disabled">معطل</string>
     <string name="section_events_calendar_app">تطبيق التقويم</string>
     <string name="search_settings_hint">البحث في الإعدادات…</string>
-    <string name="changelog_title">ما الجديد في v3.2</string>
+    <string name="changelog_title">ما الجديد في v3.3</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">توضيح الإذن</string>

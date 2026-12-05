@@ -1,0 +1,5 @@
+• Flat settings design with the enable switch in section headers
+• Rounded Material 3 dropdowns
+• Tap the events block to open your calendar or Tasks
+• Battery level stays up to date without keep-alive
+• Fixes for weather warning days, tasks, steps and screen time

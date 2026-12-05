@@ -63,7 +63,7 @@
     <string name="preset_monochrome">モノクローム</string>
     <string name="preset_snowfall">スノーフォール</string>
     <string name="changelog_version">バージョン %s</string>
-    <string name="changelog_content">• 予定とタスクを同時に表示でき、矢印ボタンで切り替えられます\n• 設定画面の起動が高速化(コールドスタート約3.2秒から2.3秒)\n• セットアップ画面と設定画面が翻訳済みテキストに対応\n• 天気・歩数・スクリーンタイムのアイコンを垂直中央に配置</string>
+    <string name="changelog_content">• フラットな設定画面。有効スイッチはセクション見出しに移動\n• 角丸の Material 3 ドロップダウン\n• 予定欄のタップでカレンダーや Tasks を起動\n• keep-alive なしでもバッテリー残量を最新に保持\n• 天気警報の曜日、タスク、歩数、スクリーンタイムの不具合を修正</string>
     <string name="github_source_code">ソースコード (GitHub)</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="perm_usage_access_title">使用状況へのアクセスを許可してください</string>
@@ -105,7 +105,7 @@
     <string name="status_disabled">オフ</string>
     <string name="section_events_calendar_app">カレンダーアプリ</string>
     <string name="search_settings_hint">設定を検索…</string>
-    <string name="changelog_title">v3.2 の新機能</string>
+    <string name="changelog_title">v3.3 の新機能</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">権限についての説明</string>
