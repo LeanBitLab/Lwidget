@@ -45,4 +45,7 @@
     <color name="widget_dyn_alarm_auto">@color/widget_dyn_alarm_light</color>
     <color name="widget_dyn_bg_auto">@color/widget_dyn_bg_light</color>
     <color name="widget_dyn_outline_auto">@color/widget_dyn_outline_light</color>
+    <!-- Settings preview backdrops: plain white or black -->
+    <color name="preview_backdrop_light">#FFFFFF</color>
+    <color name="preview_backdrop_dark">#000000</color>
 </resources>

@@ -103,7 +103,6 @@
     <string name="btn_grant">許可する</string>
     <string name="official_website">公式サイト</string>
     <string name="status_disabled">オフ</string>
-    <string name="hint_reorder_drag">ドラッグして右列の並び順を変更します。薄暗い項目は無効です。</string>
     <string name="section_events_calendar_app">カレンダーアプリ</string>
     <string name="search_settings_hint">設定を検索…</string>
     <string name="changelog_title">v3.2 の新機能</string>
@@ -129,7 +128,6 @@
     <string name="widget_option_numbered">ウィジェット #%1$d (ID: %2$d)</string>
     <string name="widget_picker_title">設定するウィジェットを選択</string>
     <string name="perm_granted">許可済み</string>
-    <string name="label_enable">有効にする</string>
     <string name="label_size">サイズ</string>
     <string name="notif_title_steps">Lwidget 歩数計</string>
     <string name="notif_title_keepalive">Lwidget バックグラウンド維持</string>
@@ -155,6 +153,7 @@
     <string name="label_overdue">期限切れ</string>
     <string name="widget_no_events_today">今日の予定はありません</string>
     <string name="widget_no_tasks">未完了のタスクはありません</string>
+    <string name="preview_backdrop_toggle">プレビューの背景を切り替え</string>
     <string name="widget_tap_grant_calendar">タップしてカレンダーへのアクセスを許可</string>
     <string name="widget_tap_grant_tasks">タップしてTasks.orgへのアクセスを許可</string>
     <string name="weather_rain_today">今日は雨</string>

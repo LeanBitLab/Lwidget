@@ -139,10 +139,8 @@
                 style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/colorOutlineVariant"
                 android:clipChildren="true"
                 android:clipToPadding="true">
 
@@ -167,6 +165,14 @@
                         android:padding="8dp"
                         android:clipChildren="false"
                         android:clipToPadding="false" />
+
+                    <!-- A tap anywhere on the preview flips its backdrop between light and dark -->
+                    <View
+                        android:id="@+id/preview_backdrop_tap"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="?attr/selectableItemBackground"
+                        android:contentDescription="@string/preview_backdrop_toggle" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
         </FrameLayout>

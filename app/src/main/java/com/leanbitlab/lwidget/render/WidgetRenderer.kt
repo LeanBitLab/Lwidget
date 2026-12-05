@@ -101,7 +101,7 @@ object WidgetRenderer {
                 PendingIntent.getBroadcast(context, 12, switchIntent, PendingIntent.FLAG_IMMUTABLE)
             )
         }
-        applyEventsTap(context, views, appWidgetId, showEventsNow.not() && showTasks)
+        applyEventsTap(context, views, prefs, showEventsNow.not() && showTasks)
     }
 
     /**
@@ -124,21 +124,32 @@ object WidgetRenderer {
     }
 
     /** Tapping the block opens Tasks.org while the tasks page is showing, otherwise it fully redraws this widget. */
-    private fun applyEventsTap(context: Context, views: RemoteViews, appWidgetId: Int, tasksPageShowing: Boolean) {
+    /** A tap anywhere on the block opens the Tasks app on the tasks page, else the calendar app (as the date does). */
+    private fun applyEventsTap(context: Context, views: RemoteViews, prefs: SharedPreferences, tasksPageShowing: Boolean) {
         val tasksIntent = if (tasksPageShowing) getLaunchIntent(context, "org.tasks") else null
         val tapIntent = if (tasksIntent != null) {
             PendingIntent.getActivity(context, 11, tasksIntent, PendingIntent.FLAG_IMMUTABLE)
         } else {
-            // A full update reloads events and tasks; the battery tick would skip them.
-            // The per-widget data keeps each widget's PendingIntent (and its id extra) distinct.
-            val refreshIntent = Intent(context, AwidgetProvider::class.java).apply {
-                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-                data = android.net.Uri.parse("lwidget://widget/$appWidgetId/refresh")
-                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(appWidgetId))
-            }
-            PendingIntent.getBroadcast(context, 10, refreshIntent, PendingIntent.FLAG_IMMUTABLE)
+            calendarPendingIntent(context, prefs)
         }
         views.setOnClickPendingIntent(R.id.events_container, tapIntent)
+    }
+
+    // Calendar Click Action (Issue #55)
+    private fun calendarPendingIntent(context: Context, prefs: SharedPreferences): PendingIntent {
+        val selectedCalPkg = prefs.getString("calendar_app_package", "default") ?: "default"
+        val calendarPackages = listOf("org.fossify.calendar", "com.simplemobiletools.calendar", "com.google.android.calendar", "com.android.calendar")
+        val baseCalIntent = Intent(Intent.ACTION_VIEW).apply {
+            data = android.net.Uri.parse("content://com.android.calendar/time")
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        val calendarIntent = if (selectedCalPkg != "default") {
+            getLaunchIntent(context, selectedCalPkg)
+                ?: getBestIntent(context, calendarPackages, baseCalIntent)
+        } else {
+            getBestIntent(context, calendarPackages, baseCalIntent)
+        }
+        return PendingIntent.getActivity(context, 1, calendarIntent, PendingIntent.FLAG_IMMUTABLE)
     }
 
     private fun getLayout(fontIdx: Int): Int {
@@ -322,7 +333,7 @@ object WidgetRenderer {
             val pageViews = RemoteViews(context.packageName, layoutId)
             pageViews.setDisplayedChild(R.id.events_flipper, if (showEventsNow) 0 else 1)
             applyEventsSwitchArrow(pageViews, showEventsNow)
-            applyEventsTap(context, pageViews, appWidgetId, showTasksNow)
+            applyEventsTap(context, pageViews, prefs, showTasksNow)
             return pageViews
         } else if (mode == UpdateMode.ALARM_ONLY) {
             val alarmViews = RemoteViews(context.packageName, layoutId)
@@ -639,21 +650,7 @@ object WidgetRenderer {
         val alarmPendingIntent = PendingIntent.getActivity(context, 0, alarmIntent, PendingIntent.FLAG_IMMUTABLE)
         views.setOnClickPendingIntent(R.id.clock_time, alarmPendingIntent)
 
-        // Calendar Click Action (Issue #55)
-        val selectedCalPkg = prefs.getString("calendar_app_package", "default") ?: "default"
-        val calendarPackages = listOf("org.fossify.calendar", "com.simplemobiletools.calendar", "com.google.android.calendar", "com.android.calendar")
-        val baseCalIntent = Intent(Intent.ACTION_VIEW).apply {
-            data = android.net.Uri.parse("content://com.android.calendar/time")
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        }
-        val calendarIntent = if (selectedCalPkg != "default") {
-            getLaunchIntent(context, selectedCalPkg)
-                ?: getBestIntent(context, calendarPackages, baseCalIntent)
-        } else {
-            getBestIntent(context, calendarPackages, baseCalIntent)
-        }
-        val calendarPendingIntent = PendingIntent.getActivity(context, 1, calendarIntent, PendingIntent.FLAG_IMMUTABLE)
-        views.setOnClickPendingIntent(R.id.clock_date, calendarPendingIntent)
+        views.setOnClickPendingIntent(R.id.clock_date, calendarPendingIntent(context, prefs))
 
         val batteryIntent = Intent(Intent.ACTION_POWER_USAGE_SUMMARY)
         val batteryPendingIntent = PendingIntent.getActivity(context, 2, batteryIntent, PendingIntent.FLAG_IMMUTABLE)

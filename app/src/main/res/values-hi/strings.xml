@@ -103,7 +103,6 @@
     <string name="btn_grant">अनुमति दें</string>
     <string name="official_website">आधिकारिक वेबसाइट</string>
     <string name="status_disabled">बंद</string>
-    <string name="hint_reorder_drag">दाएं कॉलम का क्रम बदलने के लिए आइटम खींचें। धुंधले आइटम बंद हैं।</string>
     <string name="section_events_calendar_app">कैलेंडर ऐप</string>
     <string name="search_settings_hint">सेटिंग्स खोजें…</string>
     <string name="changelog_title">v3.2 में नया क्या है</string>
@@ -129,7 +128,6 @@
     <string name="widget_option_numbered">विजेट #%1$d (ID: %2$d)</string>
     <string name="widget_picker_title">कॉन्फ़िगर करने के लिए विजेट चुनें</string>
     <string name="perm_granted">दी गई</string>
-    <string name="label_enable">चालू करें</string>
     <string name="label_size">आकार</string>
     <string name="notif_title_steps">Lwidget स्टेप काउंटर</string>
     <string name="notif_title_keepalive">Lwidget सक्रिय रखें</string>
@@ -155,6 +153,7 @@
     <string name="label_overdue">समय सीमा पार</string>
     <string name="widget_no_events_today">आज कोई इवेंट नहीं</string>
     <string name="widget_no_tasks">कोई खुला कार्य नहीं</string>
+    <string name="preview_backdrop_toggle">पूर्वावलोकन पृष्ठभूमि बदलें</string>
     <string name="widget_tap_grant_calendar">कैलेंडर अनुमति देने के लिए टैप करें</string>
     <string name="widget_tap_grant_tasks">Tasks.org अनुमति देने के लिए टैप करें</string>
     <string name="weather_rain_today">आज बारिश</string>

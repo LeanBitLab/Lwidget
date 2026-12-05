@@ -103,7 +103,6 @@
     <string name="btn_grant">منح الإذن</string>
     <string name="official_website">الموقع الرسمي</string>
     <string name="status_disabled">معطل</string>
-    <string name="hint_reorder_drag">اسحب العناصر لإعادة ترتيب العمود الأيمن. العناصر الباهتة معطلة في المحتوى.</string>
     <string name="section_events_calendar_app">تطبيق التقويم</string>
     <string name="search_settings_hint">البحث في الإعدادات…</string>
     <string name="changelog_title">ما الجديد في v3.2</string>
@@ -129,7 +128,6 @@
     <string name="widget_option_numbered">الودجت #%1$d (المعرّف: %2$d)</string>
     <string name="widget_picker_title">اختر الودجت المراد إعداده</string>
     <string name="perm_granted">تم المنح</string>
-    <string name="label_enable">تفعيل</string>
     <string name="label_size">الحجم</string>
     <string name="notif_title_steps">عدّاد خطوات Lwidget</string>
     <string name="notif_title_keepalive">إبقاء Lwidget نشطًا</string>
@@ -155,6 +153,7 @@
     <string name="label_overdue">متأخرة</string>
     <string name="widget_no_events_today">لا أحداث اليوم</string>
     <string name="widget_no_tasks">لا مهام مفتوحة</string>
+    <string name="preview_backdrop_toggle">تبديل خلفية المعاينة</string>
     <string name="widget_tap_grant_calendar">انقر لمنح إذن التقويم</string>
     <string name="widget_tap_grant_tasks">انقر لمنح إذن Tasks.org</string>
     <string name="weather_rain_today">مطر اليوم</string>

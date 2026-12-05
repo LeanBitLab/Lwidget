@@ -5,7 +5,6 @@
     <string name="category_content">Content</string>
     <string name="official_website">Official Website</string>
     <string name="status_disabled">Off</string>
-    <string name="hint_reorder_drag">Drag items to rearrange the right column order on your widget. Dimmed items are currently turned off in Content.</string>
     <string name="category_stats">Stats</string>
     <string name="category_agenda">Agenda</string>
     <string name="category_system">System</string>
@@ -129,7 +128,6 @@
     <string name="widget_option_numbered">Widget #%1$d (ID: %2$d)</string>
     <string name="widget_picker_title">Select Widget to Configure</string>
     <string name="perm_granted">Granted</string>
-    <string name="label_enable">Enable</string>
     <string name="label_size">Size</string>
     <string name="notif_title_steps">Lwidget Step Counter</string>
     <string name="notif_title_keepalive">Lwidget Keep Alive</string>
@@ -155,6 +153,7 @@
     <string name="label_overdue">Overdue</string>
     <string name="widget_no_events_today">No events today</string>
     <string name="widget_no_tasks">No open tasks</string>
+    <string name="preview_backdrop_toggle">Switch preview background</string>
     <string name="widget_tap_grant_calendar">Tap to grant calendar permission</string>
     <string name="widget_tap_grant_tasks">Tap to grant Tasks.org permission</string>
     <string name="weather_rain_today">Rain today</string>

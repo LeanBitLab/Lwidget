@@ -22,6 +22,14 @@
         <item name="android:shadowDy">1</item>
     </style>
 
+    <!-- Settings section card: one flat tonal surface, no outline or shadow -->
+    <style name="Widget.Lwidget.SectionCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
     <style name="Widget.Lwidget.TabTextAppearance" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textSize">11sp</item>
         <item name="android:textStyle">bold</item>
