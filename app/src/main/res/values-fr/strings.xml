@@ -5,7 +5,6 @@
     <string name="category_content">Contenu</string>
     <string name="official_website">Site officiel</string>
     <string name="status_disabled">Désactivé</string>
-    <string name="hint_reorder_drag">Faites glisser pour réorganiser la colonne de droite. Les éléments grisés sont désactivés.</string>
     <string name="category_stats">Statistiques</string>
     <string name="category_agenda">Agenda</string>
     <string name="category_system">Système</string>
@@ -129,7 +128,6 @@
     <string name="widget_option_numbered">Widget #%1$d (ID : %2$d)</string>
     <string name="widget_picker_title">Sélectionnez le widget à configurer</string>
     <string name="perm_granted">Accordé</string>
-    <string name="label_enable">Activer</string>
     <string name="label_size">Taille</string>
     <string name="notif_title_steps">Compteur de pas Lwidget</string>
     <string name="notif_title_keepalive">Lwidget maintien actif</string>
@@ -155,6 +153,7 @@
     <string name="label_overdue">En retard</string>
     <string name="widget_no_events_today">Aucun événement aujourd\'hui</string>
     <string name="widget_no_tasks">Aucune tâche en cours</string>
+    <string name="preview_backdrop_toggle">Changer le fond de l\'aperçu</string>
     <string name="widget_tap_grant_calendar">Appuyez pour autoriser l\'accès au calendrier</string>
     <string name="widget_tap_grant_tasks">Appuyez pour autoriser l\'accès à Tasks.org</string>
     <string name="weather_rain_today">Pluie aujourd\'hui</string>

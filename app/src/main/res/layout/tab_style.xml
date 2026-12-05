@@ -11,11 +11,10 @@
     <!-- Subsection: Presets -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_presets"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -75,7 +74,9 @@
                 android:paddingEnd="8dp"
                 android:paddingBottom="12dp">
 
+                <!-- The id lets Android keep the scroll position when a preset recreates the screen -->
                 <HorizontalScrollView
+                    android:id="@+id/preset_strip"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:scrollbars="none"
@@ -96,11 +97,10 @@
     <!-- Subsection: Outline -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_outline"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -171,11 +171,10 @@
     <!-- Subsection: Colors -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_colors"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -296,11 +295,10 @@
     <!-- Subsection: Theme -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_theme"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -371,11 +369,10 @@
     <!-- Subsection: Font -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_font"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -446,11 +443,10 @@
     <!-- Subsection: Transparency -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_transparency"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -521,11 +517,10 @@
     <!-- Subsection: Padding -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_appearance_padding"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.Lwidget.SectionCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="match_parent"

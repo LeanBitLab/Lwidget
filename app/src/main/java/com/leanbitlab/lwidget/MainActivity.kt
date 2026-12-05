@@ -138,6 +138,10 @@ class MainActivity : AppCompatActivity() {
         StepCounterService.startServiceIfEnabled(this)
         // Only the visible tab is inflated and bound before the first frame; the rest follow when idle.
         bindTab(savedTabIndex())
+        findViewById<View>(R.id.preview_backdrop_tap)?.setOnClickListener {
+            previewBackdropDark = !(previewBackdropDark ?: autoBackdropDark)
+            setupPreviewWallpaper()
+        }
         setupPreviewWallpaper()
         setupTabLayout()
         setupGlobalSettingsSearch()
@@ -186,18 +190,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     @android.annotation.SuppressLint("MissingPermission")
+    /** Backdrop picked with the preview's corner button; null = automatic (contrasts with the widget). */
+    private var previewBackdropDark: Boolean? = null
+    private var autoBackdropDark = true
+
     private fun setupPreviewWallpaper() {
         val wallpaperView = findViewById<ImageView>(R.id.preview_wallpaper) ?: return
-        try {
-            val wallpaperManager = android.app.WallpaperManager.getInstance(this)
-            val wallpaperDrawable = wallpaperManager.drawable
-            if (wallpaperDrawable != null) {
-                wallpaperView.setImageDrawable(wallpaperDrawable)
-                return
-            }
-        } catch (e: Exception) {
-            // Fallback to themed gradient
-        }
 
         val isSystemInNightMode = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
         val themeMode = prefs.getInt("theme_mode", if (prefs.getBoolean("use_system_theme", true)) 0 else 2)
@@ -238,7 +236,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        wallpaperView.setImageResource(if (isWidgetDark) R.drawable.bg_preview_wallpaper_dark else R.drawable.bg_preview_wallpaper_light)
+        autoBackdropDark = isWidgetDark
+        val dark = previewBackdropDark ?: isWidgetDark
+        wallpaperView.setImageResource(if (dark) R.drawable.bg_preview_wallpaper_dark else R.drawable.bg_preview_wallpaper_light)
     }
 
     private fun setupTabLayout() {
@@ -285,6 +285,11 @@ class MainActivity : AppCompatActivity() {
         try {
             val remoteViews = AwidgetProvider.Companion.buildAppWidgetRemoteViews(this, currentWidgetId, UpdateMode.FULL)
             val view = remoteViews.apply(applicationContext, previewContainer)
+            // With events and tasks both on, the preview shows the events page only
+            if (prefs.getBoolean("show_events", false) && prefs.getBoolean("show_tasks", false)) {
+                view.findViewById<View>(R.id.events_page)?.visibility = View.VISIBLE
+                view.findViewById<View>(R.id.tasks_page)?.visibility = View.GONE
+            }
             previewContainer.removeAllViews()
             previewContainer.addView(view)
         } catch (e: Exception) {
@@ -389,7 +394,8 @@ class MainActivity : AppCompatActivity() {
         android.os.Looper.myQueue().addIdleHandler {
             if (!isFinishing && !isDestroyed) {
                 bindTab(next)
-                bindRemainingTabsWhenIdle()
+                // Idle handlers run once per idle period: post, so the queue goes idle again for the next tab
+                updateHandler.post { bindRemainingTabsWhenIdle() }
             }
             false
         }

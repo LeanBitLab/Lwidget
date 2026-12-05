@@ -22,7 +22,6 @@ import android.view.View
 import android.widget.AutoCompleteTextView
 import android.widget.TextView
 import android.view.ViewGroup
-import com.google.android.material.card.MaterialCardView
 import com.google.android.material.slider.Slider
 import com.google.android.material.switchmaterial.SwitchMaterial
 import androidx.transition.AutoTransition
@@ -182,31 +181,10 @@ internal fun MainActivity.updateColorVisibility(useDynamicColors: Boolean) {
     }
 }
 
-internal fun MainActivity.updateToggleCardStyle(card: MaterialCardView?, enabled: Boolean) {
-    if (card == null) return
-    if (enabled) {
-        card.setCardBackgroundColor(android.graphics.Color.TRANSPARENT)
-        card.strokeWidth = (1f * resources.displayMetrics.density).toInt()
-        card.setStrokeColor(android.content.res.ColorStateList.valueOf(
-            com.google.android.material.color.MaterialColors.getColor(card, com.google.android.material.R.attr.colorPrimary)
-        ))
-    } else {
-        card.setCardBackgroundColor(
-            com.google.android.material.color.MaterialColors.getColor(card, com.google.android.material.R.attr.colorSurfaceContainerLow)
-        )
-        card.setStrokeColor(android.content.res.ColorStateList.valueOf(
-            com.google.android.material.color.MaterialColors.getColor(card, com.google.android.material.R.attr.colorOutlineVariant)
-        ))
-    }
-}
-
 // Helper for callers who override the toggle listener to update row visibility
 internal fun MainActivity.updateFeatureRowVisibility(switch: SwitchMaterial, isChecked: Boolean, vararg rowIds: Int) {
-    val toggleRow = switch.parent as? View
-    val toggleCard = toggleRow?.findViewById<MaterialCardView>(R.id.toggle_row_card)
-    updateToggleCardStyle(toggleCard, isChecked)
-
-    val parentViewGroup = (toggleRow?.parent as? ViewGroup)
+    // Animate the rows' own container (the switch itself may sit in the section header)
+    val parentViewGroup = rowIds.firstOrNull()?.let { findViewById<View>(it)?.parent as? ViewGroup }
     if (parentViewGroup != null) {
         TransitionManager.beginDelayedTransition(
             parentViewGroup,

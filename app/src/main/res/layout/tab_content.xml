@@ -25,11 +25,10 @@
 <!-- FEATURE: Time -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_time"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -77,11 +76,10 @@
 <!-- FEATURE: Next Alarm -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_next_alarm"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -119,11 +117,10 @@
 <!-- FEATURE: World Clock -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_world_clock"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -166,11 +163,10 @@
 <!-- FEATURE: Date -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_date"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -226,11 +222,10 @@
 <!-- FEATURE: Battery -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_battery"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -273,11 +268,10 @@
 <!-- FEATURE: Temp -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_temp"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -325,11 +319,10 @@
 <!-- FEATURE: Weather Condition -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_weather"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -372,11 +365,10 @@
 <!-- FEATURE: Data Usage -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_data"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -419,11 +411,10 @@
 <!-- FEATURE: Storage -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_storage"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -466,11 +457,10 @@
 <!-- FEATURE: RAM -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_ram"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -513,11 +503,10 @@
 <!-- FEATURE: Steps -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_steps"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -560,11 +549,10 @@
 <!-- FEATURE: Screen Time -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_screen_time"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -619,11 +607,10 @@
 <!-- FEATURE: Events -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_events"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -671,11 +658,10 @@
 <!-- FEATURE: Tasks -->
 <com.google.android.material.card.MaterialCardView
     android:id="@+id/card_tasks"
-    style="@style/Widget.Material3.CardView.Outlined"
+    style="@style/Widget.Lwidget.SectionCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+    android:layout_marginBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"

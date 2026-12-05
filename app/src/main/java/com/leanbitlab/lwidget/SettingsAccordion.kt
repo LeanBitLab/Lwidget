@@ -25,7 +25,6 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.TextView
 import android.view.ViewGroup
-import com.google.android.material.card.MaterialCardView
 import com.google.android.material.slider.Slider
 import com.google.android.material.switchmaterial.SwitchMaterial
 import androidx.core.widget.NestedScrollView
@@ -127,12 +126,21 @@ internal fun MainActivity.bindFoldedSection(
         toggleSectionExpansion(header, content, chevron, expandedPrefKey, sectionKey)
     }
 
-    // Toggle row
+    // The Enable switch sits in the section header. The whole row is moved there at bind time,
+    // so its ids, lookups (row_*_toggle -> row_switch) and listeners stay exactly as they were.
     val toggleRow = findViewById<View>(toggleRowId)
     val toggleSwitch = toggleRow.findViewById<SwitchMaterial>(R.id.row_switch)
-    val toggleLabel = toggleRow.findViewById<TextView>(R.id.row_label)
-    val toggleCard = toggleRow.findViewById<MaterialCardView>(R.id.toggle_row_card)
-    toggleLabel.setText(R.string.label_enable)
+    toggleRow.findViewById<TextView>(R.id.row_label).visibility = View.GONE
+    if (toggleRow.parent !== header) {
+        (toggleRow.parent as ViewGroup).removeView(toggleRow)
+        toggleRow.setPaddingRelative(0, 0, (8 * resources.displayMetrics.density).toInt(), 0)
+        val headerRow = header as ViewGroup
+        headerRow.addView(
+            toggleRow, headerRow.indexOfChild(chevron),
+            android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        )
+    }
+    toggleSwitch.contentDescription = title
 
     toggleSwitch.tag = prefShowKey
     if (isContent) contentSwitches.add(toggleSwitch)
@@ -143,7 +151,6 @@ internal fun MainActivity.bindFoldedSection(
     // Sub-settings alpha
     val subSettings = subSettingsContainerId?.let { findViewById<View>(it) }
     subSettings?.alpha = if (isShown) 1.0f else 0.4f
-    updateToggleCardStyle(toggleCard, isShown)
 
     // Child rows visibility
     val sizeRow = sizeRowId?.let { findViewById<View>(it) }
@@ -161,9 +168,8 @@ internal fun MainActivity.bindFoldedSection(
     toggleSwitch.setOnCheckedChangeListener { _, isChecked ->
         prefs.edit().putBoolean(prefShowKey, isChecked).apply()
         subSettings?.alpha = if (isChecked) 1.0f else 0.4f
-        updateToggleCardStyle(toggleCard, isChecked)
 
-        val parentViewGroup = (toggleRow.parent as? ViewGroup)
+        val parentViewGroup = content as? ViewGroup
         if (parentViewGroup != null) {
             TransitionManager.beginDelayedTransition(
                 parentViewGroup,

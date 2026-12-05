@@ -16,7 +16,7 @@
         android:layout_height="36dp"
         android:padding="6dp"
         android:layout_marginEnd="10dp"
-        android:src="@drawable/ic_reorder"
+        android:src="@drawable/ic_drag_indicator"
         android:contentDescription="@string/a11y_drag_to_reorder"
         app:tint="?attr/colorPrimary"/>
 

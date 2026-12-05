@@ -103,7 +103,6 @@
     <string name="btn_grant">授权</string>
     <string name="official_website">官方网站</string>
     <string name="status_disabled">关闭</string>
-    <string name="hint_reorder_drag">拖拽以调整右侧列的顺序。暗淡的项目当前处于关闭状态。</string>
     <string name="section_events_calendar_app">日历应用</string>
     <string name="search_settings_hint">搜索设置…</string>
     <string name="changelog_title">v3.2 新特性</string>
@@ -129,7 +128,6 @@
     <string name="widget_option_numbered">小部件 #%1$d（ID：%2$d）</string>
     <string name="widget_picker_title">选择要配置的小部件</string>
     <string name="perm_granted">已授权</string>
-    <string name="label_enable">启用</string>
     <string name="label_size">大小</string>
     <string name="notif_title_steps">Lwidget 计步器</string>
     <string name="notif_title_keepalive">Lwidget 后台保活</string>
@@ -155,6 +153,7 @@
     <string name="label_overdue">已逾期</string>
     <string name="widget_no_events_today">今天没有日程</string>
     <string name="widget_no_tasks">没有待办任务</string>
+    <string name="preview_backdrop_toggle">切换预览背景</string>
     <string name="widget_tap_grant_calendar">点按以授予日历权限</string>
     <string name="widget_tap_grant_tasks">点按以授予 Tasks.org 权限</string>
     <string name="weather_rain_today">今天有雨</string>
