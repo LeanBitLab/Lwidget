@@ -39,8 +39,13 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        if: ${{ env.KEYSTORE_BASE64 != '' && env.KEYSTORE_PASSWORD != '' && env.KEY_ALIAS != '' && env.KEY_PASSWORD != '' }}
         run: |
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name is missing, so the APK would be unsigned"
+              exit 1
+            fi
+          done
           echo "$KEYSTORE_BASE64" | base64 --decode > my-release-key-v2.jks
           echo "storePassword=$KEYSTORE_PASSWORD" > keystore.properties
           echo "keyPassword=$KEY_PASSWORD" >> keystore.properties
@@ -65,6 +70,9 @@ jobs:
             cp "docs/release-notes/${TAG_NAME}.md" release_notes.md
           elif [ -f "docs/release-notes/${SHORT_TAG}.md" ]; then
             cp "docs/release-notes/${SHORT_TAG}.md" release_notes.md
+          elif [[ "$TAG_NAME" != *-* ]]; then
+            echo "::error::Release notes for ${TAG_NAME} not found in docs/release-notes/"
+            exit 1
           else
             echo "Release notes for ${TAG_NAME} not found." > release_notes.md
           fi

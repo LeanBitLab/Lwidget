@@ -441,14 +441,15 @@ object WidgetRenderer {
         SystemStatsFetcher.updateBatteryAndTemp(context, views, prefs, showBattery, showTemp)
 
         // Weather Condition
-        val showWeather = showWeatherCondition && bweather != null
+        val warning = bweather?.let { BreezyWeatherFetcher.firstWarning(it) }
+        val showWeather = bweather != null && (warning != null || !BreezyWeatherFetcher.isStale(bweather))
         views.setViewVisibility(R.id.layout_weather_condition, if (showWeather) View.VISIBLE else View.GONE)
         if (showWeather && bweather != null) {
             var weatherCode = bweather.currentConditionCode
             var weatherText = bweather.currentCondition
             var hasWarning = false
 
-            BreezyWeatherFetcher.firstWarning(bweather)?.let { (forecast, dayOffset) ->
+            warning?.let { (forecast, dayOffset) ->
                 val fCode = forecast.conditionCode ?: return@let
                 hasWarning = true
                 weatherCode = fCode

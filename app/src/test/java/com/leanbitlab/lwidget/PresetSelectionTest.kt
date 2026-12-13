@@ -45,4 +45,22 @@ class PresetSelectionTest {
             assertEquals("tap ${round + 1}", listOf(label), checkedLabels(controller.get()))
         }
     }
+
+    @Test
+    fun aPresetLeavesNoBoldSettingFromTheLastOne() {
+        val prefs = ApplicationProvider.getApplicationContext<Context>()
+            .getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        fun tap(label: Int) {
+            val activity = controller.get()
+            val group = activity.findViewById<ChipGroup>(R.id.preset_chip_group)
+            (0 until group.childCount).map { group.getChildAt(it) as Chip }
+                .first { it.text.toString() == activity.getString(label) }.performClick()
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+        tap(R.string.preset_neon)
+        assertEquals(true, prefs.getBoolean("bold_temp", false))
+        tap(R.string.preset_sunset)
+        assertEquals(false, prefs.getBoolean("bold_temp", true))
+    }
 }

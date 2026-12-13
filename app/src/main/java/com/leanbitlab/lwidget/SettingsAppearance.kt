@@ -255,6 +255,12 @@ internal fun MainActivity.setupPresetsSection() {
         ))
     )
 
+    // The app's defaults; a preset overrides the ones it cares about, so none is left over from the last one
+    val boldDefaults = mapOf(
+        "bold_battery" to true, "bold_temp" to false, "bold_weather" to false, "bold_data_usage" to false,
+        "bold_storage" to false, "bold_ram" to false, "bold_steps" to false, "bold_screen_time" to false
+    )
+
     val chipGroup = findViewById<com.google.android.material.chip.ChipGroup>(R.id.preset_chip_group)
     chipGroup.removeAllViews()
     val activePreset = prefs.getString("active_preset", null)
@@ -311,7 +317,7 @@ internal fun MainActivity.setupPresetsSection() {
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setOnClickListener {
                 val editor = prefs.edit()
-                for ((k, v) in preset.prefs) {
+                for ((k, v) in boldDefaults + preset.prefs) {
                     when (v) {
                         is Boolean -> editor.putBoolean(k, v)
                         is Float -> editor.putFloat(k, v)

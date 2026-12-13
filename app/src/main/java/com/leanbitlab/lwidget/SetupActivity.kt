@@ -38,6 +38,10 @@ class SetupActivity : AppCompatActivity() {
         }
     }
 
+    private val stepsPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { _ -> enableStepsIfAllowed() }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -111,7 +115,9 @@ class SetupActivity : AppCompatActivity() {
                 neededPermissions.add(Manifest.permission.POST_NOTIFICATIONS)
             }
             if (neededPermissions.isNotEmpty()) {
-                requestPermissionLauncher.launch(neededPermissions.toTypedArray())
+                stepsPermissionLauncher.launch(neededPermissions.toTypedArray())
+            } else {
+                enableStepsIfAllowed()
             }
         }
 
@@ -182,16 +188,9 @@ class SetupActivity : AppCompatActivity() {
             prefs.edit().putBoolean("show_tasks", true).apply()
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION) == PackageManager.PERMISSION_GRANTED) {
-                btnSteps.setText(R.string.perm_granted)
-                btnSteps.isEnabled = false
-                prefs.edit().putBoolean("show_steps", true).apply()
-            }
-        } else {
+        if (prefs.getBoolean("show_steps", false) && hasStepsPermission()) {
             btnSteps.setText(R.string.perm_granted)
             btnSteps.isEnabled = false
-            prefs.edit().putBoolean("show_steps", true).apply()
         }
 
         if (hasUsageStatsPermission()) {
@@ -209,6 +208,15 @@ class SetupActivity : AppCompatActivity() {
             btnWeather.isEnabled = false
             prefs.edit().putBoolean("show_weather_condition", true).apply()
         }
+    }
+
+    private fun hasStepsPermission(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION) == PackageManager.PERMISSION_GRANTED
+
+    private fun enableStepsIfAllowed() {
+        if (hasStepsPermission()) prefs.edit().putBoolean("show_steps", true).apply()
+        updatePermissionButtons()
     }
 
     private fun hasUsageStatsPermission(): Boolean = com.leanbitlab.lwidget.stats.SystemStatsFetcher.hasUsageStatsPermission(this)
