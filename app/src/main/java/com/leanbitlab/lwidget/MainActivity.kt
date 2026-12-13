@@ -440,7 +440,9 @@ class MainActivity : AppCompatActivity() {
         bindNestedCard(R.id.header_changelog, "", R.id.content_changelog, "section_changelog_expanded", R.id.chevron_changelog)
 
         // Advanced Section
-        bindSlider(R.id.row_update_interval, getString(R.string.row_update_interval), "update_interval", AwidgetProvider.DEFAULT_INTERVAL_MINUTES, 1f, 60f, "m") {
+        bindSlider(R.id.row_update_interval, getString(R.string.row_update_interval), "update_interval", AwidgetProvider.DEFAULT_INTERVAL_MINUTES, 1f, 60f, "m",
+            // One alarm serves every widget, and it reads the global value
+            store = getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)) {
             // The repeating alarm only reads the interval when scheduled, so reschedule it now
             val ids = AppWidgetManager.getInstance(this).getAppWidgetIds(ComponentName(this, AwidgetProvider::class.java))
             if (ids.isNotEmpty()) AwidgetProvider.scheduleWork(this)

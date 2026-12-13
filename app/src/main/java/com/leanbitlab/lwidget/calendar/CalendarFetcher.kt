@@ -248,8 +248,14 @@ object CalendarFetcher {
                 val eventIntent = Intent(Intent.ACTION_VIEW).apply {
                     data = android.content.ContentUris.withAppendedId(android.provider.CalendarContract.Events.CONTENT_URI, event.id)
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.begin)
+                    putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, event.end)
                 }
-                val eventPendingIntent = PendingIntent.getActivity(context, event.id.toInt(), eventIntent, PendingIntent.FLAG_IMMUTABLE)
+                // Occurrences of one series share the URI (extras do not count), so the request code tells them apart
+                val eventPendingIntent = PendingIntent.getActivity(
+                    context, java.util.Objects.hash(event.id, event.begin), eventIntent,
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+                )
                 views.setOnClickPendingIntent(eventViews[i], eventPendingIntent)
             } else {
                 views.setViewVisibility(eventViews[i], android.view.View.GONE)

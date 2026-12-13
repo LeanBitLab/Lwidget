@@ -39,6 +39,12 @@ object BreezyWeatherFetcher {
         return null
     }
 
+    private const val MAX_AGE_SECONDS = 24 * 60 * 60L
+
+    /** Whether the current condition is too old to show. A payload without a timestamp counts as fresh. */
+    fun isStale(data: BreezyGadgetbridgeData, now: Instant = Instant.now()): Boolean =
+        data.timestamp?.let { now.epochSecond - it > MAX_AGE_SECONDS } ?: false
+
     private val json = Json {
         ignoreUnknownKeys = true
         coerceInputValues = true

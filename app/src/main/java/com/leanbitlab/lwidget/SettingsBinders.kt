@@ -58,6 +58,7 @@ internal fun MainActivity.bindToggle(
 internal fun MainActivity.bindSlider(
     viewId: Int, title: String, prefKey: String, defValue: Float,
     minValue: Float, maxValue: Float, suffix: String = "%",
+    store: android.content.SharedPreferences = prefs,
     onValueChanged: ((Float) -> Unit)? = null
 ) {
     val row = findViewById<View>(viewId)
@@ -67,7 +68,7 @@ internal fun MainActivity.bindSlider(
 
     tvTitle.text = title
 
-    val currentValue = prefs.getFloat(prefKey, defValue)
+    val currentValue = store.getFloat(prefKey, defValue)
     slider.valueFrom = minValue
     slider.valueTo = maxValue
     slider.value = currentValue.coerceIn(minValue, maxValue)
@@ -76,7 +77,7 @@ internal fun MainActivity.bindSlider(
     slider.addOnChangeListener { _, value, fromUser ->
         if (fromUser) {
             tvValue.text = "${value.toInt()}$suffix"
-            prefs.edit().putFloat(prefKey, value).apply()
+            store.edit().putFloat(prefKey, value).apply()
             onValueChanged?.invoke(value)
             scheduleWidgetUpdate()
         }
