@@ -16,35 +16,22 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Fetch Stars and Downloads and Download Badges
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # Fetch repository stars count
-          STARS=$(curl -s "https://api.github.com/repos/LeanBitLab/Lwidget" | jq '.stargazers_count')
-          if [ "$STARS" = "null" ] || [ -z "$STARS" ]; then
-            STARS=0
-          fi
+          # Fail the job on any API error, so the old badges stay instead of zeros.
+          set -eo pipefail
+          STARS=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.stargazers_count')
           echo "Stars: $STARS"
-
-          # Fetch releases and calculate total download count
-          RELEASES_JSON=$(curl -s "https://api.github.com/repos/LeanBitLab/Lwidget/releases")
-          
-          # Validate that RELEASES_JSON is valid JSON and is an array
-          if echo "$RELEASES_JSON" | jq empty 2>/dev/null && echo "$RELEASES_JSON" | jq -e 'type == "array"' >/dev/null 2>&1; then
-            DOWNLOADS=$(echo "$RELEASES_JSON" | jq '[.[].assets[].download_count] | add')
-          else
-            DOWNLOADS=0
-          fi
-          
-          if [ "$DOWNLOADS" = "null" ] || [ -z "$DOWNLOADS" ]; then
-            DOWNLOADS=0
-          fi
+          DOWNLOADS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].assets[].download_count' | jq -s 'add // 0')
           echo "Downloads: $DOWNLOADS"
 
           # Create directory if it doesn't exist
           mkdir -p docs/images
 
           # Download badges from Shields.io
-          curl -L -o docs/images/stars_badge.svg "https://img.shields.io/badge/Stars-${STARS}-7C4DFF?style=flat-square"
-          curl -L -o docs/images/downloads_badge.svg "https://img.shields.io/badge/Downloads-${DOWNLOADS}-7C4DFF?style=flat-square"
+          curl -fL -o docs/images/stars_badge.svg "https://img.shields.io/badge/Stars-${STARS}-7C4DFF?style=flat-square"
+          curl -fL -o docs/images/downloads_badge.svg "https://img.shields.io/badge/Downloads-${DOWNLOADS}-7C4DFF?style=flat-square"
 
       - name: Commit and Push Badges
         run: |
