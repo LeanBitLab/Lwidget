@@ -14,9 +14,9 @@ Repo: https://github.com/LeanBitLab/Lwidget.git
 Binaries: https://github.com/LeanBitLab/Lwidget/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: '3.3'
-    versionCode: 28
-    commit: 45e21a762211dffcaec355ae6d78b43f002ed520
+  - versionName: '3.4'
+    versionCode: 29
+    commit: v3.4
     subdir: app
     gradle:
       - yes
@@ -28,5 +28,5 @@ AllowedAPKSigningKeys: 9d658d45a06fa70ef2bd0ed669daa68afa8169464402bb1f280204b99
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: '3.3'
-CurrentVersionCode: 28
+CurrentVersion: '3.4'
+CurrentVersionCode: 29

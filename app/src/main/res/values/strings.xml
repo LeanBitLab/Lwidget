@@ -67,8 +67,8 @@
     <string name="preset_monochrome">Monochrome</string>
     <string name="preset_snowfall">Snowfall</string>
     <string name="changelog_version">Version %s</string>
-    <string name="changelog_title">What\'s New in v3.3</string>
-    <string name="changelog_content">• Flat settings design with the enable switch in section headers\n• Rounded Material 3 dropdowns\n• Tap the events block to open your calendar or Tasks\n• Battery level stays up to date without keep-alive\n• Fixes for weather warning days, tasks, steps and screen time</string>
+    <string name="changelog_title">What\'s New in v3.4</string>
+    <string name="changelog_content">• The update interval setting now works with a widget placed\n• Long labels no longer hide the sliders\n• Setup no longer turns Steps on by itself\n• Tapping a repeating event opens that occurrence\n• Weather older than 24 hours is hidden; forecast warnings stay\n• Presets now reset the bold options</string>
     <string name="github_source_code">Source Code (GitHub)</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="perm_usage_access_title">Please grant Usage Access for Lwidget</string>
