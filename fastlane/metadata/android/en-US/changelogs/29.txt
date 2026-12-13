@@ -1,0 +1,6 @@
+• The update interval setting now works with a widget placed
+• Long labels no longer hide the sliders
+• Setup no longer turns Steps on by itself
+• Tapping a repeating event opens that occurrence
+• Weather older than 24 hours is hidden; forecast warnings stay
+• Presets now reset the bold options

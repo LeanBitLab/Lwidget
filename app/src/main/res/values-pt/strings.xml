@@ -65,7 +65,7 @@
     <string name="preset_monochrome">Monocromático</string>
     <string name="preset_snowfall">Nevasca</string>
     <string name="changelog_version">Versão %s</string>
-    <string name="changelog_content">• Ajustes com visual plano e chave de ativação no cabeçalho das seções\n• Menus suspensos arredondados do Material 3\n• Toque nos eventos para abrir o calendário ou o Tasks\n• Nível da bateria atualizado mesmo sem keep-alive\n• Correções em avisos do tempo, tarefas, passos e tempo de tela</string>
+    <string name="changelog_content">• O intervalo de atualização agora funciona com um widget na tela\n• Rótulos longos não escondem mais os controles deslizantes\n• A configuração inicial não ativa mais os Passos sozinha\n• Tocar em um evento recorrente abre aquela ocorrência\n• Clima com mais de 24 horas é ocultado; os avisos continuam\n• As predefinições agora redefinem as opções de negrito</string>
     <string name="github_source_code">Código-fonte (GitHub)</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="perm_usage_access_title">Conceda acesso de uso para o Lwidget</string>
@@ -105,7 +105,7 @@
     <string name="btn_grant">Conceder</string>
     <string name="section_events_calendar_app">Aplicativo de calendário</string>
     <string name="search_settings_hint">Pesquisar configurações…</string>
-    <string name="changelog_title">Novidades da v3.3</string>
+    <string name="changelog_title">Novidades da v3.4</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Esclarecimento da permissão</string>

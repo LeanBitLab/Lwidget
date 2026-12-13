@@ -65,7 +65,7 @@
     <string name="preset_monochrome">Monocromático</string>
     <string name="preset_snowfall">Nevada</string>
     <string name="changelog_version">Versión %s</string>
-    <string name="changelog_content">• Ajustes con diseño plano e interruptor en la cabecera de cada sección\n• Menús desplegables redondeados de Material 3\n• Toca los eventos para abrir el calendario o Tasks\n• El nivel de batería se mantiene al día sin keep-alive\n• Correcciones en avisos del tiempo, tareas, pasos y tiempo de pantalla</string>
+    <string name="changelog_content">• El intervalo de actualización ya funciona con un widget colocado\n• Las etiquetas largas ya no ocultan los deslizadores\n• La configuración inicial ya no activa Pasos por sí sola\n• Tocar un evento repetido abre esa repetición\n• Se oculta el tiempo de más de 24 horas; los avisos se mantienen\n• Los preajustes ahora restablecen las opciones de negrita</string>
     <string name="github_source_code">Código fuente (GitHub)</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="perm_usage_access_title">Concede acceso de uso para Lwidget</string>
@@ -105,7 +105,7 @@
     <string name="btn_grant">Conceder</string>
     <string name="section_events_calendar_app">Aplicación de calendario</string>
     <string name="search_settings_hint">Buscar ajustes…</string>
-    <string name="changelog_title">Novedades de la versión 3.3</string>
+    <string name="changelog_title">Novedades de la versión 3.4</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Aclaración del permiso</string>

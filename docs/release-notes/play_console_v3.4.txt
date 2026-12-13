@@ -1,0 +1,88 @@
+<en-US>
+• The update interval setting now works with a widget placed
+• Long labels no longer hide the sliders
+• Setup no longer turns Steps on by itself
+• Tapping a repeating event opens that occurrence
+• Weather older than 24 hours is hidden; forecast warnings stay
+• Presets now reset the bold options
+</en-US>
+<ar>
+• إعداد فترة التحديث يعمل الآن عند وضع الأداة على الشاشة
+• التسميات الطويلة لم تعد تخفي أشرطة التمرير
+• الإعداد الأولي لم يعد يفعّل الخطوات من تلقاء نفسه
+• الضغط على حدث متكرر يفتح ذلك التكرار
+• يُخفى الطقس الأقدم من 24 ساعة وتبقى تحذيرات التوقعات
+• الإعدادات المسبقة تعيد الآن ضبط خيارات الخط العريض
+</ar>
+<de-DE>
+• Das Aktualisierungsintervall wirkt jetzt auch bei platziertem Widget
+• Lange Beschriftungen verdecken keine Schieberegler mehr
+• Die Einrichtung aktiviert Schritte nicht mehr von selbst
+• Tippen auf einen Serientermin öffnet genau diesen Termin
+• Wetter älter als 24 Stunden wird ausgeblendet, Warnungen bleiben
+• Voreinstellungen setzen jetzt die Fettdruck-Optionen zurück
+</de-DE>
+<es-ES>
+• El intervalo de actualización ya funciona con un widget colocado
+• Las etiquetas largas ya no ocultan los deslizadores
+• La configuración inicial ya no activa Pasos por sí sola
+• Tocar un evento repetido abre esa repetición
+• Se oculta el tiempo de más de 24 horas; los avisos se mantienen
+• Los preajustes ahora restablecen las opciones de negrita
+</es-ES>
+<fr-FR>
+• L'intervalle de mise à jour fonctionne avec un widget placé
+• Les longs libellés ne masquent plus les curseurs
+• La configuration n'active plus les pas d'elle-même
+• Toucher un événement récurrent ouvre la bonne occurrence
+• La météo de plus de 24 h est masquée, les alertes restent
+• Les préréglages réinitialisent les options de gras
+</fr-FR>
+<hi-IN>
+• विजेट लगा होने पर भी अब अपडेट अंतराल सेटिंग काम करती है
+• लंबे लेबल अब स्लाइडर को नहीं छिपाते
+• सेटअप अब कदम को अपने आप चालू नहीं करता
+• दोहराए जाने वाले इवेंट पर टैप करने से वही तारीख खुलती है
+• 24 घंटे से पुराना मौसम छिपाया जाता है; पूर्वानुमान चेतावनियाँ रहती हैं
+• प्रीसेट अब बोल्ड विकल्प भी रीसेट करते हैं
+</hi-IN>
+<ja-JP>
+• ウィジェット配置中でも更新間隔の設定が反映されるように修正
+• 長いラベルでスライダーが隠れないように修正
+• 初期設定で歩数が勝手にオンにならないように修正
+• 繰り返し予定をタップするとその回を表示
+• 24時間以上前の天気は非表示(予報の警報は表示)
+• プリセットで太字の設定もリセット
+</ja-JP>
+<pt-BR>
+• O intervalo de atualização agora funciona com um widget na tela
+• Rótulos longos não escondem mais os controles deslizantes
+• A configuração inicial não ativa mais os Passos sozinha
+• Tocar em um evento recorrente abre aquela ocorrência
+• Clima com mais de 24 horas é ocultado; os avisos continuam
+• As predefinições agora redefinem as opções de negrito
+</pt-BR>
+<ru-RU>
+• Интервал обновления теперь работает при добавленном виджете
+• Длинные подписи больше не скрывают ползунки
+• Настройка больше не включает шаги сама
+• Нажатие на повторяющееся событие открывает нужный повтор
+• Погода старше 24 часов скрывается, предупреждения остаются
+• Пресеты теперь сбрасывают параметры жирного шрифта
+</ru-RU>
+<tr-TR>
+• Güncelleme aralığı ayarı artık widget ekliyken de çalışıyor
+• Uzun etiketler artık kaydırıcıları gizlemiyor
+• Kurulum artık Adımlar'ı kendiliğinden açmıyor
+• Yinelenen bir etkinliğe dokunmak o tekrarı açıyor
+• 24 saatten eski hava durumu gizlenir; tahmin uyarıları kalır
+• Ön ayarlar artık kalın yazı seçeneklerini de sıfırlıyor
+</tr-TR>
+<zh-CN>
+• 添加小部件后,更新间隔设置现在可以生效
+• 长标签不再遮挡滑块
+• 初始设置不再自行开启步数
+• 点按重复日程会打开对应的那一次
+• 超过 24 小时的天气会被隐藏,预报预警保留
+• 预设现在会重置粗体选项
+</zh-CN>

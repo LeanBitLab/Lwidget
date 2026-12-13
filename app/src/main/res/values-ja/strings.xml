@@ -63,7 +63,7 @@
     <string name="preset_monochrome">モノクローム</string>
     <string name="preset_snowfall">スノーフォール</string>
     <string name="changelog_version">バージョン %s</string>
-    <string name="changelog_content">• フラットな設定画面。有効スイッチはセクション見出しに移動\n• 角丸の Material 3 ドロップダウン\n• 予定欄のタップでカレンダーや Tasks を起動\n• keep-alive なしでもバッテリー残量を最新に保持\n• 天気警報の曜日、タスク、歩数、スクリーンタイムの不具合を修正</string>
+    <string name="changelog_content">• ウィジェット配置中でも更新間隔の設定が反映されるように修正\n• 長いラベルでスライダーが隠れないように修正\n• 初期設定で歩数が勝手にオンにならないように修正\n• 繰り返し予定をタップするとその回を表示\n• 24時間以上前の天気は非表示(予報の警報は表示)\n• プリセットで太字の設定もリセット</string>
     <string name="github_source_code">ソースコード (GitHub)</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="perm_usage_access_title">使用状況へのアクセスを許可してください</string>
@@ -105,7 +105,7 @@
     <string name="status_disabled">オフ</string>
     <string name="section_events_calendar_app">カレンダーアプリ</string>
     <string name="search_settings_hint">設定を検索…</string>
-    <string name="changelog_title">v3.3 の新機能</string>
+    <string name="changelog_title">v3.4 の新機能</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">権限についての説明</string>

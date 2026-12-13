@@ -65,7 +65,7 @@
     <string name="preset_monochrome">Monochrome</string>
     <string name="preset_snowfall">Chute de neige</string>
     <string name="changelog_version">Version %s</string>
-    <string name="changelog_content">• Réglages au design plat, interrupteur dans les en-têtes\n• Menus déroulants arrondis Material 3\n• Touchez les événements pour ouvrir l\'agenda ou Tasks\n• Niveau de batterie à jour même sans keep-alive\n• Corrections : alertes météo, tâches, pas et temps d\'écran</string>
+    <string name="changelog_content">• L\'intervalle de mise à jour fonctionne avec un widget placé\n• Les longs libellés ne masquent plus les curseurs\n• La configuration n\'active plus les pas d\'elle-même\n• Toucher un événement récurrent ouvre la bonne occurrence\n• La météo de plus de 24 h est masquée, les alertes restent\n• Les préréglages réinitialisent les options de gras</string>
     <string name="github_source_code">Code source (GitHub)</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="perm_usage_access_title">Veuillez autoriser l\'accès aux données d\'utilisation</string>
@@ -105,7 +105,7 @@
     <string name="btn_grant">Autoriser</string>
     <string name="section_events_calendar_app">Application Calendrier</string>
     <string name="search_settings_hint">Rechercher dans les paramètres…</string>
-    <string name="changelog_title">Nouveautés de la v3.3</string>
+    <string name="changelog_title">Nouveautés de la v3.4</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Précision sur l\'autorisation</string>
