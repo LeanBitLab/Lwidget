@@ -235,7 +235,8 @@ class StepCounterService : Service(), SensorEventListener {
     override fun onDestroy() {
         mainHandler.removeCallbacks(flushRunnable)
         if (hasPendingUpdate || lastBroadcastSteps != lastTotalSteps) {
-            flushStepUpdate()
+            // Notifying here would leave a notification behind that no service removes
+            flushStepUpdate(updateNotification = false)
         }
         if (isReceiverRegistered) {
             try {
@@ -251,7 +252,7 @@ class StepCounterService : Service(), SensorEventListener {
         super.onDestroy()
     }
 
-    private fun flushStepUpdate() {
+    private fun flushStepUpdate(updateNotification: Boolean = true) {
         mainHandler.removeCallbacks(flushRunnable)
         hasPendingUpdate = false
         lastBroadcastSteps = lastTotalSteps
@@ -263,6 +264,7 @@ class StepCounterService : Service(), SensorEventListener {
         }
         sendBroadcast(updateIntent)
 
+        if (!updateNotification) return
         // Update notification with live step count if steps are shown
         try {
             val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
@@ -357,7 +359,7 @@ class StepCounterService : Service(), SensorEventListener {
         
         val title = getString(if (showSteps) R.string.notif_title_steps else R.string.notif_title_keepalive)
         val text = if (showSteps) {
-            val stepsToday = (lastTotalSteps - baselineSteps).toInt().coerceAtLeast(0)
+            val stepsToday = com.leanbitlab.lwidget.stats.SystemStatsFetcher.calculateDailySteps(lastTotalSteps, baselineSteps, stepDate)
             if (stepsToday > 0) {
                 val formatted = java.text.NumberFormat.getIntegerInstance().format(stepsToday)
                 getString(R.string.notif_text_steps_today, formatted)
