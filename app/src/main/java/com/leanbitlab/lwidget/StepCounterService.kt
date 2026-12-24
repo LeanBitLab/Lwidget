@@ -84,6 +84,23 @@ class StepCounterService : Service(), SensorEventListener {
         private const val PERSIST_INTERVAL_MS = 60_000L
 
         /**
+         * Keep-alive used to be saved per widget too. An enabled copy counts as "on" globally;
+         * then the copies go, so a stale one can no longer override the switch.
+         */
+        private fun mergeKeepAliveCopies(context: Context) {
+            val ids = AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, AwidgetProvider::class.java))
+            for (id in ids) {
+                val widgetPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS_$id", Context.MODE_PRIVATE)
+                if (!widgetPrefs.contains("keep_alive")) continue
+                if (widgetPrefs.getBoolean("keep_alive", false)) {
+                    context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
+                        .edit().putBoolean("keep_alive", true).apply()
+                }
+                widgetPrefs.edit().remove("keep_alive").apply()
+            }
+        }
+
+        /**
          * The prefs each placed widget renders with (its own file, falling back to global),
          * or just global when no widget is placed (the settings screen then edits global).
          */
@@ -99,7 +116,7 @@ class StepCounterService : Service(), SensorEventListener {
         fun isStepOrKeepAliveEnabled(context: Context): Boolean {
             val globalPrefs = context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
             return globalPrefs.getBoolean("keep_alive", false) ||
-                renderedPrefs(context).any { it.getBoolean("show_steps", false) || it.getBoolean("keep_alive", false) }
+                isStepsVisibleAnywhere(context)
         }
 
         fun isStepsVisibleAnywhere(context: Context): Boolean =
@@ -134,6 +151,7 @@ class StepCounterService : Service(), SensorEventListener {
         }.toTypedArray()
 
         fun startServiceIfEnabled(context: Context) {
+            mergeKeepAliveCopies(context)
             if (!canStart(context)) return
 
             try {

@@ -30,6 +30,7 @@ import androidx.transition.TransitionManager
 internal fun MainActivity.bindToggle(
     viewId: Int, title: String, prefShowKey: String, defShow: Boolean,
     isContent: Boolean = false,
+    store: android.content.SharedPreferences = prefs,
     onChanged: ((Boolean) -> Unit)? = null
 ) {
     val row = findViewById<View>(viewId)
@@ -40,7 +41,7 @@ internal fun MainActivity.bindToggle(
     switch.tag = prefShowKey
     if (isContent) contentSwitches.add(switch)
 
-    val isShown = prefs.getBoolean(prefShowKey, defShow)
+    val isShown = store.getBoolean(prefShowKey, defShow)
     switch.isChecked = isShown
     onChanged?.invoke(isShown)
 
@@ -48,7 +49,7 @@ internal fun MainActivity.bindToggle(
         if (buttonView.isPressed) {
             buttonView.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
         }
-        prefs.edit().putBoolean(prefShowKey, isChecked).apply()
+        store.edit().putBoolean(prefShowKey, isChecked).apply()
         onChanged?.invoke(isChecked)
         updateWidget()
         if (isContent) updateToggleAvailability()
