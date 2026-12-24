@@ -84,6 +84,8 @@ Permissions and integrations are requested only when you enable the correspondin
 
 | App | What it is |
 | :--- | :--- |
+| [L2TvLauncher](https://github.com/LeanBitLab/L2TvLauncher) | Ultra-lightweight Android TV launcher, fully in Kotlin |
+| [LeanFiles](https://github.com/LeanBitLab/LeanFiles) | Fast, ultra-lightweight offline file manager for Android |
 | [LeanType](https://github.com/LeanBitLab/LeanType) | Private, smart and customizable keyboard with AI, voice and offline options |
 | [LtvLauncher](https://github.com/leanbitlab-org/LtvLauncher) | Fast, private and ad-free launcher for Android TV |
 | [RdTube](https://github.com/LeanBitLab/RdTube) | Private, fast video client for Reddit |
