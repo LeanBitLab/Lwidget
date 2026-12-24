@@ -63,6 +63,9 @@ class MainActivity : AppCompatActivity() {
     internal var calendarAppPackages = listOf("default")
     private var currentWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
+    private fun placedWidgetIds(): IntArray =
+        AppWidgetManager.getInstance(this).getAppWidgetIds(ComponentName(this, AwidgetProvider::class.java))
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -83,13 +86,15 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        var widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
-        val appWidgetManager = AppWidgetManager.getInstance(this)
-        val ids = appWidgetManager.getAppWidgetIds(ComponentName(this, AwidgetProvider::class.java))
-        if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID && ids.size == 1) {
-            widgetId = ids[0]
+        val requestedId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+        // The picker passes INVALID explicitly for "default settings"
+        val pickedDefault = intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_ID) && requestedId == AppWidgetManager.INVALID_APPWIDGET_ID
+        val placedIds = placedWidgetIds()
+        currentWidgetId = when {
+            requestedId in placedIds -> requestedId
+            !pickedDefault && placedIds.size == 1 -> placedIds[0]
+            else -> AppWidgetManager.INVALID_APPWIDGET_ID
         }
-        currentWidgetId = widgetId
 
         prefs = if (currentWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
             val wPrefs = getSharedPreferences("com.leanbitlab.lwidget.PREFS_$currentWidgetId", Context.MODE_PRIVATE)
@@ -117,7 +122,7 @@ class MainActivity : AppCompatActivity() {
             options.add(getString(R.string.widget_default_settings))
             optionIds.add(AppWidgetManager.INVALID_APPWIDGET_ID)
 
-            ids.forEachIndexed { index, id ->
+            placedWidgetIds().forEachIndexed { index, id ->
                 options.add(getString(R.string.widget_option_numbered, index + 1, id))
                 optionIds.add(id)
             }
@@ -301,6 +306,11 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         // onCreate returns early (first launch -> SetupActivity); nothing is bound in that case.
         if (!::prefs.isInitialized) return
+        // The edited widget was removed meanwhile: choose again
+        if (currentWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID && currentWidgetId !in placedWidgetIds()) {
+            recreate()
+            return
+        }
         // Re-check permissions when returning (especially for Data Usage settings)
         checkAllPermissions()
         StepCounterService.startServiceIfEnabled(this)
