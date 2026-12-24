@@ -169,15 +169,19 @@ internal fun MainActivity.bindColorSliders(viewId: Int, prefPrefix: String): Vie
 }
 
 internal fun MainActivity.updateColorVisibility(useDynamicColors: Boolean) {
-    val manualColorIds = listOf(
-        R.id.row_bg_color, R.id.row_bg_color_custom,
-        R.id.row_text_color_primary, R.id.row_text_color_primary_custom,
-        R.id.row_text_color_secondary, R.id.row_text_color_secondary_custom,
-        R.id.row_date_color, R.id.row_date_color_custom,
-        R.id.row_outline_color, R.id.row_outline_color_custom
-    )
-    manualColorIds.forEach { id ->
-        findViewById<View>(id).visibility = if (useDynamicColors) View.GONE else View.VISIBLE
+    fun show(id: Int, visible: Boolean) {
+        findViewById<View>(id).visibility = if (visible) View.VISIBLE else View.GONE
+    }
+    listOf(
+        Triple(R.id.row_bg_color, R.id.row_bg_color_custom, "bg_color_idx"),
+        Triple(R.id.row_text_color_primary, R.id.row_text_color_primary_custom, "text_color_primary_idx"),
+        Triple(R.id.row_text_color_secondary, R.id.row_text_color_secondary_custom, "text_color_secondary_idx"),
+        Triple(R.id.row_date_color, R.id.row_date_color_custom, "date_color_idx"),
+        Triple(R.id.row_outline_color, R.id.row_outline_color_custom, "outline_color_idx")
+    ).forEach { (selectorId, slidersId, idxKey) ->
+        show(selectorId, !useDynamicColors)
+        // The RGB sliders belong to the "Custom" choice only
+        show(slidersId, !useDynamicColors && prefs.getInt(idxKey, 0) == 2)
     }
 }
 
