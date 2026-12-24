@@ -288,4 +288,40 @@ class StepCounterServiceTest {
         assertEquals("Lwidget Keep Alive", shadowNotification.contentTitle)
         assertEquals("Keeping widget updated", shadowNotification.contentText)
     }
+
+    private fun notifications() = org.robolectric.Shadows.shadowOf(
+        ApplicationProvider.getApplicationContext<Context>().getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
+    )
+
+    @Test
+    fun testOnDestroy_savesStepsButLeavesNoNotification() {
+        org.robolectric.Shadows.shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>())
+            .grantPermissions(android.Manifest.permission.ACTIVITY_RECOGNITION)
+        prefs.edit()
+            .putBoolean("show_steps", true)
+            .putFloat("last_total_steps", 1000f)
+            .putString("step_date", LocalDate.now().toString())
+            .commit()
+        startService()
+        service.onSensorChanged(createMockSensorEvent(1010f))
+        service.onSensorChanged(createMockSensorEvent(1011f))
+        service.stopForeground(android.app.Service.STOP_FOREGROUND_REMOVE)
+        (service.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager).cancelAll()
+        service.onDestroy()
+        assertEquals(1011f, prefs.getFloat("last_total_steps", 0f), 0f)
+        assertEquals(0, notifications().size())
+    }
+
+    @Test
+    fun testNotification_doesNotShowYesterdaysSteps() {
+        prefs.edit()
+            .putBoolean("show_steps", true)
+            .putFloat("last_total_steps", 5432f)
+            .putFloat("step_baseline", 1000f)
+            .putString("step_date", LocalDate.now().minusDays(1).toString())
+            .commit()
+        startService()
+        val shown = org.robolectric.Shadows.shadowOf(notifications().getNotification(StepCounterService.NOTIFICATION_ID)).contentText
+        assertEquals(ApplicationProvider.getApplicationContext<Context>().getString(R.string.notif_text_counting), shown)
+    }
 }

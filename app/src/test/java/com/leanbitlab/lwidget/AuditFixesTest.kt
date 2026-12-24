@@ -3,12 +3,14 @@ package com.leanbitlab.lwidget
 import android.Manifest
 import android.app.Application
 import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.RemoteViews
+import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.slider.Slider
@@ -45,8 +47,12 @@ class AuditFixesTest {
     fun intervalSliderShowsTheGlobalValueForAPlacedWidget() {
         prefs().edit().putFloat("update_interval", 10f).putInt("selected_settings_tab", 3).commit()
         prefs("_7").edit().putFloat("update_interval", 2f).putInt("selected_settings_tab", 3).commit()
+        val manager = AppWidgetManager.getInstance(context)
+        shadowOf(manager).setAllowedToBindAppWidgets(true)
+        manager.bindAppWidgetIdIfAllowed(7, ComponentName(context, AwidgetProvider::class.java))
         val intent = Intent(context, MainActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 7)
         val activity = Robolectric.buildActivity(MainActivity::class.java, intent).setup().get()
+        assertEquals(context.getString(R.string.widget_title_numbered, 7), activity.findViewById<TextView>(R.id.title_app).text.toString())
         val slider = activity.findViewById<View>(R.id.row_update_interval).findViewById<Slider>(R.id.row_slider)
         assertEquals(10f, slider.value, 0f)
     }
