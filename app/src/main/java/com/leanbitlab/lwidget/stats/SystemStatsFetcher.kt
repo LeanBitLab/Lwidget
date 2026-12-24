@@ -262,12 +262,13 @@ object SystemStatsFetcher {
         }
     }
 
-    fun loadWorldClock(views: RemoteViews, textSizeSp: Float, textColor: WidgetColor, zoneIdStr: String, is12Hour: Boolean) {
+    fun loadWorldClock(views: RemoteViews, textSizeSp: Float, textColor: WidgetColor, zoneIdStr: String, timeFormatIdx: Int) {
         try {
             val zoneId = ZoneId.of(zoneIdStr)
             views.setString(R.id.text_world_clock, "setTimeZone", zoneId.id)
-            val format12 = if (is12Hour) "h:mm a" else "H:mm"
-            val format24 = "H:mm"
+            // 0 follows the phone, 1 = always 24-hour, 2 = always 12-hour (as the main clock)
+            val format12 = if (timeFormatIdx == 1) "H:mm" else "h:mm a"
+            val format24 = if (timeFormatIdx == 2) "h:mm a" else "H:mm"
             views.setCharSequence(R.id.text_world_clock, "setFormat12Hour", format12)
             views.setCharSequence(R.id.text_world_clock, "setFormat24Hour", format24)
 

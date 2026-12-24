@@ -417,7 +417,7 @@ class MainActivity : AppCompatActivity() {
 
         val zoneIds = java.time.ZoneId.getAvailableZoneIds().sorted()
         val dateFormatOptions = listOf(getString(R.string.date_format_full), getString(R.string.date_format_short), getString(R.string.date_format_numeric))
-        val timeFormatOptions = listOf(getString(R.string.format_12h), getString(R.string.format_24h))
+        val timeFormatOptions = listOf(getString(R.string.theme_auto), getString(R.string.format_24h), getString(R.string.format_12h))
 
         setupTimeSection(timeFormatOptions)
         setupNextAlarmSection()

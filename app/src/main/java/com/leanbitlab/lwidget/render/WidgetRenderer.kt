@@ -390,14 +390,13 @@ object WidgetRenderer {
         val (timeFormat12, timeFormat24) = when (timeFormatIdx) {
             0 -> "h:mm" to "H:mm"
             1 -> "H:mm" to "H:mm"
-            else -> "h:mm" to "H:mm"
+            else -> "h:mm" to "h:mm"
         }
         views.setCharSequence(R.id.clock_time, "setFormat12Hour", timeFormat12)
         views.setCharSequence(R.id.clock_time, "setFormat24Hour", timeFormat24)
 
-        val is24Hour = timeFormatIdx == 1 || (timeFormatIdx == 0 && android.text.format.DateFormat.is24HourFormat(context))
         if (showWorldClock) {
-            SystemStatsFetcher.loadWorldClock(views, sizeWorldClock, secondaryColor, worldClockZoneStr, !is24Hour)
+            SystemStatsFetcher.loadWorldClock(views, sizeWorldClock, secondaryColor, worldClockZoneStr, timeFormatIdx)
         } else {
             views.setViewVisibility(R.id.layout_world_clock, View.GONE)
         }
