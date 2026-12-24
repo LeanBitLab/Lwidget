@@ -63,6 +63,9 @@ class MainActivity : AppCompatActivity() {
     internal var calendarAppPackages = listOf("default")
     private var currentWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
+    private fun placedWidgetIds(): IntArray =
+        AppWidgetManager.getInstance(this).getAppWidgetIds(ComponentName(this, AwidgetProvider::class.java))
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -83,13 +86,15 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        var widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
-        val appWidgetManager = AppWidgetManager.getInstance(this)
-        val ids = appWidgetManager.getAppWidgetIds(ComponentName(this, AwidgetProvider::class.java))
-        if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID && ids.size == 1) {
-            widgetId = ids[0]
+        val requestedId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+        // The picker passes INVALID explicitly for "default settings"
+        val pickedDefault = intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_ID) && requestedId == AppWidgetManager.INVALID_APPWIDGET_ID
+        val placedIds = placedWidgetIds()
+        currentWidgetId = when {
+            requestedId in placedIds -> requestedId
+            !pickedDefault && placedIds.size == 1 -> placedIds[0]
+            else -> AppWidgetManager.INVALID_APPWIDGET_ID
         }
-        currentWidgetId = widgetId
 
         prefs = if (currentWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
             val wPrefs = getSharedPreferences("com.leanbitlab.lwidget.PREFS_$currentWidgetId", Context.MODE_PRIVATE)
@@ -117,7 +122,7 @@ class MainActivity : AppCompatActivity() {
             options.add(getString(R.string.widget_default_settings))
             optionIds.add(AppWidgetManager.INVALID_APPWIDGET_ID)
 
-            ids.forEachIndexed { index, id ->
+            placedWidgetIds().forEachIndexed { index, id ->
                 options.add(getString(R.string.widget_option_numbered, index + 1, id))
                 optionIds.add(id)
             }
@@ -301,6 +306,11 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         // onCreate returns early (first launch -> SetupActivity); nothing is bound in that case.
         if (!::prefs.isInitialized) return
+        // The edited widget was removed meanwhile: choose again
+        if (currentWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID && currentWidgetId !in placedWidgetIds()) {
+            recreate()
+            return
+        }
         // Re-check permissions when returning (especially for Data Usage settings)
         checkAllPermissions()
         StepCounterService.startServiceIfEnabled(this)
@@ -315,11 +325,16 @@ class MainActivity : AppCompatActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         ensureAllTabsReady()
         checkAllPermissions()
-        if (requestCode == 101) {
-             // Task permission result - trigger update
-             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                 updateWidget()
-             }
+        // Turning the switch on runs its own listener, which saves, shows the rows and redraws
+        fun turnOnIfGranted(toggleRowId: Int) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                findViewById<View>(toggleRowId).findViewById<SwitchMaterial>(R.id.row_switch).isChecked = true
+            }
+        }
+        if (requestCode == 100) {
+             turnOnIfGranted(R.id.row_events_toggle)
+        } else if (requestCode == 101) {
+             turnOnIfGranted(R.id.row_tasks_toggle)
         } else if (requestCode == 102) {
              // Step Counter permission result
              val hasActivityPerm = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q ||
@@ -337,17 +352,7 @@ class MainActivity : AppCompatActivity() {
         } else if (requestCode == REQUEST_KEEP_ALIVE_PERMISSIONS) {
              onKeepAlivePermissionsResult()
         } else if (requestCode == 103) {
-             // Breezy Weather permission result
-             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                 prefs.edit().putBoolean("show_weather_condition", true).apply()
-                 findViewById<View>(R.id.row_weather_toggle).findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.row_switch).isChecked = true
-                 findViewById<View>(R.id.row_weather_size).visibility = View.VISIBLE
-                 updateWidget()
-                 updateToggleAvailability()
-
-                 // Show Gadgetbridge module prompt
-                 showWeatherSetupHint()
-             }
+             turnOnIfGranted(R.id.row_weather_toggle)
         }
     }
 
@@ -357,6 +362,7 @@ class MainActivity : AppCompatActivity() {
     internal val accordionHeaders = mutableMapOf<String, View>()
     internal val nestedViews = mutableMapOf<String, View>()
     internal val nestedHeaders = mutableMapOf<String, View>()
+    internal var reorderTouchHelper: androidx.recyclerview.widget.ItemTouchHelper? = null
 
     private val tabStubIds = intArrayOf(R.id.stub_tab_style, R.id.stub_tab_content, R.id.stub_tab_layout, R.id.stub_tab_system)
     internal val tabContainerIds = intArrayOf(R.id.container_tab_style, R.id.container_tab_content, R.id.container_tab_layout, R.id.container_tab_system)
@@ -411,7 +417,7 @@ class MainActivity : AppCompatActivity() {
 
         val zoneIds = java.time.ZoneId.getAvailableZoneIds().sorted()
         val dateFormatOptions = listOf(getString(R.string.date_format_full), getString(R.string.date_format_short), getString(R.string.date_format_numeric))
-        val timeFormatOptions = listOf(getString(R.string.format_12h), getString(R.string.format_24h))
+        val timeFormatOptions = listOf(getString(R.string.theme_auto), getString(R.string.format_24h), getString(R.string.format_12h))
 
         setupTimeSection(timeFormatOptions)
         setupNextAlarmSection()

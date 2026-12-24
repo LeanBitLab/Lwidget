@@ -48,15 +48,6 @@ internal fun MainActivity.setupThemeSection(colorOptions: List<String>) {
         rowDynamicColors.visibility = View.VISIBLE
         bindToggle(R.id.row_dynamic_colors_toggle, getString(R.string.row_dynamic_colors), "use_dynamic_colors", true) { isChecked ->
             updateColorVisibility(isChecked)
-            if (isChecked) {
-                prefs.edit()
-                    .putInt("text_color_primary_idx", 0)
-                    .putInt("text_color_secondary_idx", 0)
-                    .putInt("date_color_idx", 0)
-                    .putInt("outline_color_idx", 0)
-                    .putInt("bg_color_idx", 0)
-                    .apply()
-            }
         }
     } else {
         rowDynamicColors.visibility = View.GONE
@@ -256,9 +247,11 @@ internal fun MainActivity.setupPresetsSection() {
     )
 
     // The app's defaults; a preset overrides the ones it cares about, so none is left over from the last one
-    val boldDefaults = mapOf(
+    val presetDefaults = mapOf(
         "bold_battery" to true, "bold_temp" to false, "bold_weather" to false, "bold_data_usage" to false,
-        "bold_storage" to false, "bold_ram" to false, "bold_steps" to false, "bold_screen_time" to false
+        "bold_storage" to false, "bold_ram" to false, "bold_steps" to false, "bold_screen_time" to false,
+        "text_color_primary_idx" to 0, "text_color_secondary_idx" to 0, "date_color_idx" to 0,
+        "outline_color_idx" to 0, "bg_color_idx" to 0
     )
 
     val chipGroup = findViewById<com.google.android.material.chip.ChipGroup>(R.id.preset_chip_group)
@@ -308,6 +301,11 @@ internal fun MainActivity.setupPresetsSection() {
             isCheckable = true
             isChecked = (preset.key == activePreset)
             isCheckedIconVisible = false
+            chipIcon = presetSwatch(preset.prefs, density)
+            chipIconSize = 16f * density
+            chipIconTint = null
+            isChipIconVisible = true
+            iconStartPadding = 4f * density
             shapeAppearanceModel = shapeAppearanceModel.toBuilder().setAllCornerSizes(14f * density).build()
             chipBackgroundColor = chipBgStateList
             setTextColor(chipTextStateList)
@@ -317,7 +315,7 @@ internal fun MainActivity.setupPresetsSection() {
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setOnClickListener {
                 val editor = prefs.edit()
-                for ((k, v) in boldDefaults + preset.prefs) {
+                for ((k, v) in presetDefaults + preset.prefs) {
                     when (v) {
                         is Boolean -> editor.putBoolean(k, v)
                         is Float -> editor.putFloat(k, v)
@@ -337,4 +335,18 @@ internal fun MainActivity.setupPresetsSection() {
 
 internal fun MainActivity.applyTheme() {
     updateWidget()
+}
+
+/** A dot in the preset's background colour with a ring in its text colour; Minimal has no background, so it uses the dark one. */
+private fun MainActivity.presetSwatch(presetPrefs: Map<String, Any>, density: Float): android.graphics.drawable.Drawable {
+    fun rgb(prefix: String): Int? {
+        val parts = listOf("r", "g", "b").map { presetPrefs["${prefix}_$it"] as? Int ?: return null }
+        return android.graphics.Color.rgb(parts[0], parts[1], parts[2])
+    }
+    return android.graphics.drawable.GradientDrawable().apply {
+        shape = android.graphics.drawable.GradientDrawable.OVAL
+        setSize((16 * density).toInt(), (16 * density).toInt())
+        setColor(rgb("bg_color") ?: getColor(R.color.widget_bg_dark))
+        rgb("text_color_primary")?.let { setStroke((3 * density).toInt(), it) }
+    }
 }

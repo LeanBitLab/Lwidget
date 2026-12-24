@@ -128,7 +128,7 @@ internal fun MainActivity.checkAllPermissions() {
                 openUrl("https://f-droid.org/packages/org.breezyweather/")
             }
         } else if (weatherMissing) {
-            ActivityCompat.requestPermissions(this, arrayOf("org.breezyweather.READ_PROVIDER"), 104)
+            ActivityCompat.requestPermissions(this, arrayOf("org.breezyweather.READ_PROVIDER"), 103)
         } else openAppSettings()
     }
 }
@@ -169,11 +169,16 @@ internal fun MainActivity.isAppInstalled(packageName: String): Boolean {
 
 internal fun MainActivity.setupKeepAliveSection() {
     // Keep Alive (now inside Advanced section, not folded)
-    bindToggle(R.id.row_keep_alive_toggle, getString(R.string.row_enable_keep_alive), "keep_alive", false) { isChecked ->
-        prefs.edit().putBoolean("keep_alive", isChecked).apply()
-        getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-            .edit().putBoolean("keep_alive", isChecked).apply()
+    // One global setting: there is a single service for all widgets
+    val globalPrefs = getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
+    if (globalPrefs.getBoolean("keep_alive", false) && !StepCounterService.canStart(this)) {
+        globalPrefs.edit().putBoolean("keep_alive", false).apply()
+    }
+    bindToggle(R.id.row_keep_alive_toggle, getString(R.string.row_enable_keep_alive), "keep_alive", false, store = globalPrefs)
 
+    // Own listener: bindToggle's onChanged also runs at bind, which would ask for permissions on every open
+    findViewById<View>(R.id.row_keep_alive_toggle).findViewById<SwitchMaterial>(R.id.row_switch).setOnCheckedChangeListener { _, isChecked ->
+        globalPrefs.edit().putBoolean("keep_alive", isChecked).apply()
         if (isChecked) {
             val missing = StepCounterService.missingKeepAlivePermissions(this)
             if (missing.isNotEmpty()) {
@@ -189,6 +194,7 @@ internal fun MainActivity.setupKeepAliveSection() {
                 StepCounterService.startServiceIfEnabled(this)
             }
         }
+        updateWidget()
     }
 }
 
@@ -196,15 +202,17 @@ internal const val REQUEST_KEEP_ALIVE_PERMISSIONS = 105
 
 /** After the keep-alive permission prompt: start the service, or turn keep-alive off if it cannot run. */
 internal fun MainActivity.onKeepAlivePermissionsResult() {
+    val globalPrefs = getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
+    val keepAliveSwitch = findViewById<View>(R.id.row_keep_alive_toggle).findViewById<SwitchMaterial>(R.id.row_switch)
+    // Asked for by turning keep-alive on; a rotation during the prompt may have reset it at bind
+    globalPrefs.edit().putBoolean("keep_alive", true).apply()
     if (StepCounterService.canStart(this)) {
+        keepAliveSwitch.isChecked = true
         StepCounterService.startServiceIfEnabled(this)
         return
     }
-    prefs.edit().putBoolean("keep_alive", false).apply()
-    getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
-        .edit().putBoolean("keep_alive", false).apply()
-    findViewById<View>(R.id.row_keep_alive_toggle)
-        ?.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.row_switch)?.isChecked = false
+    globalPrefs.edit().putBoolean("keep_alive", false).apply()
+    keepAliveSwitch.isChecked = false
     android.widget.Toast.makeText(this, R.string.msg_keep_alive_needs_activity, android.widget.Toast.LENGTH_LONG).show()
 }
 

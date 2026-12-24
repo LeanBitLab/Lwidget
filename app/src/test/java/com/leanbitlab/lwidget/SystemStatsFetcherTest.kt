@@ -19,13 +19,13 @@ class SystemStatsFetcherTest {
         val views = RemoteViews(context.packageName, R.layout.widget_layout)
 
         // Test 12-hour mode
-        SystemStatsFetcher.loadWorldClock(views, 14f, WidgetColor(0xFFFFFFFF.toInt()), "UTC", is12Hour = true)
+        SystemStatsFetcher.loadWorldClock(views, 14f, WidgetColor(0xFFFFFFFF.toInt()), "UTC", timeFormatIdx = 2)
 
         // Test 24-hour mode
-        SystemStatsFetcher.loadWorldClock(views, 14f, WidgetColor(0xFFFFFFFF.toInt()), "America/New_York", is12Hour = false)
+        SystemStatsFetcher.loadWorldClock(views, 14f, WidgetColor(0xFFFFFFFF.toInt()), "America/New_York", timeFormatIdx = 1)
 
         // Test invalid timezone does not crash and hides view
-        SystemStatsFetcher.loadWorldClock(views, 14f, WidgetColor(0xFFFFFFFF.toInt()), "Invalid/Zone", is12Hour = true)
+        SystemStatsFetcher.loadWorldClock(views, 14f, WidgetColor(0xFFFFFFFF.toInt()), "Invalid/Zone", timeFormatIdx = 2)
     }
 
     @Test

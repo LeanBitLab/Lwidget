@@ -6,12 +6,14 @@ import android.view.View
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 
 /**
@@ -31,9 +33,17 @@ class MainActivitySmokeTest {
             .edit().clear().putBoolean("is_first_launch", false).commit()
     }
 
+    private val opened = mutableListOf<ActivityController<MainActivity>>()
+
+    private fun newScreen() = Robolectric.buildActivity(MainActivity::class.java).also { opened += it }
+
+    /** An open screen stays in memory for the rest of the test run (~15 MB each), so close them all. */
+    @After
+    fun closeScreens() = opened.forEach { it.pause().stop().destroy() }
+
     @Test
     fun launchesAndBindsAllSections() {
-        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val activity = newScreen().setup().get()
 
         assertTrue("activity should not have finished", !activity.isFinishing)
         activity.ensureAllTabsReady()
@@ -47,7 +57,7 @@ class MainActivitySmokeTest {
 
     @Test
     fun onlyTheSelectedTabIsInflatedBeforeTheMainThreadIsIdle() {
-        val activity = Robolectric.buildActivity(MainActivity::class.java).create().get()
+        val activity = newScreen().create().get()
 
         // Style is the default tab; the others are still ViewStubs until idle or needed.
         assertNotNull(activity.findViewById<View>(R.id.container_tab_style))
@@ -65,7 +75,7 @@ class MainActivitySmokeTest {
 
     @Test
     fun ensureAllTabsReadyInflatesAndBindsEveryTab() {
-        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val activity = newScreen().setup().get()
 
         activity.ensureAllTabsReady()
         activity.ensureAllTabsReady() // idempotent
@@ -87,7 +97,7 @@ class MainActivitySmokeTest {
         for (tab in 0..3) {
             context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
                 .edit().putInt("selected_settings_tab", tab).commit()
-            val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+            val activity = newScreen().setup().get()
             assertTrue("tab $tab should launch", !activity.isFinishing)
             activity.ensureAllTabsReady()
             val ids = intArrayOf(R.id.container_tab_style, R.id.container_tab_content, R.id.container_tab_layout, R.id.container_tab_system)
@@ -103,14 +113,14 @@ class MainActivitySmokeTest {
         context.getSharedPreferences("com.leanbitlab.lwidget.PREFS", Context.MODE_PRIVATE)
             .edit().putBoolean("is_first_launch", true).commit()
 
-        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val activity = newScreen().setup().get()
 
         assertTrue(activity.isFinishing)
     }
 
     @Test
     fun survivesRecreate() {
-        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val controller = newScreen().setup()
         controller.recreate()
 
         assertTrue(!controller.get().isFinishing)
@@ -119,7 +129,7 @@ class MainActivitySmokeTest {
     @Test
     @Config(sdk = [33], qualifiers = "w900dp-h600dp")
     fun launchesOnWideScreen() {
-        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val activity = newScreen().setup().get()
 
         assertTrue(!activity.isFinishing)
         assertNotNull(activity.findViewById<View>(R.id.nested_scroll_view))

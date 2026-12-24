@@ -114,7 +114,6 @@ internal fun MainActivity.setupStepsSection() {
             }
         }
         prefs.edit().putBoolean("show_steps", isChecked).apply()
-        val keepAlive = prefs.getBoolean("keep_alive", false)
         val serviceIntent = Intent(this, StepCounterService::class.java)
         if (isChecked) {
             val hasPermission = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
@@ -133,7 +132,7 @@ internal fun MainActivity.setupStepsSection() {
                 checkAllPermissions()
                 return@setOnCheckedChangeListener
             }
-        } else if (!keepAlive && !StepCounterService.isStepOrKeepAliveEnabled(this)) {
+        } else if (!StepCounterService.isStepOrKeepAliveEnabled(this)) {
             stopService(serviceIntent)
         }
         updateFeatureRowVisibility(stepsSwitch, isChecked, R.id.row_steps_size, R.id.row_steps_bold)

@@ -37,11 +37,12 @@
 
     <TextView
         android:id="@+id/row_value"
-        android:layout_width="36dp"
+        android:layout_width="40sp"
         android:layout_height="wrap_content"
         android:text="14"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="14sp"
+        android:maxLines="1"
         android:gravity="end"
         android:layout_marginStart="4dp"
         android:fontFamily="monospace"/>

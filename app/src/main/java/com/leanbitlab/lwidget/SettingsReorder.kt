@@ -53,7 +53,6 @@ internal fun MainActivity.bindReorderSection() {
     }
 
     val recyclerView = findViewById<RecyclerView>(R.id.reorder_recycler)
-    var itemTouchHelper: ItemTouchHelper? = null
     var orderHasChanged = false
 
     fun persistOrder() {
@@ -66,7 +65,7 @@ internal fun MainActivity.bindReorderSection() {
     val adapter = ReorderAdapter(
         items,
         onStartDrag = { viewHolder ->
-            itemTouchHelper?.startDrag(viewHolder)
+            reorderTouchHelper?.startDrag(viewHolder)
         },
         onOrderChanged = { persistOrder() }
     )
@@ -113,10 +112,6 @@ internal fun MainActivity.bindReorderSection() {
                 parent.requestDisallowInterceptTouchEvent(false)
                 parent = parent.parent
             }
-            val pos = viewHolder.adapterPosition
-            if (pos != RecyclerView.NO_POSITION && pos < items.size) {
-                viewHolder.itemView.alpha = if (items[pos].enabled) 1.0f else 0.4f
-            }
             if (orderHasChanged) {
                 orderHasChanged = false
                 persistOrder()
@@ -136,7 +131,9 @@ internal fun MainActivity.bindReorderSection() {
             return if (standardSpeed != 0) standardSpeed / 2 else 0
         }
     }
-    itemTouchHelper = ItemTouchHelper(callback).also {
+    // Runs again each time the Layout tab opens: two attached helpers would both handle one drag
+    reorderTouchHelper?.attachToRecyclerView(null)
+    reorderTouchHelper = ItemTouchHelper(callback).also {
         it.attachToRecyclerView(recyclerView)
     }
 }

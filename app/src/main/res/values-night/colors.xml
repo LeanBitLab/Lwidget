@@ -6,10 +6,15 @@
     <color name="widget_date_auto">@color/widget_date_dark</color>
     <color name="widget_alarm_auto">@color/widget_alarm_dark</color>
     <color name="widget_bg_auto">@color/widget_bg_dark</color>
+    <color name="widget_outline_auto">@color/widget_outline</color>
     <color name="widget_dyn_primary_auto">@color/widget_dyn_primary_dark</color>
     <color name="widget_dyn_secondary_auto">@color/widget_dyn_secondary_dark</color>
     <color name="widget_dyn_date_auto">@color/widget_dyn_date_dark</color>
     <color name="widget_dyn_alarm_auto">@color/widget_dyn_alarm_dark</color>
     <color name="widget_dyn_bg_auto">@color/widget_dyn_bg_dark</color>
     <color name="widget_dyn_outline_auto">@color/widget_dyn_outline_dark</color>
+    <!-- Settings: custom color sliders, one per channel -->
+    <color name="slider_red">#EF9A9A</color>
+    <color name="slider_green">#A5D6A7</color>
+    <color name="slider_blue">#90CAF9</color>
 </resources>

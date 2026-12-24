@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_outline">#FFD0BCFF</color>     <!-- Light purple (Material 3 default accent) fallback -->
+    <color name="widget_outline_light">#FF6750A4</color>
 
     <!-- Light Theme Colors -->
     <color name="widget_text_light">#FF1C1B1F</color>
@@ -29,7 +30,7 @@
     <color name="widget_dyn_alarm_dark">@color/widget_alarm_dark</color>
     <color name="widget_dyn_bg_light">@color/widget_bg_light</color>
     <color name="widget_dyn_bg_dark">@color/widget_bg_dark</color>
-    <color name="widget_dyn_outline_light">@color/widget_outline</color>
+    <color name="widget_dyn_outline_light">@color/widget_outline_light</color>
     <color name="widget_dyn_outline_dark">@color/widget_outline</color>
 
     <!-- "Follow system" theme: resolved by the launcher at draw time (values-night has the dark side),
@@ -39,6 +40,7 @@
     <color name="widget_date_auto">@color/widget_date_light</color>
     <color name="widget_alarm_auto">@color/widget_alarm_light</color>
     <color name="widget_bg_auto">@color/widget_bg_light</color>
+    <color name="widget_outline_auto">@color/widget_outline_light</color>
     <color name="widget_dyn_primary_auto">@color/widget_dyn_primary_light</color>
     <color name="widget_dyn_secondary_auto">@color/widget_dyn_secondary_light</color>
     <color name="widget_dyn_date_auto">@color/widget_dyn_date_light</color>
@@ -48,4 +50,8 @@
     <!-- Settings preview backdrops: plain white or black -->
     <color name="preview_backdrop_light">#FFFFFF</color>
     <color name="preview_backdrop_dark">#000000</color>
+    <!-- Settings: custom color sliders, one per channel -->
+    <color name="slider_red">#D32F2F</color>
+    <color name="slider_green">#388E3C</color>
+    <color name="slider_blue">#1976D2</color>
 </resources>

@@ -51,6 +51,17 @@ class ReorderAdapterTest {
         assertEquals(3, ReorderAdapter(items(), {}).itemCount)
     }
 
+    @Test
+    fun aDisabledRowFadesButItsLabelStaysReadable() {
+        val list = mutableListOf(ReorderItem("a", "A", true), ReorderItem("b", "B", false))
+        val rv = attach(list) {}
+        fun alphas(row: Int) = listOf(R.id.reorder_item_name, R.id.reorder_handle, R.id.reorder_item_status)
+            .map { rv.getChildAt(row).findViewById<View>(it).alpha * rv.getChildAt(row).alpha }
+        assertEquals(listOf(1f, 1f, 1f), alphas(0))
+        assertEquals(listOf(0.4f, 0.4f, 1f), alphas(1))
+        assertEquals(View.VISIBLE, rv.getChildAt(1).findViewById<View>(R.id.reorder_item_status).visibility)
+    }
+
     private fun attach(list: MutableList<ReorderItem>, onChanged: () -> Unit): RecyclerView {
         val base = ApplicationProvider.getApplicationContext<Context>()
         val ctx = ContextThemeWrapper(base, R.style.Theme_Lwidget)

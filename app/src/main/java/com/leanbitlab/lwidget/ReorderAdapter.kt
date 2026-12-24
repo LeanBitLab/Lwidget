@@ -55,11 +55,13 @@ class ReorderAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
         holder.name.text = item.label
+        // Fade only the name and handle: the "Disabled" label must stay readable
+        val alpha = if (item.enabled) 1.0f else 0.4f
+        holder.name.alpha = alpha
+        holder.handle.alpha = alpha
         if (item.enabled) {
-            holder.view.alpha = 1.0f
             holder.status?.visibility = android.view.View.GONE
         } else {
-            holder.view.alpha = 0.4f
             holder.status?.visibility = android.view.View.VISIBLE
         }
 

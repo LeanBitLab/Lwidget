@@ -103,7 +103,7 @@ object SystemStatsFetcher {
             val cIdx = tempText.indexOf(unitStr)
             if (cIdx != -1) {
                 tempSpan.setSpan(
-                    RelativeSizeSpan(0.5f),
+                    RelativeSizeSpan(0.75f),
                     cIdx,
                     cIdx + 2,
                     Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
@@ -161,12 +161,12 @@ object SystemStatsFetcher {
             val text: CharSequence = if (gb >= 1.0f) {
                 val gbStr = String.format(java.util.Locale.getDefault(), "%.2f", gb)
                 val span = SpannableString("$gbStr GB")
-                span.setSpan(RelativeSizeSpan(0.5f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                span.setSpan(RelativeSizeSpan(0.75f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 span
             } else {
                 val mbStr = String.format(java.util.Locale.getDefault(), "%.1f", mb)
                 val span = SpannableString("$mbStr MB")
-                span.setSpan(RelativeSizeSpan(0.5f), mbStr.length, mbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                span.setSpan(RelativeSizeSpan(0.75f), mbStr.length, mbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 span
             }
 
@@ -195,7 +195,7 @@ object SystemStatsFetcher {
 
             val gbStr = String.format(java.util.Locale.getDefault(), "%.0f", gb)
             val span = SpannableString("$gbStr GB")
-            span.setSpan(RelativeSizeSpan(0.5f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            span.setSpan(RelativeSizeSpan(0.75f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
 
             if (prefs.getBoolean("bold_storage", false)) {
                 span.setSpan(StyleSpan(Typeface.BOLD), 0, span.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -219,7 +219,7 @@ object SystemStatsFetcher {
 
             val pctStr = String.format(java.util.Locale.getDefault(), "%.0f", percentage)
             val span = SpannableString("$pctStr%")
-            span.setSpan(RelativeSizeSpan(0.5f), pctStr.length, pctStr.length + 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            span.setSpan(RelativeSizeSpan(0.75f), pctStr.length, pctStr.length + 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
 
             if (prefs.getBoolean("bold_ram", false)) {
                 span.setSpan(StyleSpan(Typeface.BOLD), 0, span.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -262,12 +262,13 @@ object SystemStatsFetcher {
         }
     }
 
-    fun loadWorldClock(views: RemoteViews, textSizeSp: Float, textColor: WidgetColor, zoneIdStr: String, is12Hour: Boolean) {
+    fun loadWorldClock(views: RemoteViews, textSizeSp: Float, textColor: WidgetColor, zoneIdStr: String, timeFormatIdx: Int) {
         try {
             val zoneId = ZoneId.of(zoneIdStr)
             views.setString(R.id.text_world_clock, "setTimeZone", zoneId.id)
-            val format12 = if (is12Hour) "h:mm a" else "H:mm"
-            val format24 = "H:mm"
+            // 0 follows the phone, 1 = always 24-hour, 2 = always 12-hour (as the main clock)
+            val format12 = if (timeFormatIdx == 1) "H:mm" else "h:mm a"
+            val format24 = if (timeFormatIdx == 2) "h:mm a" else "H:mm"
             views.setCharSequence(R.id.text_world_clock, "setFormat12Hour", format12)
             views.setCharSequence(R.id.text_world_clock, "setFormat24Hour", format24)
 

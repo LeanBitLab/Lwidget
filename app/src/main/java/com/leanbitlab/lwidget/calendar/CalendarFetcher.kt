@@ -91,7 +91,10 @@ object CalendarFetcher {
         } else {
             val eventTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(event.begin), ZoneId.systemDefault())
             val eventDate = eventTime.toLocalDate()
-            if (eventDate.isEqual(today)) {
+            if (eventDate.isBefore(today)) {
+                // Still running since an earlier day: its start time would read as a coming one
+                context.getString(R.string.label_today)
+            } else if (eventDate.isEqual(today)) {
                 context.getString(R.string.label_today_time, eventTime.format(timeFormatter))
             } else if (eventDate.isEqual(tomorrow)) {
                 context.getString(R.string.label_tomorrow_time, eventTime.format(timeFormatter))
