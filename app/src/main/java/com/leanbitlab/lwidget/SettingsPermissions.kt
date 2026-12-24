@@ -128,7 +128,7 @@ internal fun MainActivity.checkAllPermissions() {
                 openUrl("https://f-droid.org/packages/org.breezyweather/")
             }
         } else if (weatherMissing) {
-            ActivityCompat.requestPermissions(this, arrayOf("org.breezyweather.READ_PROVIDER"), 104)
+            ActivityCompat.requestPermissions(this, arrayOf("org.breezyweather.READ_PROVIDER"), 103)
         } else openAppSettings()
     }
 }

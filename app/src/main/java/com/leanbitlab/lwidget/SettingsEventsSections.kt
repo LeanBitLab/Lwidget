@@ -87,6 +87,7 @@ internal fun MainActivity.setupEventsAndTasksSections() {
         isContent = true,
         onChanged = { isShown ->
             calAppRow?.visibility = if (isShown) View.VISIBLE else View.GONE
+            findViewById<View>(R.id.row_events_day_abbr)?.visibility = if (isShown) View.VISIBLE else View.GONE
         }
     )
 
@@ -150,6 +151,8 @@ internal fun MainActivity.setupEventsAndTasksSections() {
             }
             if (ContextCompat.checkSelfPermission(this, AwidgetProvider.PERMISSION_READ_TASKS_ORG) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, arrayOf(AwidgetProvider.PERMISSION_READ_TASKS_ORG), 101)
+                tasksSwitch.isChecked = false
+                return@setOnCheckedChangeListener
             }
             prefs.edit().putBoolean("show_tasks", true).apply()
             updateFeatureRowVisibility(tasksSwitch, true, R.id.row_tasks_size)

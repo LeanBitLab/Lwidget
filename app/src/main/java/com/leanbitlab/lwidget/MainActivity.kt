@@ -315,11 +315,16 @@ class MainActivity : AppCompatActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         ensureAllTabsReady()
         checkAllPermissions()
-        if (requestCode == 101) {
-             // Task permission result - trigger update
-             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                 updateWidget()
-             }
+        // Turning the switch on runs its own listener, which saves, shows the rows and redraws
+        fun turnOnIfGranted(toggleRowId: Int) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                findViewById<View>(toggleRowId).findViewById<SwitchMaterial>(R.id.row_switch).isChecked = true
+            }
+        }
+        if (requestCode == 100) {
+             turnOnIfGranted(R.id.row_events_toggle)
+        } else if (requestCode == 101) {
+             turnOnIfGranted(R.id.row_tasks_toggle)
         } else if (requestCode == 102) {
              // Step Counter permission result
              val hasActivityPerm = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q ||
@@ -337,17 +342,7 @@ class MainActivity : AppCompatActivity() {
         } else if (requestCode == REQUEST_KEEP_ALIVE_PERMISSIONS) {
              onKeepAlivePermissionsResult()
         } else if (requestCode == 103) {
-             // Breezy Weather permission result
-             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                 prefs.edit().putBoolean("show_weather_condition", true).apply()
-                 findViewById<View>(R.id.row_weather_toggle).findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.row_switch).isChecked = true
-                 findViewById<View>(R.id.row_weather_size).visibility = View.VISIBLE
-                 updateWidget()
-                 updateToggleAvailability()
-
-                 // Show Gadgetbridge module prompt
-                 showWeatherSetupHint()
-             }
+             turnOnIfGranted(R.id.row_weather_toggle)
         }
     }
 
