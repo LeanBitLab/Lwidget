@@ -362,6 +362,7 @@ class MainActivity : AppCompatActivity() {
     internal val accordionHeaders = mutableMapOf<String, View>()
     internal val nestedViews = mutableMapOf<String, View>()
     internal val nestedHeaders = mutableMapOf<String, View>()
+    internal var reorderTouchHelper: androidx.recyclerview.widget.ItemTouchHelper? = null
 
     private val tabStubIds = intArrayOf(R.id.stub_tab_style, R.id.stub_tab_content, R.id.stub_tab_layout, R.id.stub_tab_system)
     internal val tabContainerIds = intArrayOf(R.id.container_tab_style, R.id.container_tab_content, R.id.container_tab_layout, R.id.container_tab_system)
