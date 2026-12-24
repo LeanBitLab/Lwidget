@@ -301,6 +301,11 @@ internal fun MainActivity.setupPresetsSection() {
             isCheckable = true
             isChecked = (preset.key == activePreset)
             isCheckedIconVisible = false
+            chipIcon = presetSwatch(preset.prefs, density)
+            chipIconSize = 16f * density
+            chipIconTint = null
+            isChipIconVisible = true
+            iconStartPadding = 4f * density
             shapeAppearanceModel = shapeAppearanceModel.toBuilder().setAllCornerSizes(14f * density).build()
             chipBackgroundColor = chipBgStateList
             setTextColor(chipTextStateList)
@@ -330,4 +335,18 @@ internal fun MainActivity.setupPresetsSection() {
 
 internal fun MainActivity.applyTheme() {
     updateWidget()
+}
+
+/** A dot in the preset's background colour with a ring in its text colour; Minimal has no background, so it uses the dark one. */
+private fun MainActivity.presetSwatch(presetPrefs: Map<String, Any>, density: Float): android.graphics.drawable.Drawable {
+    fun rgb(prefix: String): Int? {
+        val parts = listOf("r", "g", "b").map { presetPrefs["${prefix}_$it"] as? Int ?: return null }
+        return android.graphics.Color.rgb(parts[0], parts[1], parts[2])
+    }
+    return android.graphics.drawable.GradientDrawable().apply {
+        shape = android.graphics.drawable.GradientDrawable.OVAL
+        setSize((16 * density).toInt(), (16 * density).toInt())
+        setColor(rgb("bg_color") ?: getColor(R.color.widget_bg_dark))
+        rgb("text_color_primary")?.let { setStroke((3 * density).toInt(), it) }
+    }
 }
