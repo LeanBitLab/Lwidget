@@ -39,7 +39,7 @@ import org.robolectric.annotation.Config
 import java.time.LocalDate
 import java.time.ZoneId
 
-/** Regression tests for bug hunt round 1; each one fails on the code before its fix. */
+/** Tests for bug hunt round 1 and the visual improvements after it; each one fails on the code before its change. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
 class BugHuntFixesTest {
@@ -235,5 +235,31 @@ class BugHuntFixesTest {
         assertEquals(listOf("H:mm", "H:mm"), clockFormats24(0))
         assertEquals(listOf("H:mm", "H:mm"), clockFormats24(1))
         assertEquals(listOf("h:mm", "h:mm a"), clockFormats24(2))
+    }
+
+    private fun timeColour(themeMode: Int, bg: Int, opacity: Float): Int {
+        prefs().edit().putBoolean("use_dynamic_colors", false).putInt("theme_mode", themeMode).putInt("bg_color_idx", 2)
+            .putInt("bg_color_r", bg).putInt("bg_color_g", bg).putInt("bg_color_b", bg).putFloat("bg_opacity", opacity).commit()
+        return AwidgetProvider.buildAppWidgetRemoteViews(context, AppWidgetManager.INVALID_APPWIDGET_ID)
+            .apply(context, FrameLayout(context)).findViewById<TextClock>(R.id.clock_time).currentTextColor
+    }
+
+    @Test
+    fun aCustomBackgroundPicksReadableText() {
+        val light = 1
+        val dark = 2
+        val darkText = context.getColor(R.color.widget_text_light)
+        val whiteText = context.getColor(R.color.widget_text_dark)
+        assertEquals(darkText, timeColour(dark, bg = 255, opacity = 85f))
+        assertEquals(whiteText, timeColour(light, bg = 0, opacity = 85f))
+        assertEquals("a mostly clear background keeps the theme's choice", whiteText, timeColour(dark, bg = 255, opacity = 49f))
+    }
+
+    @Test
+    fun presetChipsShowTheirColours() {
+        val group = launch().get().findViewById<ChipGroup>(R.id.preset_chip_group)
+        val chips = (0 until group.childCount).map { group.getChildAt(it) as Chip }
+        assertTrue(chips.isNotEmpty())
+        assertTrue(chips.all { it.isChipIconVisible && it.chipIcon != null })
     }
 }
