@@ -135,7 +135,7 @@ internal fun MainActivity.bindReorderSection() {
             return if (standardSpeed != 0) standardSpeed / 2 else 0
         }
     }
-    // Runs again after a preset or reset: two attached helpers would both handle one drag
+    // Runs again each time the Layout tab opens: two attached helpers would both handle one drag
     reorderTouchHelper?.attachToRecyclerView(null)
     reorderTouchHelper = ItemTouchHelper(callback).also {
         it.attachToRecyclerView(recyclerView)
