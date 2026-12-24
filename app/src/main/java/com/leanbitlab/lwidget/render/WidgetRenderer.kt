@@ -206,14 +206,27 @@ object WidgetRenderer {
         val isSystemInNightMode = (android.content.res.Resources.getSystem().configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
         val themeMode = prefs.getInt("theme_mode", if (prefs.getBoolean("use_system_theme", true)) 0 else 2)
 
-        val useLightTheme = when (themeMode) {
+        val isS = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        val dynamic = useDynamicColors && isS
+        val bgColorIdx = prefs.getInt("bg_color_idx", 0)
+        val bgOpacity = prefs.getFloat("bg_opacity", 85f)
+        fun rgbPref(prefix: String) =
+            Color.rgb(prefs.getInt("${prefix}_r", 255), prefs.getInt("${prefix}_g", 255), prefs.getInt("${prefix}_b", 255))
+
+        // A custom background decides between the light and dark text set itself, whatever the theme says.
+        // Above 0.179 luminance black text has the better contrast; a mostly clear one shows the wallpaper instead.
+        val customBgIsLight = if (!dynamic && bgColorIdx == 2 && bgOpacity >= 50f) {
+            androidx.core.graphics.ColorUtils.calculateLuminance(rgbPref("bg_color")) > 0.179
+        } else null
+
+        val useLightTheme = customBgIsLight ?: when (themeMode) {
             0 -> !isSystemInNightMode
             1 -> true
             2 -> false
             else -> !isSystemInNightMode
         }
         // Follow-system colors use night-qualified resources the launcher resolves at draw time
-        val followSystem = themeMode != 1 && themeMode != 2
+        val followSystem = customBgIsLight == null && themeMode != 1 && themeMode != 2
 
         val timeFormatIdx = prefs.getInt("time_format_idx", 0)
         val dateFormatIdx = prefs.getInt("date_format_idx", 0)
@@ -267,15 +280,10 @@ object WidgetRenderer {
         val canSwitchEventsTasks = showEvents && showTasks
 
         val fontStyle = prefs.getInt("font_style", 0)
-        val bgColorIdx = prefs.getInt("bg_color_idx", 0)
-        val bgOpacity = prefs.getFloat("bg_opacity", 85f)
         val textColorPrimaryIdx = prefs.getInt("text_color_primary_idx", 0)
         val textColorSecondaryIdx = prefs.getInt("text_color_secondary_idx", 0)
 
         val layoutId = getLayout(fontStyle)
-
-        val isS = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        val dynamic = useDynamicColors && isS
 
         /** A light/dark color role; "follow system" hands the launcher the night-qualified resource. */
         fun role(light: Int, dark: Int, auto: Int) = WidgetColor(
@@ -283,9 +291,7 @@ object WidgetRenderer {
             ColorResolver.themed(light, dark, auto, useLightTheme, followSystem)
         )
         fun systemColor(res: Int) = WidgetColor(context.getColor(res), res)
-        fun prefRgb(prefix: String) = WidgetColor(
-            Color.rgb(prefs.getInt("${prefix}_r", 255), prefs.getInt("${prefix}_g", 255), prefs.getInt("${prefix}_b", 255))
-        )
+        fun prefRgb(prefix: String) = WidgetColor(rgbPref(prefix))
 
         val dateColorIdx = prefs.getInt("date_color_idx", 0)
         val dateColor = when {
