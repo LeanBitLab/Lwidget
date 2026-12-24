@@ -374,7 +374,7 @@ object WidgetRenderer {
             dynamic -> role(R.color.widget_dyn_outline_light, R.color.widget_dyn_outline_dark, R.color.widget_dyn_outline_auto)
             outlineColorIdx == 1 -> if (isS) systemColor(android.R.color.system_accent1_500) else WidgetColor(context.getColor(R.color.widget_fallback_cyan))
             outlineColorIdx == 2 -> prefRgb("outline_color")
-            else -> systemColor(R.color.widget_outline)
+            else -> role(R.color.widget_outline_light, R.color.widget_outline, R.color.widget_outline_auto)
         }
         views.setImageViewResource(R.id.widget_outline, R.drawable.widget_bg_outline)
         views.setViewVisibility(R.id.widget_outline, if (showOutline) View.VISIBLE else View.GONE)
