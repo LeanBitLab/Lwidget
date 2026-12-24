@@ -103,7 +103,7 @@ object SystemStatsFetcher {
             val cIdx = tempText.indexOf(unitStr)
             if (cIdx != -1) {
                 tempSpan.setSpan(
-                    RelativeSizeSpan(0.5f),
+                    RelativeSizeSpan(0.75f),
                     cIdx,
                     cIdx + 2,
                     Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
@@ -161,12 +161,12 @@ object SystemStatsFetcher {
             val text: CharSequence = if (gb >= 1.0f) {
                 val gbStr = String.format(java.util.Locale.getDefault(), "%.2f", gb)
                 val span = SpannableString("$gbStr GB")
-                span.setSpan(RelativeSizeSpan(0.5f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                span.setSpan(RelativeSizeSpan(0.75f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 span
             } else {
                 val mbStr = String.format(java.util.Locale.getDefault(), "%.1f", mb)
                 val span = SpannableString("$mbStr MB")
-                span.setSpan(RelativeSizeSpan(0.5f), mbStr.length, mbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                span.setSpan(RelativeSizeSpan(0.75f), mbStr.length, mbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
                 span
             }
 
@@ -195,7 +195,7 @@ object SystemStatsFetcher {
 
             val gbStr = String.format(java.util.Locale.getDefault(), "%.0f", gb)
             val span = SpannableString("$gbStr GB")
-            span.setSpan(RelativeSizeSpan(0.5f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            span.setSpan(RelativeSizeSpan(0.75f), gbStr.length, gbStr.length + 3, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
 
             if (prefs.getBoolean("bold_storage", false)) {
                 span.setSpan(StyleSpan(Typeface.BOLD), 0, span.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -219,7 +219,7 @@ object SystemStatsFetcher {
 
             val pctStr = String.format(java.util.Locale.getDefault(), "%.0f", percentage)
             val span = SpannableString("$pctStr%")
-            span.setSpan(RelativeSizeSpan(0.5f), pctStr.length, pctStr.length + 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            span.setSpan(RelativeSizeSpan(0.75f), pctStr.length, pctStr.length + 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
 
             if (prefs.getBoolean("bold_ram", false)) {
                 span.setSpan(StyleSpan(Typeface.BOLD), 0, span.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
