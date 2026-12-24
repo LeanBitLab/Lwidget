@@ -50,4 +50,8 @@
     <!-- Settings preview backdrops: plain white or black -->
     <color name="preview_backdrop_light">#FFFFFF</color>
     <color name="preview_backdrop_dark">#000000</color>
+    <!-- Settings: custom color sliders, one per channel -->
+    <color name="slider_red">#D32F2F</color>
+    <color name="slider_green">#388E3C</color>
+    <color name="slider_blue">#1976D2</color>
 </resources>
