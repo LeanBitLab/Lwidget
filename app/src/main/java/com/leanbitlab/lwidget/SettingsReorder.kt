@@ -112,10 +112,6 @@ internal fun MainActivity.bindReorderSection() {
                 parent.requestDisallowInterceptTouchEvent(false)
                 parent = parent.parent
             }
-            val pos = viewHolder.adapterPosition
-            if (pos != RecyclerView.NO_POSITION && pos < items.size) {
-                viewHolder.itemView.alpha = if (items[pos].enabled) 1.0f else 0.4f
-            }
             if (orderHasChanged) {
                 orderHasChanged = false
                 persistOrder()
