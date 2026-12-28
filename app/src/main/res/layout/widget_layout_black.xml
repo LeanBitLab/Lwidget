@@ -114,8 +114,8 @@
         android:shadowDy="1"/>
         <ImageView
             android:id="@+id/icon_weather"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginStart="3dp"
             android:src="@drawable/ic_weather_sunny"
             android:importantForAccessibility="no" />
@@ -126,6 +126,8 @@
         android:id="@+id/text_temp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:includeFontPadding="false"
         android:fontFamily="sans-serif-black"
         android:text="--°C"
         android:textColor="#CCFFFFFF"
@@ -142,6 +144,7 @@
         android:id="@+id/text_data_usage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:includeFontPadding="false"
         android:text="-- MB"
         android:textColor="#CCFFFFFF"
         android:textSize="14sp"
@@ -156,6 +159,7 @@
         android:id="@+id/text_storage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:includeFontPadding="false"
         android:text=""
         android:textColor="#CCFFFFFF"
         android:textSize="14sp"
@@ -170,6 +174,7 @@
         android:id="@+id/text_ram"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:includeFontPadding="false"
         android:text=""
         android:textColor="#CCFFFFFF"
         android:textSize="14sp"
@@ -206,8 +211,8 @@
         android:shadowDy="1"/>
         <ImageView
             android:id="@+id/icon_steps"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginStart="3dp"
             android:src="@drawable/ic_steps"
             android:importantForAccessibility="no"/>
@@ -237,8 +242,8 @@
         android:shadowDy="1"/>
         <ImageView
             android:id="@+id/icon_screen_time"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginStart="3dp"
             android:src="@drawable/ic_time"
             android:importantForAccessibility="no"/>
@@ -248,6 +253,8 @@
     
     <LinearLayout
         android:id="@+id/date_container"
+        android:divider="@drawable/widget_row_gap"
+        android:showDividers="middle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -274,12 +281,11 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginStart="8dp"
             android:visibility="gone">
             <ImageView
                 android:id="@+id/icon_world_clock"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:src="@drawable/ic_world"
                 android:layout_marginEnd="4dp"
                 android:importantForAccessibility="no" />
@@ -304,7 +310,6 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginStart="8dp"
             android:visibility="gone">
             <TextView
                 android:id="@+id/text_alarm_divider"
@@ -314,15 +319,15 @@
                 android:textColor="#CCFFFFFF"
                 android:textSize="14sp"
                 android:includeFontPadding="false"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="8dp"
         android:shadowColor="#A0000000"
         android:shadowRadius="5"
         android:shadowDx="1"
         android:shadowDy="1"/>
             <ImageView
                 android:id="@+id/icon_next_alarm"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:src="@drawable/ic_alarm"
                 android:layout_marginEnd="4dp"
                 android:importantForAccessibility="no" />

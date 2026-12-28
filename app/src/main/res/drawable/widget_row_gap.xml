@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gap between visible items of the date row; as a divider it takes no space before the first or after the last one. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size android:width="8dp" android:height="1dp" />
+</shape>

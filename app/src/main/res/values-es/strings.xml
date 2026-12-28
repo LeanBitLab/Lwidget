@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">Reloj, fecha, batería, tiempo, eventos y más en un solo widget</string>
     <string name="category_appearance">Estilo</string>
     <string name="category_content">Contenido</string>
     <string name="official_website">Sitio web oficial</string>

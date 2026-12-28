@@ -1,6 +1,7 @@
 package com.leanbitlab.lwidget.stats
 
 import com.leanbitlab.lwidget.render.WidgetColor
+import com.leanbitlab.lwidget.render.WidgetRenderer
 import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.AppOpsManager
@@ -304,6 +305,7 @@ object SystemStatsFetcher {
             textColor.applyTextColor(views, R.id.text_next_alarm)
             views.setTextViewTextSize(R.id.text_alarm_divider, android.util.TypedValue.COMPLEX_UNIT_SP, textSizeSp)
             textColor.applyTextColor(views, R.id.text_alarm_divider)
+            WidgetRenderer.setTextSizedIcon(context, views, R.id.icon_next_alarm, R.drawable.ic_alarm, textSizeSp)
             textColor.applyColorFilter(views, R.id.icon_next_alarm)
             views.setViewVisibility(R.id.text_alarm_divider, if (hasPrecedingDate) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.layout_next_alarm, View.VISIBLE)

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">घड़ी, तारीख, बैटरी, मौसम, इवेंट और बहुत कुछ एक ही विजेट में</string>
     <string name="category_appearance">दिखावट</string>
     <string name="category_content">सामग्री</string>
     <string name="category_stats">आँकड़े</string>

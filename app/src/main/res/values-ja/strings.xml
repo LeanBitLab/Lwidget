@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">時計、日付、バッテリー、天気、予定などを1つのウィジェットに</string>
     <string name="category_appearance">外観</string>
     <string name="category_content">コンテンツ</string>
     <string name="category_stats">ステータス</string>
