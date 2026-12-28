@@ -1,0 +1,6 @@
+• Widget icons scale with their text, and rows are evenly spaced
+• New widgets start two rows tall and show a sample in the picker
+• Small units and text on custom backgrounds are easier to read
+• Allowing a permission now turns its feature on
+• Running multi-day events now show as today
+• World clock can now follow a 12-hour setting

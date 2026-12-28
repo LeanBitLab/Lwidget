@@ -64,7 +64,7 @@
     <string name="preset_monochrome">أحادي اللون</string>
     <string name="preset_snowfall">تساقط الثلج</string>
     <string name="changelog_version">الإصدار %s</string>
-    <string name="changelog_content">• إعداد فترة التحديث يعمل الآن عند وضع الأداة على الشاشة\n• التسميات الطويلة لم تعد تخفي أشرطة التمرير\n• الإعداد الأولي لم يعد يفعّل الخطوات من تلقاء نفسه\n• الضغط على حدث متكرر يفتح ذلك التكرار\n• يُخفى الطقس الأقدم من 24 ساعة وتبقى تحذيرات التوقعات\n• الإعدادات المسبقة تعيد الآن ضبط خيارات الخط العريض</string>
+    <string name="changelog_content">• أيقونات الأداة تتغير مع حجم النص، والصفوف متباعدة بالتساوي\n• الأدوات الجديدة تبدأ بارتفاع صفين وتظهر عينة في قائمة الأدوات\n• الوحدات الصغيرة والنص على الخلفيات المخصصة أسهل قراءة\n• منح الإذن يشغّل الآن الميزة المرتبطة به\n• الأحداث الجارية لعدة أيام تظهر الآن على أنها اليوم\n• الساعة العالمية تتبع الآن إعداد 12 ساعة</string>
     <string name="github_source_code">المصدر (GitHub)</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="perm_usage_access_title">يرجى منح إذن الوصول إلى بيانات الاستخدام</string>
@@ -106,7 +106,7 @@
     <string name="status_disabled">معطل</string>
     <string name="section_events_calendar_app">تطبيق التقويم</string>
     <string name="search_settings_hint">البحث في الإعدادات…</string>
-    <string name="changelog_title">ما الجديد في v3.4</string>
+    <string name="changelog_title">ما الجديد في v3.5</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">توضيح الإذن</string>

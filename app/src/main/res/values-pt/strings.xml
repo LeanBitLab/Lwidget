@@ -66,7 +66,7 @@
     <string name="preset_monochrome">Monocromático</string>
     <string name="preset_snowfall">Nevasca</string>
     <string name="changelog_version">Versão %s</string>
-    <string name="changelog_content">• O intervalo de atualização agora funciona com um widget na tela\n• Rótulos longos não escondem mais os controles deslizantes\n• A configuração inicial não ativa mais os Passos sozinha\n• Tocar em um evento recorrente abre aquela ocorrência\n• Clima com mais de 24 horas é ocultado; os avisos continuam\n• As predefinições agora redefinem as opções de negrito</string>
+    <string name="changelog_content">• Ícones acompanham o texto e as linhas têm espaçamento igual\n• Novos widgets têm duas linhas e mostram um exemplo no seletor\n• Unidades pequenas e texto em fundos próprios mais legíveis\n• Conceder uma permissão agora ativa o recurso\n• Eventos de vários dias em andamento aparecem como hoje\n• O relógio mundial agora segue o formato de 12 horas</string>
     <string name="github_source_code">Código-fonte (GitHub)</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="perm_usage_access_title">Conceda acesso de uso para o Lwidget</string>
@@ -106,7 +106,7 @@
     <string name="btn_grant">Conceder</string>
     <string name="section_events_calendar_app">Aplicativo de calendário</string>
     <string name="search_settings_hint">Pesquisar configurações…</string>
-    <string name="changelog_title">Novidades da v3.4</string>
+    <string name="changelog_title">Novidades da v3.5</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Esclarecimento da permissão</string>

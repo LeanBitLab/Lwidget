@@ -66,7 +66,7 @@
     <string name="preset_monochrome">Monochrom</string>
     <string name="preset_snowfall">Schneefall</string>
     <string name="changelog_version">Version %s</string>
-    <string name="changelog_content">• Das Aktualisierungsintervall wirkt jetzt auch bei platziertem Widget\n• Lange Beschriftungen verdecken keine Schieberegler mehr\n• Die Einrichtung aktiviert Schritte nicht mehr von selbst\n• Tippen auf einen Serientermin öffnet genau diesen Termin\n• Wetter älter als 24 Stunden wird ausgeblendet, Warnungen bleiben\n• Voreinstellungen setzen jetzt die Fettdruck-Optionen zurück</string>
+    <string name="changelog_content">• Widget-Symbole wachsen mit dem Text, Zeilen sind gleichmäßig verteilt\n• Neue Widgets sind zwei Zeilen hoch, mit Vorschau in der Auswahl\n• Kleine Einheiten und Text auf eigenen Hintergründen besser lesbar\n• Eine erteilte Berechtigung aktiviert jetzt die Funktion\n• Laufende mehrtägige Termine erscheinen als heute\n• Die Weltuhr folgt jetzt der 12-Stunden-Einstellung</string>
     <string name="github_source_code">Quellcode (GitHub)</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="perm_usage_access_title">Bitte Nutzungszugriff für Lwidget gewähren</string>
@@ -106,7 +106,7 @@
     <string name="btn_grant">Erteilen</string>
     <string name="section_events_calendar_app">Kalender-App</string>
     <string name="search_settings_hint">Einstellungen durchsuchen…</string>
-    <string name="changelog_title">Was gibt\'s Neues in v3.4</string>
+    <string name="changelog_title">Was gibt\'s Neues in v3.5</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Berechtigung erklärt</string>

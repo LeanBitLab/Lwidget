@@ -68,8 +68,8 @@
     <string name="preset_monochrome">Monochrome</string>
     <string name="preset_snowfall">Snowfall</string>
     <string name="changelog_version">Version %s</string>
-    <string name="changelog_title">What\'s New in v3.4</string>
-    <string name="changelog_content">• The update interval setting now works with a widget placed\n• Long labels no longer hide the sliders\n• Setup no longer turns Steps on by itself\n• Tapping a repeating event opens that occurrence\n• Weather older than 24 hours is hidden; forecast warnings stay\n• Presets now reset the bold options</string>
+    <string name="changelog_title">What\'s New in v3.5</string>
+    <string name="changelog_content">• Widget icons scale with their text, and rows are evenly spaced\n• New widgets start two rows tall and show a sample in the picker\n• Small units and text on custom backgrounds are easier to read\n• Allowing a permission now turns its feature on\n• Running multi-day events now show as today\n• World clock can now follow a 12-hour setting</string>
     <string name="github_source_code">Source Code (GitHub)</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="perm_usage_access_title">Please grant Usage Access for Lwidget</string>

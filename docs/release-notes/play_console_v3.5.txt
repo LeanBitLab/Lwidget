@@ -1,0 +1,88 @@
+<en-US>
+• Widget icons scale with their text, and rows are evenly spaced
+• New widgets start two rows tall and show a sample in the picker
+• Small units and text on custom backgrounds are easier to read
+• Allowing a permission now turns its feature on
+• Running multi-day events now show as today
+• World clock can now follow a 12-hour setting
+</en-US>
+<ar>
+• أيقونات الأداة تتغير مع حجم النص، والصفوف متباعدة بالتساوي
+• الأدوات الجديدة تبدأ بارتفاع صفين وتظهر عينة في قائمة الأدوات
+• الوحدات الصغيرة والنص على الخلفيات المخصصة أسهل قراءة
+• منح الإذن يشغّل الآن الميزة المرتبطة به
+• الأحداث الجارية لعدة أيام تظهر الآن على أنها اليوم
+• الساعة العالمية تتبع الآن إعداد 12 ساعة
+</ar>
+<de-DE>
+• Widget-Symbole wachsen mit dem Text, Zeilen sind gleichmäßig verteilt
+• Neue Widgets sind zwei Zeilen hoch, mit Vorschau in der Auswahl
+• Kleine Einheiten und Text auf eigenen Hintergründen besser lesbar
+• Eine erteilte Berechtigung aktiviert jetzt die Funktion
+• Laufende mehrtägige Termine erscheinen als heute
+• Die Weltuhr folgt jetzt der 12-Stunden-Einstellung
+</de-DE>
+<es-ES>
+• Los iconos escalan con el texto y las filas se separan por igual
+• Los widgets nuevos miden dos filas y muestran un ejemplo al elegirlos
+• Unidades pequeñas y texto en fondos propios se leen mejor
+• Conceder un permiso ahora activa su función
+• Los eventos de varios días en curso aparecen como hoy
+• El reloj mundial ya respeta el formato de 12 horas
+</es-ES>
+<fr-FR>
+• Les icônes suivent la taille du texte, lignes mieux espacées
+• Nouveaux widgets sur deux lignes, avec aperçu dans le sélecteur
+• Petites unités et texte sur fond personnalisé plus lisibles
+• Accorder une autorisation active désormais la fonction
+• Les événements de plusieurs jours en cours s'affichent aujourd'hui
+• L'horloge mondiale suit le format 12 heures
+</fr-FR>
+<hi-IN>
+• विजेट आइकन टेक्स्ट के साथ बड़े-छोटे होते हैं, पंक्तियाँ बराबर दूरी पर
+• नए विजेट दो पंक्ति ऊँचे हैं और पिकर में नमूना दिखता है
+• छोटी इकाइयाँ और कस्टम बैकग्राउंड पर टेक्स्ट पढ़ना आसान
+• अनुमति देने पर अब संबंधित सुविधा चालू हो जाती है
+• चल रहे कई दिन के इवेंट अब आज के रूप में दिखते हैं
+• विश्व घड़ी अब 12 घंटे की सेटिंग मानती है
+</hi-IN>
+<ja-JP>
+• アイコンが文字サイズに合わせて拡大縮小、行の間隔も均等に
+• 新しいウィジェットは2行の高さ、選択画面に見本を表示
+• 小さな単位とカスタム背景の文字が読みやすく
+• 権限を許可すると対応する機能がオンに
+• 進行中の複数日の予定を今日として表示
+• 世界時計が12時間表示の設定に対応
+</ja-JP>
+<pt-BR>
+• Ícones acompanham o texto e as linhas têm espaçamento igual
+• Novos widgets têm duas linhas e mostram um exemplo no seletor
+• Unidades pequenas e texto em fundos próprios mais legíveis
+• Conceder uma permissão agora ativa o recurso
+• Eventos de vários dias em andamento aparecem como hoje
+• O relógio mundial agora segue o formato de 12 horas
+</pt-BR>
+<ru-RU>
+• Значки растут вместе с текстом, строки расположены равномерно
+• Новые виджеты высотой в две строки, с образцом в списке виджетов
+• Мелкие единицы и текст на своём фоне читаются легче
+• Выданное разрешение сразу включает функцию
+• Идущие многодневные события показываются как сегодняшние
+• Мировые часы учитывают 12-часовой формат
+</ru-RU>
+<tr-TR>
+• Simgeler metinle birlikte büyür, satırlar eşit aralıklı
+• Yeni widget'lar iki satır yüksek, seçicide örnek gösterilir
+• Küçük birimler ve özel arka plandaki metin daha okunaklı
+• İzin vermek artık ilgili özelliği açıyor
+• Süren çok günlük etkinlikler bugün olarak görünür
+• Dünya saati artık 12 saat ayarına uyuyor
+</tr-TR>
+<zh-CN>
+• 小部件图标随文字大小缩放,各行间距均匀
+• 新小部件默认两行高,选择器中显示示例
+• 小号单位和自定义背景上的文字更易读
+• 授予权限后会直接开启对应功能
+• 进行中的多日日程现在显示为今天
+• 世界时钟现在支持 12 小时制设置
+</zh-CN>

@@ -66,7 +66,7 @@
     <string name="preset_monochrome">Монохром</string>
     <string name="preset_snowfall">Снегопад</string>
     <string name="changelog_version">Версия %s</string>
-    <string name="changelog_content">• Интервал обновления теперь работает при добавленном виджете\n• Длинные подписи больше не скрывают ползунки\n• Настройка больше не включает шаги сама\n• Нажатие на повторяющееся событие открывает нужный повтор\n• Погода старше 24 часов скрывается, предупреждения остаются\n• Пресеты теперь сбрасывают параметры жирного шрифта</string>
+    <string name="changelog_content">• Значки растут вместе с текстом, строки расположены равномерно\n• Новые виджеты высотой в две строки, с образцом в списке виджетов\n• Мелкие единицы и текст на своём фоне читаются легче\n• Выданное разрешение сразу включает функцию\n• Идущие многодневные события показываются как сегодняшние\n• Мировые часы учитывают 12-часовой формат</string>
     <string name="github_source_code">Исходный код (GitHub)</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="perm_usage_access_title">Предоставьте доступ к данным об использовании</string>
@@ -106,7 +106,7 @@
     <string name="btn_grant">Разрешить</string>
     <string name="section_events_calendar_app">Приложение Календарь</string>
     <string name="search_settings_hint">Поиск настроек…</string>
-    <string name="changelog_title">Что нового в v3.4</string>
+    <string name="changelog_title">Что нового в v3.5</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">Пояснение к разрешению</string>
