@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">Часы, дата, батарея, погода, события и другое в одном виджете</string>
     <string name="category_appearance">Стиль</string>
     <string name="category_content">Содержимое</string>
     <string name="official_website">Официальный сайт</string>

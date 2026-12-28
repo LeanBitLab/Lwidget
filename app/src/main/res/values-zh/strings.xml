@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">时钟、日期、电池、天气、日程等，尽在一个小部件</string>
     <string name="category_appearance">外观</string>
     <string name="category_content">内容</string>
     <string name="category_stats">统计</string>

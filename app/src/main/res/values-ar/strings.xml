@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">الساعة والتاريخ والبطارية والطقس والأحداث والمزيد في أداة واحدة</string>
     <string name="category_appearance">المظهر</string>
     <string name="category_content">المحتوى</string>
     <string name="category_stats">الإحصائيات</string>

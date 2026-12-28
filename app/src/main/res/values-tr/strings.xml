@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lwidget</string>
+    <string name="widget_description">Saat, tarih, pil, hava durumu, etkinlikler ve daha fazlası tek widget\'ta</string>
     <string name="category_appearance">Stil</string>
     <string name="category_content">İçerik</string>
     <string name="official_website">Resmi Web Sitesi</string>
