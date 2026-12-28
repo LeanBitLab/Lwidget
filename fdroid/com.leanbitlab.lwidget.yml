@@ -16,7 +16,7 @@ Binaries: https://github.com/LeanBitLab/Lwidget/releases/download/v%v/app-releas
 Builds:
   - versionName: '3.5'
     versionCode: 30
-    commit: 4ec39e98f28614d0f6950e23c6d6a5766b2314f4
+    commit: 93d8532166471a3b6cabaec85aa78df993b659f5
     subdir: app
     gradle:
       - yes
