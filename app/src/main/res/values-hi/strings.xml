@@ -64,7 +64,7 @@
     <string name="preset_monochrome">मोनोक्रोम</string>
     <string name="preset_snowfall">हिमपात</string>
     <string name="changelog_version">संस्करण %s</string>
-    <string name="changelog_content">• विजेट लगा होने पर भी अब अपडेट अंतराल सेटिंग काम करती है\n• लंबे लेबल अब स्लाइडर को नहीं छिपाते\n• सेटअप अब कदम को अपने आप चालू नहीं करता\n• दोहराए जाने वाले इवेंट पर टैप करने से वही तारीख खुलती है\n• 24 घंटे से पुराना मौसम छिपाया जाता है; पूर्वानुमान चेतावनियाँ रहती हैं\n• प्रीसेट अब बोल्ड विकल्प भी रीसेट करते हैं</string>
+    <string name="changelog_content">• विजेट आइकन टेक्स्ट के साथ बड़े-छोटे होते हैं, पंक्तियाँ बराबर दूरी पर\n• नए विजेट दो पंक्ति ऊँचे हैं और पिकर में नमूना दिखता है\n• छोटी इकाइयाँ और कस्टम बैकग्राउंड पर टेक्स्ट पढ़ना आसान\n• अनुमति देने पर अब संबंधित सुविधा चालू हो जाती है\n• चल रहे कई दिन के इवेंट अब आज के रूप में दिखते हैं\n• विश्व घड़ी अब 12 घंटे की सेटिंग मानती है</string>
     <string name="github_source_code">सोर्स कोड (GitHub)</string>
     <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="perm_usage_access_title">कृपया Lwidget के लिए उपयोग अनुमति दें</string>
@@ -106,7 +106,7 @@
     <string name="status_disabled">बंद</string>
     <string name="section_events_calendar_app">कैलेंडर ऐप</string>
     <string name="search_settings_hint">सेटिंग्स खोजें…</string>
-    <string name="changelog_title">v3.4 में नया क्या है</string>
+    <string name="changelog_title">v3.5 में नया क्या है</string>
 
     <!-- UI strings previously hardcoded in code -->
     <string name="dialog_weather_permission_title">अनुमति की जानकारी</string>
