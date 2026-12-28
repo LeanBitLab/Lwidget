@@ -30,6 +30,20 @@ object WidgetRenderer {
     /** Bolt height relative to the battery text size (roughly the digit cap height). */
     private const val CHARGING_ICON_SCALE = 0.68f
 
+    // Icon height relative to its text size: 16dp beside 18sp weather, 14dp beside 18sp world clock; the other rows use their text size
+    private const val WEATHER_ICON_SCALE = 16f / 18f
+    private const val WORLD_CLOCK_ICON_SCALE = 14f / 18f
+
+    /** Bitmap sized from the text, so the icon scales with it on all API levels. Full renders and alarm updates only. */
+    fun setTextSizedIcon(context: Context, views: RemoteViews, viewId: Int, drawableRes: Int, heightSp: Float) {
+        val icon = androidx.core.content.ContextCompat.getDrawable(context, drawableRes) ?: return
+        val heightPx = android.util.TypedValue.applyDimension(
+            android.util.TypedValue.COMPLEX_UNIT_SP, heightSp, context.resources.displayMetrics
+        ).toInt().coerceAtLeast(1)
+        val widthPx = (heightPx * icon.intrinsicWidth / icon.intrinsicHeight.toFloat()).toInt().coerceAtLeast(1)
+        views.setImageViewBitmap(viewId, icon.toBitmap(widthPx, heightPx))
+    }
+
     private data class CacheEntry(val intent: Intent?, val timestamp: Long)
     private val intentCache = ConcurrentHashMap<String, CacheEntry>()
     private const val CACHE_TTL_MS = 60000L // 60 seconds TTL
@@ -402,6 +416,7 @@ object WidgetRenderer {
         views.setCharSequence(R.id.clock_time, "setFormat24Hour", timeFormat24)
 
         if (showWorldClock) {
+            setTextSizedIcon(context, views, R.id.icon_world_clock, R.drawable.ic_world, sizeWorldClock * WORLD_CLOCK_ICON_SCALE)
             SystemStatsFetcher.loadWorldClock(views, sizeWorldClock, secondaryColor, worldClockZoneStr, timeFormatIdx)
         } else {
             views.setViewVisibility(R.id.layout_world_clock, View.GONE)
@@ -427,16 +442,8 @@ object WidgetRenderer {
         views.setViewVisibility(R.id.layout_battery, if (showBattery) View.VISIBLE else View.GONE)
         views.setTextViewTextSize(R.id.text_battery, android.util.TypedValue.COMPLEX_UNIT_SP, sizeBattery)
         if (showBattery) {
-            // Bitmap sized to the digits so the bolt scales with the battery text size on all API levels
-            val boltHeightPx = (android.util.TypedValue.applyDimension(
-                android.util.TypedValue.COMPLEX_UNIT_SP, sizeBattery, context.resources.displayMetrics
-            ) * CHARGING_ICON_SCALE).toInt().coerceAtLeast(1)
-            val bolt = androidx.core.content.ContextCompat.getDrawable(context, R.drawable.ic_charging)
-            if (bolt != null) {
-                val boltWidthPx = (boltHeightPx * bolt.intrinsicWidth / bolt.intrinsicHeight.toFloat()).toInt().coerceAtLeast(1)
-                views.setImageViewBitmap(R.id.icon_charging, bolt.toBitmap(boltWidthPx, boltHeightPx))
-                secondaryColor.applyColorFilter(views, R.id.icon_charging)
-            }
+            setTextSizedIcon(context, views, R.id.icon_charging, R.drawable.ic_charging, sizeBattery * CHARGING_ICON_SCALE)
+            secondaryColor.applyColorFilter(views, R.id.icon_charging)
         }
         views.setViewVisibility(R.id.text_temp, if (showTemp) View.VISIBLE else View.GONE)
         views.setTextViewTextSize(R.id.text_temp, android.util.TypedValue.COMPLEX_UNIT_SP, sizeTemp)
@@ -492,7 +499,7 @@ object WidgetRenderer {
                 else -> R.drawable.ic_weather_cloudy
             }
 
-            views.setImageViewResource(R.id.icon_weather, weatherDrawableRes)
+            setTextSizedIcon(context, views, R.id.icon_weather, weatherDrawableRes, sizeWeather * WEATHER_ICON_SCALE)
             secondaryColor.applyColorFilter(views, R.id.icon_weather)
             views.setViewVisibility(R.id.icon_weather, View.VISIBLE)
 
@@ -552,6 +559,7 @@ object WidgetRenderer {
         if (showSteps) {
             views.setTextViewTextSize(R.id.text_steps, android.util.TypedValue.COMPLEX_UNIT_SP, sizeSteps)
             secondaryColor.applyTextColor(views, R.id.text_steps)
+            setTextSizedIcon(context, views, R.id.icon_steps, R.drawable.ic_steps, sizeSteps)
             secondaryColor.applyColorFilter(views, R.id.icon_steps)
             SystemStatsFetcher.loadStepCount(context, views, prefs)
         }
@@ -561,6 +569,7 @@ object WidgetRenderer {
         if (showScreenTime) {
             views.setTextViewTextSize(R.id.text_screen_time, android.util.TypedValue.COMPLEX_UNIT_SP, sizeScreenTime)
             secondaryColor.applyTextColor(views, R.id.text_screen_time)
+            setTextSizedIcon(context, views, R.id.icon_screen_time, R.drawable.ic_time, sizeScreenTime)
             secondaryColor.applyColorFilter(views, R.id.icon_screen_time)
             SystemStatsFetcher.updateScreenTime(context, views, prefs)
         }
