@@ -253,6 +253,8 @@
     
     <LinearLayout
         android:id="@+id/date_container"
+        android:divider="@drawable/widget_row_gap"
+        android:showDividers="middle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -263,7 +265,6 @@
         android:id="@+id/clock_date"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
         android:fontFamily="sans-serif-condensed-light"
         android:format12Hour="EEEE, MMMM dd"
         android:format24Hour="EEEE, MMMM dd"
@@ -278,7 +279,6 @@
             android:id="@+id/layout_world_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:visibility="gone">

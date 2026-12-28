@@ -87,6 +87,28 @@ class WidgetIconSizeTest {
     }
 
     @Test
+    fun dateRowGapsOnlySeparateVisibleItems() {
+        val gap = (8 * context.resources.displayMetrics.density).toInt()
+        val unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        for (layout in layouts) {
+            val name = context.resources.getResourceEntryName(layout)
+            for (shown in 1..7) {
+                val root = LayoutInflater.from(context).inflate(layout, FrameLayout(context), false)
+                val row = root.findViewById<ViewGroup>(R.id.date_container)
+                val items = listOf(R.id.clock_date, R.id.layout_world_clock, R.id.layout_next_alarm).map { root.findViewById<View>(it) }
+                items.forEachIndexed { i, item -> item.visibility = if (shown shr i and 1 == 1) View.VISIBLE else View.GONE }
+                row.measure(unspecified, unspecified)
+                row.layout(0, 0, row.measuredWidth, row.measuredHeight)
+
+                val visible = items.filter { it.visibility == View.VISIBLE }
+                assertEquals("$name $shown start", 0, visible.first().left)
+                assertEquals("$name $shown end", row.width, visible.last().right)
+                visible.zipWithNext { a, b -> assertEquals("$name $shown gap", gap, b.left - a.right) }
+            }
+        }
+    }
+
+    @Test
     fun pickerPreviewInflatesAsRemoteViews() {
         val views = android.widget.RemoteViews(context.packageName, R.layout.widget_preview)
         assertNotNull(views.apply(context, FrameLayout(context)))
